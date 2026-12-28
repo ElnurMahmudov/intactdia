@@ -69,9 +69,9 @@ function reserve_header(): void
     // Aakum normally sets this after measuring the header on DOM ready.
     // The desktop rail is 58px of content plus 20px padding on each side.
     echo '<style id="intactdia-rail">
-    .pre-loader { display: none !important; }
     .elementor-element-2613094 img { width: auto !important; height: 58px; aspect-ratio: 250 / 75; object-fit: contain; }
     .intactdia-verified img { width: auto !important; }
+    .wdt-content-title h4.intactdia-stat-h { font-size: var(--wdtFontSize_Base); font-weight: var(--wdtFontWeight_Alt); margin: 0; color: var(--e-global-color-primary); }
     .screen-reader-text { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0,0,0,0) !important; clip-path: inset(50%) !important; white-space: nowrap !important; border: 0 !important; display: inline-block !important; }
     .mobile-menu ul li.close-nav button.wdt-close-nav-btn { background: none !important; border: 0; width: 50px; float: right; height: 100%; line-height: inherit; padding: 0; position: relative; cursor: pointer; }
     .mobile-menu ul li.close-nav button.wdt-close-nav-btn::before,
@@ -121,19 +121,17 @@ function prune_assets(): void
         'aakum-pro-advance-field', 'aakum-quick-search', 'aakum-pagination',
         'jquery-bxslider', 'jquery-select2', 'site-sidebar', 'aakum-secondary',
         'foogallery-core', 'wdt-blog-archive-minimal', 'font-awesome-4-shim',
-        'site-loader',
     ];
     $scripts = [
         'aakum-pro-auth', 'post-infinite', 'post-loadmore', 'jquery-select2',
         'jquery-bxslider', 'jquery-fitvids', 'jquery-debouncedresize', 'theia-sticky-sidebar',
-        'site-loader', 'jquery.magnific-image-box-popup', 'jquery.magnific-popup',
+        'jquery.magnific-image-box-popup', 'jquery.magnific-popup',
     ];
     if (wp_script_is('swiper', 'enqueued')) {
         $scripts[] = 'jquery-swiper';
     }
     if (is_page(296)) {
         $scripts[] = 'isotope-pkgd';
-        $scripts[] = 'jquery-migrate';
     }
     if (is_page(3555)) {
         $styles = array_merge($styles, ['wdt-blog', 'aakum-plus-blog', 'aakum-pro-blog']);
@@ -542,7 +540,7 @@ function optimize_html(string $html): string
         ) ?? $html;
         $html = preg_replace(
             '~<h5>(\s*(?:Clients|Projects|Employees|Happy Clients)\s*)</h5>~i',
-            '<h4 style="font-size:var(--wdtFontSize_H5,1.25rem)">$1</h4>',
+            '<h4 class="intactdia-stat-h">$1</h4>',
             $html
         ) ?? $html;
         $html = preg_replace(

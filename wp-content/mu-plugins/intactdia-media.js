@@ -19,6 +19,11 @@
         const script = document.createElement('script');
         script.src = 'https://widget.clutch.co/static/js/widget.js';
         script.async = true;
+        script.onload = () => {
+            if (window.CLUTCHCO && typeof window.CLUTCHCO.Init === 'function') {
+                window.CLUTCHCO.Init();
+            }
+        };
         document.head.append(script);
     });
 
