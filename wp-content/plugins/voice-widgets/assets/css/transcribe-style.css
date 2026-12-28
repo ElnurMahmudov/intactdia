@@ -1,0 +1,590 @@
+/* ==========================================================================
+   🎙️ OPENAI VOICE TRANSCRIBER PREMIUM DESIGN SYSTEM
+   ========================================================================== */
+
+:root {
+    --primary-color: #4f46e5;
+    --primary-hover: #4338ca;
+    --primary-light: #e0e7ff;
+    --accent-color: #ec4899;
+    --accent-light: #fce7f3;
+    --text-main: #1f2937;
+    --text-muted: #6b7280;
+    --bg-light: #f8fafc;
+    --border-color: #cbd5e1;
+    --border-hover: #94a3b8;
+    --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.03), 0 8px 10px -6px rgba(0, 0, 0, 0.03);
+    --card-shadow-hover: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* Base Wrapper & Card Styling */
+.qc_voice_to_speech_stt-plugin-wrapper {
+    margin-top: 20px;
+}
+
+.qc_voice_to_speech_stt-plugin-wrapper h1 {
+    font-size: 24px !important;
+    font-weight: 800 !important;
+    color: #0f172a !important;
+    margin-bottom: 24px !important;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.qc_voice_to_speech_stt-card {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 16px !important;
+    box-shadow: var(--card-shadow) !important;
+    padding: 32px !important;
+    margin-bottom: 30px !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    position: relative;
+}
+
+.qc_voice_to_speech_stt-card:hover {
+    box-shadow: var(--card-shadow-hover) !important;
+    border-color: #cbd5e1 !important;
+}
+
+.qc_voice_to_speech_stt-card h3 {
+    color: #1e293b !important;
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    margin-top: 0 !important;
+    margin-bottom: 16px !important;
+    border-bottom: 1px solid #f1f5f9;
+    padding-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.qc_voice_to_speech_stt-card p {
+    font-size: 13px !important;
+    color: var(--text-muted) !important;
+    line-height: 1.6 !important;
+    margin-bottom: 16px !important;
+}
+
+.qc_voice_to_speech_stt-card p a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.qc_voice_to_speech_stt-card p a:hover {
+    color: var(--primary-hover);
+    text-decoration: underline;
+}
+
+/* Premium Upload & Record Dashboard Box */
+.qc_voice_stt_audio_upload_file_main {
+    background: var(--bg-light) !important;
+    border: 2px dashed #cbd5e1 !important;
+    border-radius: 12px !important;
+    padding: 24px !important;
+    margin-bottom: 24px !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    gap: 20px !important;
+    transition: all 0.25s ease-in-out !important;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.02) !important;
+}
+
+.qc_voice_stt_audio_upload_file_main:hover {
+    border-color: var(--primary-color) !important;
+    background: #f1f5f9 !important;
+}
+
+.qc_voice_to_speech_stt-file-content {
+    display: flex !important;
+    align-items: center !important;
+    gap: 15px !important;
+    flex-wrap: wrap !important;
+}
+
+/* Modernized File Selector Input */
+.stt_audio_upload_file {
+    color: #475569 !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+}
+
+.stt_audio_upload_file::file-selector-button {
+    padding: 10px 20px !important;
+    border-radius: 8px !important;
+    background-color: var(--primary-color) !important;
+    color: #ffffff !important;
+    font-weight: 600 !important;
+    font-size: 13px !important;
+    transition: all 0.2s ease-in-out !important;
+    cursor: pointer !important;
+    margin-right: 12px !important;
+    border: none !important;
+    box-shadow: 0 2px 4px rgba(79, 70, 229, 0.15) !important;
+}
+
+.stt_audio_upload_file:hover::file-selector-button {
+    background-color: var(--primary-hover) !important;
+    box-shadow: 0 4px 8px rgba(79, 70, 229, 0.25) !important;
+}
+
+/* Sleek Or-Divider */
+.or-divider {
+    font-weight: 700 !important;
+    color: #94a3b8 !important;
+    font-size: 13px !important;
+    padding: 6px 12px !important;
+    background: #ffffff !important;
+    border-radius: 50% !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02) !important;
+}
+
+/* Record Button & Timer Controls */
+.record-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+button#record-btn {
+    background: #ffffff !important;
+    border: 1px solid var(--border-color) !important;
+    color: #0f172a !important;
+    font-weight: 600 !important;
+    padding: 10px 20px !important;
+    border-radius: 8px !important;
+    font-size: 13px !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04) !important;
+    transition: all 0.2s ease-in-out !important;
+    cursor: pointer !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+}
+
+button#record-btn:hover {
+    background: #f8fafc !important;
+    border-color: var(--border-hover) !important;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.06) !important;
+}
+
+/* Is Recording Animation State */
+button#record-btn.is-recording {
+    background: #fee2e2 !important;
+    border-color: #fca5a5 !important;
+    color: #ef4444 !important;
+    box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.15) !important;
+    animation: pulse-red 1.5s infinite alternate !important;
+}
+
+@keyframes pulse-red {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.02); }
+}
+
+#recording-timer {
+    font-family: 'Courier New', Courier, monospace !important;
+    font-weight: 700 !important;
+    font-size: 14px !important;
+    color: #ef4444 !important;
+    background: #fee2e2 !important;
+    padding: 4px 8px !important;
+    border-radius: 6px !important;
+    border: 1px solid #fca5a5 !important;
+}
+
+/* Custom Styled Dropdown Language Select */
+.qc_voice_to_speech_stt-lan {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+}
+
+.qc_voice_to_speech_stt-lan label {
+    display: inline !important;
+    font-size: 13px !important;
+    color: #475569 !important;
+    font-weight: 600 !important;
+}
+
+select#qc_voice_to_speech_stt-lang {
+    background-color: #ffffff !important;
+    border: 1px solid var(--border-color) !important;
+    color: var(--text-main) !important;
+    font-size: 13px !important;
+    padding: 8px 32px 8px 12px !important;
+    border-radius: 8px !important;
+    outline: none !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+    max-width: 170px !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02) !important;
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    appearance: none !important;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'></polyline></svg>") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 10px center !important;
+    background-size: 14px !important;
+}
+
+select#qc_voice_to_speech_stt-lang:hover {
+    border-color: var(--border-hover) !important;
+}
+
+select#qc_voice_to_speech_stt-lang:focus {
+    border-color: var(--primary-color) !important;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15) !important;
+}
+
+/* Audio Preview Container styling */
+#audio-preview-container {
+    background: var(--primary-light) !important;
+    border-left: 4px solid var(--primary-color) !important;
+    padding: 16px !important;
+    border-radius: 8px !important;
+    margin-top: 15px !important;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02) !important;
+}
+
+#audio-preview-container p {
+    font-weight: 700 !important;
+    color: var(--primary-hover) !important;
+    margin-top: 0 !important;
+    margin-bottom: 10px !important;
+}
+
+audio#audio-preview {
+    width: 100% !important;
+    border-radius: 8px !important;
+    outline: none !important;
+}
+
+/* Tab Layout Redesign (Pill Segmented Toggle Switch) */
+.qc_voice_to_speech_stt-container {
+    margin-top: 24px !important;
+}
+
+ul.qc_voice_to_speech_stt-list {
+    display: inline-flex !important;
+    background: #f1f5f9 !important;
+    padding: 4px !important;
+    border-radius: 10px !important;
+    border-bottom: none !important;
+    gap: 2px !important;
+    width: auto !important;
+    margin-bottom: 16px !important;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.05) !important;
+}
+
+ul.qc_voice_to_speech_stt-list li {
+    padding: 8px 18px !important;
+    cursor: pointer !important;
+    border-radius: 8px !important;
+    background: transparent !important;
+    color: #475569 !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    border: none !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+}
+
+ul.qc_voice_to_speech_stt-list li:hover {
+    color: var(--primary-hover) !important;
+    background: rgba(255, 255, 255, 0.5) !important;
+}
+
+ul.qc_voice_to_speech_stt-list li.active {
+  background: #ffffff !important;
+  color: var(--primary-color) !important;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05) !important;
+  border-bottom: none !important;
+}
+
+/* Beautiful Hot Pink Pro pill badge */
+.qc_voice_pro {
+  background: linear-gradient(135deg, #ec4899, #f43f5e) !important;
+  color: #ffffff !important;
+  padding: 2px 6px !important;
+  border-radius: 4px !important;
+  font-size: 9px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.5px !important;
+  text-transform: uppercase !important;
+  display: inline-block !important;
+}
+
+/* Tab Contents Area styling */
+.qc_voice_to_speech_stt-content {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 12px !important;
+  padding: 24px !important;
+  margin-top: 0 !important;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.01) !important;
+  margin-bottom: 30px;
+}
+
+.qc_voice_to_speech_stt-content.active {
+  display: block !important;
+}
+
+.qc_voice_to_speech_stt-content .qc_voice_to_speech_stt-section {
+  border-bottom: none !important;
+  padding: 0 !important;
+}
+
+/* Custom Text Inputs inside Tabs */
+.qc_voice_to_speech_stt-content input[type="text"],
+.qc_voice_to_speech_stt-section input[type="text"] {
+  width: 100% !important;
+  max-width: 480px !important;
+  padding: 10px 14px !important;
+  border-radius: 8px !important;
+  border: 1px solid var(--border-color) !important;
+  background-color: var(--bg-light) !important;
+  color: var(--text-main) !important;
+  font-size: 13px !important;
+  outline: none !important;
+  transition: all 0.2s ease-in-out !important;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.02) !important;
+  margin: 8px 0 !important;
+}
+
+.qc_voice_to_speech_stt-content input[type="text"]:focus,
+.qc_voice_to_speech_stt-section input[type="text"]:focus {
+  border-color: var(--primary-color) !important;
+  background-color: #ffffff !important;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15) !important;
+}
+
+/* Button & Spinner layouts */
+.qc_voice_to_speech_stt-transcribe-section {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 12px !important;
+  background: transparent !important;
+  border: none !important;
+  margin: 20px 0 !important;
+  padding: 0 !important;
+}
+
+/* Rewrite Panel styling */
+.rewrite-prompt-content {
+  padding-bottom: 12px !important;
+}
+
+.rewrite-prompt-content label {
+  font-size: 13px !important;
+  color: #475569 !important;
+  font-weight: 600 !important;
+}
+
+/* Spinner / Loader */
+#qc_voice_to_speech_stt-loader {
+    width: 22px !important;
+    height: 22px !important;
+    border: 3px solid rgba(79, 70, 229, 0.15) !important;
+    border-radius: 50% !important;
+    border-top-color: var(--primary-color) !important;
+    animation: spin 0.8s linear infinite !important;
+    margin: 0 !important;
+}
+
+/* Result / Textarea Area */
+.result-area {
+    margin-top: 24px !important;
+    border-top: 1px solid #f1f5f9 !important;
+    padding-top: 24px !important;
+}
+
+textarea#qc_voice_to_speech_stt-result {
+    width: 100% !important;
+    min-height: 180px !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 12px !important;
+    background-color: var(--bg-light) !important;
+    color: var(--text-main) !important;
+    font-family: inherit !important;
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+    padding: 16px !important;
+    outline: none !important;
+    transition: all 0.25s ease-in-out !important;
+    resize: vertical !important;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.02) !important;
+    box-sizing: border-box !important;
+}
+
+textarea#qc_voice_to_speech_stt-result:focus {
+    border-color: var(--primary-color) !important;
+    background-color: #ffffff !important;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15) !important;
+}
+
+/* Copy text button alignment inside result area */
+button#btn-copy {
+    position: absolute !important;
+    top: 20px !important;
+    right: 0 !important;
+    background: #ffffff !important;
+    border: 1px solid var(--border-color) !important;
+    padding: 6px 12px !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    border-radius: 6px !important;
+    color: #475569 !important;
+    cursor: pointer !important;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03) !important;
+    transition: all 0.15s ease !important;
+}
+
+button#btn-copy:hover {
+    background: #f8fafc !important;
+    border-color: var(--border-hover) !important;
+}
+
+button#btn-copy.copied {
+    background-color: #ecfdf5 !important;
+    color: #059669 !important;
+    border-color: #10b981 !important;
+}
+
+/* Accordion boxes for general transcribe forms */
+.qc_voice_to_speech_stt-plugin-wrapper .qcld-accordion-box {
+    margin-top: 24px !important;
+    border-radius: 16px !important;
+    box-shadow: var(--card-shadow) !important;
+    background-color: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    padding: 32px !important;
+}
+
+.qc_voice_to_speech_stt-plugin-wrapper .qcld-accordion-box:hover {
+    box-shadow: var(--card-shadow-hover) !important;
+    border-color: #cbd5e1 !important;
+}
+
+.qc_voice_to_speech_stt-plugin-wrapper .qcld-accordion-box h4 {
+    color: #1e293b !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    margin-top: 0 !important;
+    margin-bottom: 20px !important;
+    border-bottom: 1px solid #f1f5f9 !important;
+    padding-bottom: 12px !important;
+}
+
+/* Styled Action Buttons */
+.qc_voice_to_speech_stt-plugin-wrapper .button,
+.qc_voice_to_speech_stt-plugin-wrapper button {
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+    font-size: 13px !important;
+    padding: 10px 20px !important;
+    height: auto !important;
+    line-height: 1.5 !important;
+    transition: all 0.2s ease-in-out !important;
+    text-shadow: none !important;
+    cursor: pointer !important;
+}
+
+.qc_voice_to_speech_stt-plugin-wrapper .button-primary,
+button#btn-transcribe,
+button#qc_voice_stt_youtube_subtitle_generate,
+button#qc_voice_stt_vimeo_subtitle_generate {
+    background: linear-gradient(135deg, #6366f1, #4f46e5) !important;
+    border: none !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 10px rgba(79, 70, 229, 0.25) !important;
+}
+
+.qc_voice_to_speech_stt-plugin-wrapper .button-primary:hover,
+button#btn-transcribe:hover,
+button#qc_voice_stt_youtube_subtitle_generate:hover,
+button#qc_voice_stt_vimeo_subtitle_generate:hover {
+    background: linear-gradient(135deg, #4f46e5, #4338ca) !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 6px 15px rgba(79, 70, 229, 0.35) !important;
+}
+
+.qc_voice_to_speech_stt-plugin-wrapper .button-primary:active,
+button#btn-transcribe:active {
+    transform: translateY(1px) !important;
+    box-shadow: 0 2px 6px rgba(79, 70, 229, 0.2) !important;
+}
+
+/* Secondary Button styling */
+.qc_voice_to_speech_stt-plugin-wrapper .button-secondary,
+button#btn-rewrite {
+    background: linear-gradient(135deg, #ec4899, #d946ef) !important;
+    border: none !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 10px rgba(236, 72, 153, 0.2) !important;
+}
+
+.qc_voice_to_speech_stt-plugin-wrapper .button-secondary:hover,
+button#btn-rewrite:hover:not(:disabled) {
+    background: linear-gradient(135deg, #d946ef, #c084fc) !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 6px 15px rgba(236, 72, 153, 0.3) !important;
+}
+
+.qc_voice_to_speech_stt-plugin-wrapper button:disabled,
+.qc_voice_to_speech_stt-plugin-wrapper .button:disabled {
+    background: #e2e8f0 !important;
+    color: #94a3b8 !important;
+    border: none !important;
+    box-shadow: none !important;
+    cursor: not-allowed !important;
+    transform: none !important;
+}
+
+/* Big Hero Buttons (Create post buttons) */
+.qc_voice_to_speech_stt-plugin-wrapper .button-hero,
+button#create-post-btn {
+    background: linear-gradient(135deg, #06b6d4, #0891b2) !important;
+    border: none !important;
+    color: #ffffff !important;
+    font-size: 14px !important;
+    padding: 12px 28px !important;
+    box-shadow: 0 4px 10px rgba(8, 145, 178, 0.2) !important;
+    width: 100% !important;
+    max-width: 320px !important;
+    text-align: center !important;
+    margin: 15px auto 0 auto !important;
+    display: block !important;
+}
+
+.qc_voice_to_speech_stt-plugin-wrapper .button-hero:hover:not(:disabled),
+button#create-post-btn:hover:not(:disabled) {
+    background: linear-gradient(135deg, #0891b2, #0e7490) !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 6px 15px rgba(8, 145, 178, 0.3) !important;
+}
+
+/* Delete / Reset Buttons */
+.qc_voice_to_speech_stt-plugin-wrapper .button-link-delete,
+button#btn-reset-recording {
+    background: transparent !important;
+    border: 1px solid #fca5a5 !important;
+    color: #ef4444 !important;
+    padding: 6px 12px !important;
+    font-size: 12px !important;
+}
+
+.qc_voice_to_speech_stt-plugin-wrapper .button-link-delete:hover,
+button#btn-reset-recording:hover {
+    background: #fee2e2 !important;
+    border-color: #ef4444 !important;
+}

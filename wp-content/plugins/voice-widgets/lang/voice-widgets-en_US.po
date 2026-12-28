@@ -1,0 +1,1378 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: voice-widgets (AI Translated)\n"
+"Report-Msgid-Bugs-To: https://www.quantumcloud.net/\n"
+"POT-Creation-Date: 2026-09-10 09:08+0000\n"
+"PO-Revision-Date: 2026-09-10 09:08+0000\n"
+"Last-Translator: AI Language Packs <support@quantumcloud.net>\n"
+"Language-Team: English (US) (English (United States))\n"
+"Language: en_US\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: AI Language Packs WordPress Plugin v1.0.2\n"
+
+msgid "Settings"
+msgstr "Settings"
+
+msgid "Support"
+msgstr "Support"
+
+msgid "Please log in to view your test results."
+msgstr "Please log in to view your test results."
+
+msgid "Unknown Test"
+msgstr "Unknown Test"
+
+msgid "Your Speaking Test Results"
+msgstr "Your Speaking Test Results"
+
+msgid "You haven't taken any tests yet."
+msgstr "You haven't taken any tests yet."
+
+msgid "Date"
+msgstr "Date"
+
+msgid "Test Name"
+msgstr "Test Name"
+
+msgid "Score"
+msgstr "Score"
+
+msgid "Action"
+msgstr "Action"
+
+msgid "View Details"
+msgstr "View Details"
+
+msgid "No details"
+msgstr "No details"
+
+msgid "Session not found."
+msgstr "Session not found."
+
+msgid "Back to List"
+msgstr "Back to List"
+
+msgid "Detail Results"
+msgstr "Detail Results"
+
+msgid "Target Sentence:"
+msgstr "Target Sentence:"
+
+msgid "Your Transcription:"
+msgstr "Your Transcription:"
+
+msgid "Score:"
+msgstr "Score:"
+
+msgid "Name"
+msgstr "Name"
+
+msgid "Email"
+msgstr "Email"
+
+msgid "Please provide a valid test ID."
+msgstr "Please provide a valid test ID."
+
+msgid "No levels defined for this test."
+msgstr "No levels defined for this test."
+
+msgid "Your Name"
+msgstr "Your Name"
+
+msgid "Enter your name"
+msgstr "Enter your name"
+
+msgid "Your Email"
+msgstr "Your Email"
+
+msgid "Enter your email"
+msgstr "Enter your email"
+
+msgid "Not Recorded"
+msgstr "Not Recorded"
+
+msgid "Start Speaking"
+msgstr "Start Speaking"
+
+msgid "Recording..."
+msgstr "Recording..."
+
+msgid "Try Again"
+msgstr "Try Again"
+
+msgid "Submit Full Test"
+msgstr "Submit Full Test"
+
+msgid "Stop Speaking"
+msgstr "Stop Speaking"
+
+msgid "Processing..."
+msgstr "Processing..."
+
+msgid "Selected exams deleted."
+msgstr "Selected exams deleted."
+
+msgid "Speaking Test Result"
+msgstr "Speaking Test Result"
+
+msgid "Speaking Test Results"
+msgstr "Speaking Test Results"
+
+msgid "You can show speaking test each student result front view by shortcode: [qcld_stt_learning_mode_results]"
+msgstr "You can show speaking test each student result front view by shortcode: [qcld_stt_learning_mode_results]"
+
+msgid "Search"
+msgstr "Search"
+
+msgid "Username, Email..."
+msgstr "Username, Email..."
+
+msgid "All Tests"
+msgstr "All Tests"
+
+msgid "From Date"
+msgstr "From Date"
+
+msgid "To Date"
+msgstr "To Date"
+
+msgid "Score Range"
+msgstr "Score Range"
+
+msgid "Apply Filters"
+msgstr "Apply Filters"
+
+msgid "Reset"
+msgstr "Reset"
+
+msgid "Invalid record ID."
+msgstr "Invalid record ID."
+
+msgid "Speaking Test Exam Details"
+msgstr "Speaking Test Exam Details"
+
+msgid "Back to Results"
+msgstr "Back to Results"
+
+msgid "Total Manual Score: %d / %d"
+msgstr "Total Manual Score: %d / %d"
+
+msgid "Student Information"
+msgstr "Student Information"
+
+msgid "Exam Context"
+msgstr "Exam Context"
+
+msgid "Test Name:"
+msgstr "Test Name:"
+
+msgid "Session ID:"
+msgstr "Session ID:"
+
+msgid "Audio Recording:"
+msgstr "Audio Recording:"
+
+msgid "No recording found."
+msgstr "No recording found."
+
+msgid "AI Transcription:"
+msgstr "AI Transcription:"
+
+msgid "AI Evaluation:"
+msgstr "AI Evaluation:"
+
+msgid "Manual Score:"
+msgstr "Manual Score:"
+
+msgid "Save Score"
+msgstr "Save Score"
+
+msgid "Total Manual Score:"
+msgstr "Total Manual Score:"
+
+msgid "Student Detail"
+msgstr "Student Detail"
+
+msgid "Total Score"
+msgstr "Total Score"
+
+msgid "Exam Progress"
+msgstr "Exam Progress"
+
+msgid "Actions"
+msgstr "Actions"
+
+msgid "Delete"
+msgstr "Delete"
+
+msgid "User"
+msgstr "User"
+
+msgid "Guest"
+msgstr "Guest"
+
+msgid "%d sentence(s) recorded"
+msgstr "%d sentence(s) recorded"
+
+msgid "View Full Exam"
+msgstr "View Full Exam"
+
+msgid "Speaking Tests"
+msgstr "Speaking Tests"
+
+msgid "Speaking Test"
+msgstr "Speaking Test"
+
+msgid "Add New Test"
+msgstr "Add New Test"
+
+msgid "Add New Speaking Test"
+msgstr "Add New Speaking Test"
+
+msgid "Edit Speaking Test"
+msgstr "Edit Speaking Test"
+
+msgid "New Speaking Test"
+msgstr "New Speaking Test"
+
+msgid "View Speaking Test"
+msgstr "View Speaking Test"
+
+msgid "Search Speaking Tests"
+msgstr "Search Speaking Tests"
+
+msgid "No speaking tests found"
+msgstr "No speaking tests found"
+
+msgid "No speaking tests found in Trash"
+msgstr "No speaking tests found in Trash"
+
+msgid "Parent Speaking Test:"
+msgstr "Parent Speaking Test:"
+
+msgid "Voice Speaking Tests"
+msgstr "Voice Speaking Tests"
+
+msgid "Speaking Test Options"
+msgstr "Speaking Test Options"
+
+msgid "Add multiple sentences for this speaking test. Each sentence will be shown as a level on the frontend."
+msgstr "Add multiple sentences for this speaking test. Each sentence will be shown as a level on the frontend."
+
+msgid "Level Label (e.g. Phase 1):"
+msgstr "Level Label (e.g. Phase 1):"
+
+msgid "Level Sentence:"
+msgstr "Level Sentence:"
+
+msgid "Remove Level"
+msgstr "Remove Level"
+
+msgid "Add New Level"
+msgstr "Add New Level"
+
+msgid "Shortcode:"
+msgstr "Shortcode:"
+
+msgid "Use this shortcode to show all active levels on any page."
+msgstr "Use this shortcode to show all active levels on any page."
+
+msgid "Level Label (e.g. Phase {n}):"
+msgstr "Level Label (e.g. Phase {n}):"
+
+msgid "Shortcode"
+msgstr "Shortcode"
+
+msgid "Copy to clipboard"
+msgstr "Copy to clipboard"
+
+msgid "Copy"
+msgstr "Copy"
+
+msgid "Try our Free AI ChatBot - WPBot"
+msgstr "Try our Free AI ChatBot - WPBot"
+
+msgid "Get the Best ChatBot for WordPress – WPBot"
+msgstr "Get the Best ChatBot for WordPress – WPBot"
+
+msgid "Do more than just chat with your ChatBot!"
+msgstr "Do more than just chat with your ChatBot!"
+
+msgid "Do more than just chat with your ChatBot"
+msgstr "Do more than just chat with your ChatBot"
+
+msgid "More Leads, Conversions"
+msgstr "More Leads, Conversions"
+
+msgid "Satisfied customers while"
+msgstr "Satisfied customers while"
+
+msgid "saving time"
+msgstr "saving time"
+
+msgid "increasing your"
+msgstr "increasing your"
+
+msgid "business opportunities"
+msgstr "business opportunities"
+
+msgid "WPBot is the best ChatBot for WordPress to improve user engagement,"
+msgstr "WPBot is the best ChatBot for WordPress to improve user engagement,"
+
+msgid "Generate Leads,"
+msgstr "Generate Leads,"
+
+msgid "provide"
+msgstr "provide"
+
+msgid "Automated Live"
+msgstr "Automated Live"
+
+msgid "customer"
+msgstr "customer"
+
+msgid "support"
+msgstr "support"
+
+msgid "across your website"
+msgstr "across your website"
+
+msgid "social platforms."
+msgstr "social platforms."
+
+msgid "The"
+msgstr "The"
+
+msgid "AI Insight"
+msgstr "AI Insight"
+
+msgid "feature analyzes chat histories"
+msgstr "feature analyzes chat histories"
+
+msgid "reveals what your users want."
+msgstr "reveals what your users want."
+
+msgid "Deliver AI-powered ChatBot services from your websites with LLMs like"
+msgstr "Deliver AI-powered ChatBot services from your websites with LLMs like"
+
+msgid "OpenAI"
+msgstr "OpenAI"
+
+msgid "(ChatGPT), Gemini etc. along with many built-in, powerful features like"
+msgstr "(ChatGPT), Gemini etc. along with many built-in, powerful features like"
+
+msgid "Live"
+msgstr "Live"
+
+msgid "Chat, Chat"
+msgstr "Chat, Chat"
+
+msgid "Histories"
+msgstr "Histories"
+
+msgid "Conversational forms"
+msgstr "Conversational forms"
+
+msgid "Webhooks"
+msgstr "Webhooks"
+
+msgid "more!"
+msgstr "more!"
+
+msgid "Need More Assistance?"
+msgstr "Need More Assistance?"
+
+msgid "Our support team is ready to help you with any issues or custom requests."
+msgstr "Our support team is ready to help you with any issues or custom requests."
+
+msgid "Knowledge Base"
+msgstr "Knowledge Base"
+
+msgid "Get Direct Support"
+msgstr "Get Direct Support"
+
+msgid "Handcrafted for productivity."
+msgstr "Handcrafted for productivity."
+
+msgid "By %s"
+msgstr "By %s"
+
+msgctxt "plugin"
+msgid "Install %s now"
+msgstr "Install %s now"
+
+msgid "Install Now"
+msgstr "Install Now"
+
+msgctxt "plugin"
+msgid "Cannot Install"
+msgstr "Cannot Install"
+
+msgctxt "plugin"
+msgid "Update %s now"
+msgstr "Update %s now"
+
+msgid "Update Now"
+msgstr "Update Now"
+
+msgctxt "plugin"
+msgid "Cannot Update"
+msgstr "Cannot Update"
+
+msgctxt "plugin"
+msgid "Active"
+msgstr "Active"
+
+msgid "Activate"
+msgstr "Activate"
+
+msgctxt "plugin"
+msgid "Activate %s"
+msgstr "Activate %s"
+
+msgid "Network Activate"
+msgstr "Network Activate"
+
+msgctxt "plugin"
+msgid "Network Activate %s"
+msgstr "Network Activate %s"
+
+msgctxt "plugin"
+msgid "Installed"
+msgstr "Installed"
+
+msgid "More Details"
+msgstr "More Details"
+
+msgid "This plugin doesn&#8217;t work with your versions of WordPress and PHP."
+msgstr "This plugin doesn’t work with your versions of WordPress and PHP."
+
+msgid "<a href=\"%1$s\">Please update WordPress</a>, and then <a href=\"%2$s\">learn more about updating PHP</a>."
+msgstr "<a href=\"%1$s\">Please update WordPress</a>, and then <a href=\"%2$s\">learn more about updating PHP</a>."
+
+msgid "<a href=\"%s\">Please update WordPress</a>."
+msgstr "<a href=\"%s\">Please update WordPress</a>."
+
+msgid "<a href=\"%s\">Learn more about updating PHP</a>."
+msgstr "<a href=\"%s\">Learn more about updating PHP</a>."
+
+msgid "This plugin doesn&#8217;t work with your version of WordPress."
+msgstr "This plugin doesn’t work with your version of WordPress."
+
+msgid "This plugin doesn&#8217;t work with your version of PHP."
+msgstr "This plugin doesn’t work with your version of PHP."
+
+msgid "Live Preview"
+msgstr "Live Preview"
+
+msgid "Update To Pro"
+msgstr "Update To Pro"
+
+msgid "More WordPress Goodies for You!"
+msgstr "More WordPress Goodies for You!"
+
+msgid "Check Out Some of Our Other Works that Might Make Your Website Better"
+msgstr "Check Out Some of Our Other Works that Might Make Your Website Better"
+
+msgid "All our Pro Version users get Premium, Guaranteed Quick, One on One Priority Support."
+msgstr "All our Pro Version users get Premium, Guaranteed Quick, One on One Priority Support."
+
+msgid "Get Priority Support "
+msgstr "Get Priority Support "
+
+msgid "Online KnowledgeBase"
+msgstr "Online KnowledgeBase"
+
+msgid "Get Support for Free Version"
+msgstr "Get Support for Free Version"
+
+msgid ""
+"Problem in processing your form submission request! Apologies for the inconveniences.<br> \n"
+"Please email to <span style=\"color:#22A0C9;font-weight:bold !important;font-size:14px \"> quantumcloud@gmail.com </span> with any feedback. We will get back to you right away!"
+msgstr ""
+"Problem in processing your form submission request! Apologies for the inconveniences.<br> \n"
+"Please email to <span style=\"color:#22A0C9;font-weight:bold !important;font-size:14px\"> quantumcloud@gmail.com </span> with any feedback. We will get back to you right away!"
+
+msgid "Please fill up all the requried form fields."
+msgstr "Please fill up all the required form fields."
+
+msgid "Invalid email address."
+msgstr "Invalid email address."
+
+msgid "Support Request Details:"
+msgstr "Support Request Details:"
+
+msgid "Subject"
+msgstr "Subject"
+
+msgid "Message"
+msgstr "Message"
+
+msgid "Sent Via the Plugin"
+msgstr "Sent Via the Plugin"
+
+msgid "Mail sent from:"
+msgstr "Mail sent from:"
+
+msgid "URL:"
+msgstr "URL:"
+
+msgid "Mail Generated on:"
+msgstr "Mail Generated on:"
+
+msgid "From Plugin Support Page:"
+msgstr "From Plugin Support Page:"
+
+msgid "Your email was sent successfully. Thanks!"
+msgstr "Your email was sent successfully. Thanks!"
+
+msgid "Voice Transcription"
+msgstr "Voice Transcription"
+
+msgid "OpenAI Voice Transcriber"
+msgstr "OpenAI Voice Transcriber"
+
+msgid "Upload or Record"
+msgstr "Upload or Record"
+
+msgid "Transcription service requires "
+msgstr "Transcription service requires "
+
+msgid "OpenAI integration."
+msgstr "OpenAI integration."
+
+msgid " Add your API key in the setting and fund your OpenAI account."
+msgstr " Add your API key in the setting and fund your OpenAI account."
+
+msgid "In the Free version, only MP3 file type is supported for transcription. WAV, M4A, AAC, OGG, MP4 etc. are available with the Pro versions."
+msgstr "In the Free version, only MP3 file type is supported for transcription. WAV, M4A, AAC, OGG, MP4 etc. are available with the Pro versions."
+
+msgid "OR"
+msgstr "OR"
+
+msgid "Start Recording"
+msgstr "Start Recording"
+
+msgid "Select Language:"
+msgstr "Select Language:"
+
+msgid "Review Recording:"
+msgstr "Review Recording:"
+
+msgid "Reset & Re-record"
+msgstr "Reset &amp; Re-record"
+
+msgid "Transcribe"
+msgstr "Transcribe"
+
+msgid "YouTube Transcribe"
+msgstr "YouTube Transcribe"
+
+msgid "Pro Feature"
+msgstr "Pro Feature"
+
+msgid "Vimeo Transcribe"
+msgstr "Vimeo Transcribe"
+
+msgid "YouTube Video ID"
+msgstr "YouTube Video ID"
+
+msgid "Write YouTube Video ID"
+msgstr "Write YouTube Video ID"
+
+msgid "EX: https://www.youtube.com/watch?v="
+msgstr "EX: https://www.youtube.com/watch?v="
+
+msgid "Get Transcript"
+msgstr "Get Transcript"
+
+msgid "Vimeo Video ID"
+msgstr "Vimeo Video ID"
+
+msgid "Write Vimeo Video ID"
+msgstr "Write Vimeo Video ID"
+
+msgid "https://vimeo.com/"
+msgstr "https://vimeo.com/"
+
+msgid "Rewrite"
+msgstr "Rewrite"
+
+msgid "Rewrite Prompt"
+msgstr "Rewrite Prompt"
+
+msgid "( You can change prompt )"
+msgstr "( You can change prompt )"
+
+msgid "Convert this raw transcript into a structured WordPress post without any HTML heading or other tags."
+msgstr "Convert this raw transcript into a structured WordPress post without any HTML heading or other tags."
+
+msgid "AI Rewrite"
+msgstr "AI Rewrite"
+
+msgid "Final Post Result"
+msgstr "Final Post Result"
+
+msgid "AI-generated post will appear here..."
+msgstr "AI-generated post will appear here..."
+
+msgid "Copy Text"
+msgstr "Copy Text"
+
+msgid "Create WordPress Post"
+msgstr "Create WordPress Post"
+
+msgid "Audio to Text Transcription"
+msgstr "Audio to Text Transcription"
+
+msgid " The Audio Transcription feature requires OpenAI Api integration. Please Enable OpenAI and add the API key"
+msgstr "The Audio Transcription feature requires OpenAI Api integration. Please Enable OpenAI and add the API key"
+
+msgid "MP3 to Text Transcribe"
+msgstr "MP3 to Text Transcribe"
+
+msgid "Paste this shortcode anywhere on a page where you want the MP3 To Text Transcribe button to show"
+msgstr "Paste this shortcode anywhere on a page where you want the MP3 To Text Transcribe button to show"
+
+msgid "You can change the text \"Transcribe\" button text from here"
+msgstr "You can change the text \"Transcribe\" button text from here"
+
+msgid "You can change the text \"Final Post Result\" button text from here"
+msgstr "You can change the text \"Final Post Result\" button text from here"
+
+msgid "Max File Size"
+msgstr "Max File Size"
+
+msgid " ( MB ) "
+msgstr " ( MB ) "
+
+msgid "You can change the Max File Size"
+msgstr "You can change the Max File Size"
+
+msgid "Voice Widgets Pro Features"
+msgstr "Voice Widgets Pro Features"
+
+msgid "Voice Widgets Pro"
+msgstr "Voice Widgets Pro"
+
+msgid "Integrations with other plugins"
+msgstr "Integrations with other plugins"
+
+msgid "Contact Form 7 (CF7) & WPForms"
+msgstr "Contact Form 7 (CF7) &amp; WPForms"
+
+msgid "Gravity Forms & Formidable Forms"
+msgstr "Gravity Forms &amp; Formidable Forms"
+
+msgid "Fluent Forms & Asgaros Forum"
+msgstr "Fluent Forms &amp; Asgaros Forum"
+
+msgid "BBPress & BuddyBoss Forums"
+msgstr "BBPress &amp; BuddyBoss Forums"
+
+msgid "WooCommerce Product Reviews"
+msgstr "WooCommerce Product Reviews"
+
+msgid "CF7 form submissions saved in DB"
+msgstr "CF7 form submissions saved in DB"
+
+msgid "Recorded voice link sent by email"
+msgstr "Recorded voice link sent by email"
+
+msgid "Stand Alone Voice Message Forms"
+msgstr "Stand Alone Voice Message Forms"
+
+msgid "Floating Icon & Standalone Forms"
+msgstr "Floating Icon &amp; Standalone Forms"
+
+msgid "5+ Premium Design Templates"
+msgstr "5+ Premium Design Templates"
+
+msgid "Additional text Form after voice"
+msgstr "Additional text Form after voice"
+
+msgid "Call to Action (CTA) Button Link"
+msgstr "Call to Action (CTA) Button Link"
+
+msgid "Upload external Audio files"
+msgstr "Upload external Audio files"
+
+msgid "Customize Colors & Unlimited length"
+msgstr "Customize Colors &amp; Unlimited length"
+
+msgid "Text to Speech"
+msgstr "Text to Speech"
+
+msgid "Read website contents to users"
+msgstr "Read website contents to users"
+
+msgid "One-click Enable for pages/posts"
+msgstr "One-click Enable for pages/posts"
+
+msgid "20+ Voices & Multiple Languages"
+msgstr "20+ Voices &amp; Multiple Languages"
+
+msgid "Floating \"Listen to this\" button"
+msgstr "Floating \"Listen to this\" button"
+
+msgid "Compatible with Elementor & CPTs"
+msgstr "Compatible with Elementor &amp; CPTs"
+
+msgid "Transcribe Audios & Voice Transcriptions"
+msgstr "Transcribe Audios &amp; Voice Transcriptions"
+
+msgid "AI Powered by OpenAI Whisper"
+msgstr "AI Powered by OpenAI Whisper"
+
+msgid "YouTube & Vimeo Transcriptions"
+msgstr "YouTube &amp; Vimeo Transcriptions"
+
+msgid "Direct Microphone Transcription"
+msgstr "Direct Microphone Transcription"
+
+msgid "Rewrite & Convert to Blog posts"
+msgstr "Rewrite &amp; Convert to Blog posts"
+
+msgid "Upload MP3, WAV, M4A, OGG files"
+msgstr "Upload MP3, WAV, M4A, OGG files"
+
+msgid "Speech to Text"
+msgstr "Speech to Text"
+
+msgid "Convert spoken words to text"
+msgstr "Convert spoken words to text"
+
+msgid "Dictation for any Form Field"
+msgstr "Dictation for any Form Field"
+
+msgid "Google Cloud Speech integration"
+msgstr "Google Cloud Speech integration"
+
+msgid "Works with WooCommerce Reviews"
+msgstr "Works with WooCommerce Reviews"
+
+msgid "Supports all Major languages"
+msgstr "Supports all Major languages"
+
+msgid "Language Learning Mode"
+msgstr "Language Learning Mode"
+
+msgid "Speaking Tests & AI Grading"
+msgstr "Speaking Tests &amp; AI Grading"
+
+msgid "Dual Waveform Visualizer"
+msgstr "Dual Waveform Visualizer"
+
+msgid "AI-Powered Contextual Roleplay"
+msgstr "AI-Powered Contextual Roleplay"
+
+msgid "Automated Spaced Repetition (SRS)"
+msgstr "Automated Spaced Repetition (SRS)"
+
+msgid "CSV Bulk Upload for Word-lists"
+msgstr "CSV Bulk Upload for Word-lists"
+
+msgid "AI Word-List Generator (OpenAI)"
+msgstr "AI Word-List Generator (OpenAI)"
+
+msgid "View Full Feature List"
+msgstr "View Full Feature List"
+
+msgid "Upgrade to Pro Now"
+msgstr "Upgrade to Pro Now"
+
+msgid "Upload Audio file"
+msgstr "Upload Audio file"
+
+msgid "AI Rewritten Post"
+msgstr "AI Rewritten Post"
+
+msgid "Transcribing Audio..."
+msgstr "Transcribing Audio..."
+
+msgid "Record Audio"
+msgstr "Record Audio"
+
+msgid "Upload Audio"
+msgstr "Upload Audio"
+
+msgid "Select A Template:"
+msgstr "Select A Template:"
+
+msgid "Call to Action Text:"
+msgstr "Call to Action Text:"
+
+msgid "Call to Action Button Label:"
+msgstr "Call to Action Button Label:"
+
+msgid "Call to Action Button URL:"
+msgstr "Call to Action Button URL:"
+
+msgid "Link Open in New Tab:"
+msgstr "Link Open in New Tab:"
+
+msgid "Welcome to the Voice Widget for Contact Form 7"
+msgstr "Welcome to the Voice Widget for Contact Form 7"
+
+msgid "Getting Started"
+msgstr "Getting Started"
+
+msgid "How can I enter voice message field to my contact forms?"
+msgstr "How can I enter voice message field to my contact forms?"
+
+msgid "Navigate to Contact form 7->Add/Edit a form in wp-admin and Press the Voice Message button to insert shortcode in the form."
+msgstr "Navigate to Contact form 7-&gt;Add/Edit a form in wp-admin and Press the Voice Message button to insert shortcode in the form."
+
+msgid "How can I set voice field with Contact from 7 email  setting?"
+msgstr "How can I set voice field with Contact from 7 email setting?"
+
+msgid "Navigate to Contact form 7->Add/Edit. Select the Mail tab and add [qcwpvoicemessage] this shortcode with your mail body."
+msgstr "Navigate to Contact form 7-&gt;Add/Edit. Select the Mail tab and add [qcwpvoicemessage] this shortcode with your mail body."
+
+msgid "Where Can I Listen to my Voice Message?"
+msgstr "Where Can I Listen to my Voice Message?"
+
+msgid "If a user records a voice message, you will receive a link in the email sent by Contact Form 7.  In the Pro Version, the voice messages can be accessed from a sub menu of voice widgets"
+msgstr "If a user records a voice message, you will receive a link in the email sent by Contact Form 7. In the Pro Version, the voice messages can be accessed from a sub menu of voice widgets"
+
+msgid "I received a email but not voice message?"
+msgstr "I received a email but not voice message?"
+
+msgid "Make sure you add this [qcwpvoicemessage] shortcode to your contact form 7 mail body. Then if a user records a voice message, you will receive a link in the email sent by Contact Form 7"
+msgstr "Make sure you add this [qcwpvoicemessage] shortcode to your contact form 7 mail body. Then if a user records a voice message, you will receive a link in the email sent by Contact Form 7"
+
+msgid "How can I use CF7 Audio Record with Zapier Webhook"
+msgstr "How can I use CF7 Audio Record with Zapier Webhook"
+
+msgid "You can use Zapier Webhook with"
+msgstr "You can use Zapier Webhook with"
+
+msgid "CF7 to Webhook"
+msgstr "CF7 to Webhook"
+
+msgid "plugin"
+msgstr "plugin"
+
+msgid "Please install CF7 to Webhook plugin and following below step"
+msgstr "Please install CF7 to Webhook plugin and following below step"
+
+msgid "STEP 1"
+msgstr "STEP 1"
+
+msgid "Enable Audio Record Zapier Webhook from Voice Widgets -> Settings"
+msgstr "Enable Audio Record Zapier Webhook from Voice Widgets -&gt; Settings"
+
+msgid "STEP 2"
+msgstr "STEP 2"
+
+msgid "Set Special Mail Tags Field with"
+msgstr "Set Special Mail Tags Field with"
+
+msgid "[qcwpvoicemessage]"
+msgstr "[qcwpvoicemessage]"
+
+msgid "Configure your voice messaging settings below."
+msgstr "Configure your voice messaging settings below."
+
+msgid "General Settings"
+msgstr "General Settings"
+
+msgid "Help"
+msgstr "Help"
+
+msgid "Record Audio Button Text"
+msgstr "Record Audio Button Text"
+
+msgid "The text displayed on the main record button."
+msgstr "The text displayed on the main record button."
+
+msgid "Speak Now Message"
+msgstr "Speak Now Message"
+
+msgid "Instructions shown when the user starts speaking."
+msgstr "Instructions shown when the user starts speaking."
+
+msgid "Stop & Save Button Text"
+msgstr "Stop &amp; Save Button Text"
+
+msgid "Text for the button that finishes the recording."
+msgstr "Text for the button that finishes the recording."
+
+msgid "Canvas Error Message"
+msgstr "Canvas Error Message"
+
+msgid "Error message if the visualizer cannot be displayed."
+msgstr "Error message if the visualizer cannot be displayed."
+
+msgid "Processing Request Message"
+msgstr "Processing Request Message"
+
+msgid "Shown while the audio is being processed."
+msgstr "Shown while the audio is being processed."
+
+msgid "Audio Output Format"
+msgstr "Audio Output Format"
+
+msgid "Default (.mp3)"
+msgstr "Default (.mp3)"
+
+msgid "selected"
+msgstr "selected"
+
+msgid "MP3 (MPEG-1 Audio Layer III)"
+msgstr "MP3 (MPEG-1 Audio Layer III)"
+
+msgid "Waveform Audio (.wav)"
+msgstr "Waveform Audio (.wav)"
+
+msgid "Ogg Vorbis (.ogg)"
+msgstr "Ogg Vorbis (.ogg)"
+
+msgid "Max Record Duration (Min)"
+msgstr "Max Record Duration (Min)"
+
+msgid "Max recording duration in minutes. Default is 10."
+msgstr "Max recording duration in minutes. Default is 10."
+
+msgid "Zapier Webhook"
+msgstr "Zapier Webhook"
+
+msgid "Enable Zapier Webhook Integration"
+msgstr "Enable Zapier Webhook Integration"
+
+msgid "Voice Addon Settings Page"
+msgstr "Voice Addon Settings Page"
+
+msgid "Enable Speech To Text "
+msgstr "Enable Speech To Text "
+
+msgid "Select this option to enable Speech to Text on your voice widgets"
+msgstr "Select this option to enable Speech to Text on your voice widgets"
+
+msgid "Speech To Text Type"
+msgstr "Speech To Text Type"
+
+msgid "Browser based "
+msgstr "Browser based "
+
+msgid "Google "
+msgstr "Google "
+
+msgid "OpenAI "
+msgstr "OpenAI "
+
+msgid "Browser based Speech to Text is not as advanced and not supported in all the browsers"
+msgstr "Browser based Speech to Text is not as advanced and not supported in all the browsers"
+
+msgid "Google Cloud Speech or OpenAI provide more accurate results"
+msgstr "Google Cloud Speech or OpenAI provide more accurate results"
+
+msgid "** OpenAI is required for Spoken Test advanced features like Advanced Audio-Visual Feedback Tools, “Shadowing” Visualizer, AI-Powered Contextual Roleplay, SRS etc."
+msgstr "** OpenAI is required for Spoken Test advanced features like Advanced Audio-Visual Feedback Tools, “Shadowing” Visualizer, AI-Powered Contextual Roleplay, SRS etc."
+
+msgid "Upgrade your PHP to 8.2+ and check again here. (if version is less than 8.2)"
+msgstr "Upgrade your PHP to 8.2+ and check again here. (if version is less than 8.2)"
+
+msgid "Your PHP Version is "
+msgstr "Your PHP Version is "
+
+msgid "PHP Version 8.2+ is required for Google Cloud to work."
+msgstr "PHP Version 8.2+ is required for Google Cloud to work."
+
+msgid "Your PHP Version is"
+msgstr "Your PHP Version is"
+
+msgid "Download and Install the Google Client"
+msgstr "Download and Install the Google Client"
+
+msgid "Google Project ID"
+msgstr "Google Project ID"
+
+msgid "Google project ID."
+msgstr "Google project ID."
+
+msgid "Please see this article"
+msgstr "Please see this article"
+
+msgid "Voice Addon Google API Setup"
+msgstr "Voice Addon Google API Setup"
+
+msgid "Private Key"
+msgstr "Private Key"
+
+msgid "Private key for the google service account"
+msgstr "Private key for the google service account"
+
+msgid "Google Bucket Name"
+msgstr "Google Bucket Name"
+
+msgid "Google"
+msgstr "Google"
+
+msgid "cloud-storage"
+msgstr "cloud-storage"
+
+msgid " Bucket Name."
+msgstr " Bucket Name."
+
+msgid "OpenAi API Key"
+msgstr "OpenAi API Key"
+
+msgid "Register with OpenAI platform and get your API key from "
+msgstr "Register with OpenAI platform and get your API key from "
+
+msgid "here:"
+msgstr "here:"
+
+msgid "You have to pre-purchase credit. Set up your"
+msgstr "You have to pre-purchase credit. Set up your"
+
+msgid "Billing account"
+msgstr "Billing account"
+
+msgid "Billing account and add 5$ to your API account for testing. You can enable Auto Refill a set amount from your credit card."
+msgstr "Billing account and add 5$ to your API account for testing. You can enable Auto Refill a set amount from your credit card."
+
+msgid "Language Name"
+msgstr "Language Name"
+
+msgid "See all supported Language Code here:"
+msgstr "See all supported Language Code here:"
+
+msgid "https://cloud.google.com/text-to-speech/docs/voices"
+msgstr "https://cloud.google.com/text-to-speech/docs/voices"
+
+msgid "Leave empty for default"
+msgstr "Leave empty for default"
+
+msgid " en-US-Standard-A."
+msgstr " en-US-Standard-A."
+
+msgid " This will be the default language used everywhere."
+msgstr " This will be the default language used everywhere."
+
+msgid "Language Code"
+msgstr "Language Code"
+
+msgid " en-US. "
+msgstr " en-US. "
+
+msgid "Use Shortcode"
+msgstr "Use Shortcode"
+
+msgid "Paste this shortcode anywhere on a page where you want the STT button to show"
+msgstr "Paste this shortcode anywhere on a page where you want the STT button to show"
+
+msgid "Enable Voice Search"
+msgstr "Enable Voice Search"
+
+msgid "Select this option to enable Speech to Text on wp Search Form"
+msgstr "Select this option to enable Speech to Text on wp Search Form"
+
+msgid "Enable Voice Auto Submit"
+msgstr "Enable Voice Auto Submit"
+
+msgid "Select this option to enable for Form Auto Submit"
+msgstr "Select this option to enable for Form Auto Submit"
+
+msgid "Remove Submit Button"
+msgstr "Remove Submit Button"
+
+msgid "Select this option to Remove Form Submit Button"
+msgstr "Select this option to Remove Form Submit Button"
+
+msgid "Style"
+msgstr "Style"
+
+msgid "Style 1"
+msgstr "Style 1"
+
+msgid "Style 2"
+msgstr "Style 2"
+
+msgid "Enable language"
+msgstr "Enable language"
+
+msgid "Select this option to enable Frontend Language Settings"
+msgstr "Select this option to enable Frontend Language Settings"
+
+msgid "Upgrade to Pro"
+msgstr "Upgrade to Pro"
+
+msgid "Learning Mode Shortcode"
+msgstr "Learning Mode Shortcode"
+
+msgid "The Speech to Text Learning mode is useful to learn a new language. It allows a learner to speak words or sentences and have the Google Cloud Speech try to recognize the words. The learner can immediately play back the spoken words to try and understand what went wrong if the words cannot be recognized by the Google Cloud Speech"
+msgstr "The Speech to Text Learning mode is useful to learn a new language. It allows a learner to speak words or sentences and have the Google Cloud Speech try to recognize the words. The learner can immediately play back the spoken words to try and understand what went wrong if the words cannot be recognized by the Google Cloud Speech."
+
+msgid "Select this option to enable Speech to Text on your form fields. This works for all kinds of Forms and Even WooCommerce Product Review submissions"
+msgstr "Select this option to enable Speech to Text on your form fields. This works for all kinds of Forms and even WooCommerce Product Review submissions."
+
+msgid "Speech to Text Form Field IDs"
+msgstr "Speech to Text Form Field IDs"
+
+msgid "Speech to Text Settings Example"
+msgstr "Speech to Text Settings Example"
+
+msgid "Provide valid form"
+msgstr "Provide valid form."
+
+msgid "Field ID OR Class Name"
+msgstr "Field ID OR Class Name"
+
+msgid "Voice text will be added to this field."
+msgstr "Voice text will be added to this field."
+
+msgid "You can add multiple ID OR Class Name as coma(,) seperated value"
+msgstr "You can add multiple ID OR Class Name as comma (,) separated value."
+
+msgid "You can enable the Speech to Text feature on any form field by following the steps below. This works for all kinds of Forms and Even WooCommerce Product Review submissions:"
+msgstr "You can enable the Speech to Text feature on any form field by following the steps below. This works for all kinds of Forms and even WooCommerce Product Review submissions:"
+
+msgid "Steps"
+msgstr "Steps"
+
+msgid "First create your forms as you normally would and publish it on your page"
+msgstr "First create your forms as you normally would and publish it on your page."
+
+msgid "Go to the page on the front end where you have the form. You need to find the Class or ID name of the form field where you want the Speech to Text option to appear by Inspecting the page. See the section below how you can do that"
+msgstr "Go to the page on the front end where you have the form. You need to find the Class or ID name of the form field where you want the Speech to Text option to appear by inspecting the page. See the section below how you can do that."
+
+msgid "Copy the Class or ID name and paste in the \"Speech to Text Form Field IDs\" field"
+msgstr "Copy the Class or ID name and paste in the \"Speech to Text Form Field IDs\" field."
+
+msgid "If you want to add the STT feature to multiple forms and fields, add them all in the Speech to Text Form Field IDs field by"
+msgstr "If you want to add the STT feature to multiple forms and fields, add them all in the Speech to Text Form Field IDs field by"
+
+msgid "separating the Class or IDs with COMMA"
+msgstr "separating the Class or IDs with COMMA."
+
+msgid "You can find the \"Speech to Text Form Field IDs\" very easily by Inspecting element. To do that Right Click on the form field where you want to add STT and select Inspect following the screenshots below and copy the Class/ID name:"
+msgstr "You can find the \"Speech to Text Form Field IDs\" very easily by inspecting element. To do that, right-click on the form field where you want to add STT and select Inspect following the screenshots below and copy the Class/ID name:"
+
+msgid "Paste the Class/ID in the \"Speech to Text Form Field IDs\" field."
+msgstr "Paste the Class/ID in the \"Speech to Text Form Field IDs\" field."
+
+msgid "You can also find the form Field ID/class name using the browser's developer tools like below"
+msgstr "You can also find the form Field ID/class name using the browser's developer tools like below."
+
+msgid "Frontend View"
+msgstr "Frontend View"
+
+msgid "Clear any cache plugin and check the form - the Speech to Text fields will be added automatically."
+msgstr "Clear any cache plugin and check the form - the Speech to Text fields will be added automatically."
+
+msgid "Product Review"
+msgstr "Product Review"
+
+msgid " Select this option to enable Speech To Text for WooCommerce Product Review"
+msgstr "Select this option to enable Speech To Text for WooCommerce Product Review."
+
+msgid "language"
+msgstr "language"
+
+msgid "You can change the text \"language\" from here"
+msgstr "You can change the text \"language\" from here."
+
+msgid "Text to Speech Settings"
+msgstr "Text to Speech Settings"
+
+msgid "General TTS Settings"
+msgstr "General TTS Settings"
+
+msgid "Enable Voice Text Speech"
+msgstr "Enable Voice Text Speech"
+
+msgid "checked=\"checked\""
+msgstr "checked=\"checked\""
+
+msgid "Select this option to enable Text to Speech on your website"
+msgstr "Select this option to enable Text to Speech on your website."
+
+msgid "Voice Selection:"
+msgstr "Voice Selection:"
+
+msgid "Select the preferred voice for speech synthesis."
+msgstr "Select the preferred voice for speech synthesis."
+
+msgid "Pitch:"
+msgstr "Pitch:"
+
+msgid "Rate:"
+msgstr "Rate:"
+
+msgid "Volume:"
+msgstr "Volume:"
+
+msgid "Appearance & Display"
+msgstr "Appearance &amp; Display"
+
+msgid "Button Text"
+msgstr "Button Text"
+
+msgid "The text shown on the TTS trigger button."
+msgstr "The text shown on the TTS trigger button."
+
+msgid "Player Position"
+msgstr "Player Position"
+
+msgid "Select Position"
+msgstr "Select Position"
+
+msgid "before_title"
+msgstr "before_title"
+
+msgid "Before Title"
+msgstr "Before Title"
+
+msgid "after_title"
+msgstr "after_title"
+
+msgid "After Title"
+msgstr "After Title"
+
+msgid "before_content"
+msgstr "before_content"
+
+msgid "Before Content"
+msgstr "Before Content"
+
+msgid "after_content"
+msgstr "after_content"
+
+msgid "After Content"
+msgstr "After Content"
+
+msgid "Show on Pages"
+msgstr "Show on Pages"
+
+msgid "All Pages"
+msgstr "All Pages"
+
+msgid "Selected Pages Only"
+msgstr "Selected Pages Only"
+
+msgid "Show on Blog Posts"
+msgstr "Show on Blog Posts"
+
+msgid "YES"
+msgstr "YES"
+
+msgid "NO"
+msgstr "NO"
+
+msgid "Show on Custom Post Types"
+msgstr "Show on Custom Post Types"
+
+msgid "Upgrade to Pro for Custom Post Type support."
+msgstr "Upgrade to Pro for Custom Post Type support."
+
+msgid "Shortcodes"
+msgstr "Shortcodes"
+
+msgid "Button Shortcode:"
+msgstr "Button Shortcode:"
+
+msgid "Show the TTS button anywhere."
+msgstr "Show the TTS button anywhere."
+
+msgid "Text Wrap Shortcode:"
+msgstr "Text Wrap Shortcode:"
+
+msgid "Styling Options"
+msgstr "Styling Options"
+
+msgid "Colors:"
+msgstr "Colors:"
+
+msgid "Background"
+msgstr "Background"
+
+msgid "Hover"
+msgstr "Hover"
+
+msgid "Text"
+msgstr "Text"
+
+msgid "Save All Settings"
+msgstr "Save All Settings"
+
+msgid "Voice Widget Message"
+msgstr "Voice Widget Message"
+
+msgid "Generate a voicemessage tag to display the voicemessage recorder on the form."
+msgstr "Generate a voicemessage tag to display the voicemessage recorder on the form."
+
+msgid "Insert Tag"
+msgstr "Insert Tag"
+
+msgid "Default"
+msgstr "Default"
+
+msgid "CF7 Settings"
+msgstr "CF7 Settings"
+
+msgid "Speech to Text & Processor Settings"
+msgstr "Speech to Text &amp; Processor Settings"
+
+msgid "Audio Options"
+msgstr "Audio Options"
+
+msgid "Template Settings"
+msgstr "Template Settings"
+
+msgid "Template does not exists!"
+msgstr "Template does not exists!"
+
+msgid "Copy Shortcode"
+msgstr "Copy Shortcode"
+
+msgid "Voice Widgets"
+msgstr "Voice Widgets"
+
+msgid "Voice Widget"
+msgstr "Voice Widget"
+
+msgid "Add New"
+msgstr "Add New"
+
+msgid "Add New Voice Widget"
+msgstr "Add New Voice Widget"
+
+msgid "New Voice Widget"
+msgstr "New Voice Widget"
+
+msgid "Edit Voice Widget"
+msgstr "Edit Voice Widget"
+
+msgid "View Voice Widget"
+msgstr "View Voice Widget"
+
+msgid "Search Voice Widget"
+msgstr "Search Voice Widget"
+
+msgid "No Audio found"
+msgstr "No Audio found"
+
+msgid "No Audio found in Trash"
+msgstr "No Audio found in Trash"
+
+msgid "Audio Archives"
+msgstr "Audio Archives"
+
+msgid "Audio Attributes"
+msgstr "Audio Attributes"
+
+msgid "Insert to Voice Message for Record"
+msgstr "Insert to Voice Message for Record"
+
+msgid "Uploaded to this Voice Message for  Record"
+msgstr "Uploaded to this Voice Message for Record"
+
+msgid "Title"
+msgstr "Title"
+
+msgid "%s  %s  %s"
+msgstr "%s  %s  %s"

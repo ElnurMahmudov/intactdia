@@ -1,0 +1,1143 @@
+/* ==========================================================================
+   🛠️ EDIT & ADD VOICE WIDGET DASHBOARD PREMIUM DESIGN SYSTEM
+   ========================================================================== */
+
+:root {
+    --primary-color: #4f46e5;
+    --primary-hover: #4338ca;
+    --primary-light: #e0e7ff;
+    --accent-color: #ec4899;
+    --accent-hover: #db2777;
+    --accent-light: #fce7f3;
+    --text-main: #1f2937;
+    --text-muted: #6b7280;
+    --bg-light: #f8fafc;
+    --border-color: #cbd5e1;
+    --border-hover: #94a3b8;
+}
+
+/* === WordPress Meta Box Premium Container Styles === */
+.post-type-wp_voicemsg_record .postbox,
+.post-type-voicemssg_test_qcwp .postbox {
+    border-radius: 12px !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02) !important;
+    overflow: hidden !important;
+    background: #ffffff !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    margin-bottom: 24px !important;
+}
+
+.post-type-wp_voicemsg_record .postbox:hover,
+.post-type-voicemssg_test_qcwp .postbox:hover {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.04), 0 4px 6px -2px rgba(0, 0, 0, 0.02) !important;
+    border-color: #cbd5e1 !important;
+}
+
+.post-type-wp_voicemsg_record .postbox-header,
+.post-type-voicemssg_test_qcwp .postbox-header {
+    border-bottom: 1px solid #f1f5f9 !important;
+    background: #f8fafc !important;
+    padding: 14px 20px !important;
+}
+
+.post-type-wp_voicemsg_record .hndle,
+.post-type-voicemssg_test_qcwp .hndle {
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    color: #0f172a !important;
+    text-shadow: none !important;
+}
+
+.post-type-wp_voicemsg_record .postbox .inside,
+.post-type-voicemssg_test_qcwp .postbox .inside {
+    padding: 24px !important;
+    margin: 0 !important;
+}
+
+/* === Audio Options Meta Box Layout === */
+.qc_voice_audio_container {
+    min-height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.qc_voice_audio_upload_main {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 16px !important;
+    flex-wrap: wrap !important;
+    width: 100% !important;
+    padding: 10px 0 !important;
+}
+
+/* Premium Button Designs */
+#qc_audio_record {
+    background: linear-gradient(135deg, #ec4899, #f43f5e) !important;
+    color: #ffffff !important;
+    border: none !important;
+    padding: 12px 24px !important;
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+    font-size: 13px !important;
+    box-shadow: 0 4px 10px rgba(236, 72, 153, 0.25) !important;
+    transition: all 0.2s ease-in-out !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    text-decoration: none !important;
+    cursor: pointer !important;
+}
+
+#qc_audio_record:hover {
+    background: linear-gradient(135deg, #db2777, #e11d48) !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 6px 15px rgba(236, 72, 153, 0.35) !important;
+}
+
+.qc_voice_audio_upload_main .button .dashicons,
+#qc_audio_record .dashicons {
+    font-size: 18px !important;
+    line-height: 1 !important;
+    width: 18px !important;
+    height: 18px !important;
+}
+
+#qc_audio_upload {
+    background: linear-gradient(135deg, #6366f1, #4f46e5) !important;
+    color: #ffffff !important;
+    border: none !important;
+    padding: 12px 24px !important;
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+    font-size: 13px !important;
+    box-shadow: 0 4px 10px rgba(79, 70, 229, 0.25) !important;
+    transition: all 0.2s ease-in-out !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    text-decoration: none !important;
+    cursor: pointer !important;
+}
+
+#qc_audio_upload:hover {
+    background: linear-gradient(135deg, #4f46e5, #4338ca) !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 6px 15px rgba(79, 70, 229, 0.35) !important;
+}
+
+#qc_audio_upload .dashicons {
+    font-size: 18px !important;
+    width: 18px !important;
+    height: 18px !important;
+}
+
+/* Custom Or Divider */
+.qc_audio_or {
+    font-weight: 700 !important;
+    color: #94a3b8 !important;
+    font-size: 12px !important;
+    padding: 6px 12px !important;
+    background: #f1f5f9 !important;
+    border-radius: 50% !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.02) !important;
+    margin: 0 !important;
+}
+
+/* Beautiful Audio Display Screen */
+.qc_voice_audio_display {
+    background: var(--bg-light) !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 12px !important;
+    padding: 24px !important;
+    width: 100% !important;
+    max-width: 460px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 16px !important;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.02) !important;
+    box-sizing: border-box !important;
+    margin: 0 auto !important;
+    position: static !important;
+    transform: none !important;
+}
+
+.qc_voice_audio_display audio {
+    border-radius: 20px !important;
+    outline: none !important;
+    flex: 1 !important;
+}
+
+.qc_audio_remove_button {
+    position: static !important;
+    color: #ef4444 !important;
+    font-size: 22px !important;
+    width: 22px !important;
+    height: 22px !important;
+    cursor: pointer !important;
+    transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.qc_audio_remove_button:hover {
+    color: #dc2626 !important;
+    transform: scale(1.2) !important;
+}
+
+/* Recording Animations & Timer styling */
+.qc_audio_record_div .bot_recoding_animation {
+    text-align: center;
+    padding: 12px 0;
+}
+
+.qc_audio_record_div .voice_countdown {
+    display: none !important;
+}
+
+/* === Template Settings Meta Box === */
+.qc_voice_audio_template_wrapper {
+    display: flex !important;
+    justify-content: space-between !important;
+    gap: 32px !important;
+    flex-wrap: wrap !important;
+}
+
+.qc_audio_template_settings {
+    flex: 1 !important;
+    min-width: 320px !important;
+}
+
+.qc_audio_template_settings table {
+    width: 100% !important;
+}
+
+.qc_audio_template_settings th {
+    width: 200px !important;
+    padding: 16px 12px 16px 0 !important;
+    font-weight: 600 !important;
+    color: #475569 !important;
+    font-size: 13px !important;
+    vertical-align: middle !important;
+}
+
+.qc_audio_template_settings td {
+    padding: 12px 0 !important;
+    vertical-align: middle !important;
+}
+
+/* Styled Fields & Select options */
+.qc_audio_template_settings select,
+.qc_audio_template_settings input[type="text"] {
+    width: 100% !important;
+    max-width: 400px !important;
+    padding: 10px 14px !important;
+    border-radius: 8px !important;
+    border: 1px solid var(--border-color) !important;
+    background-color: var(--bg-light) !important;
+    color: var(--text-main) !important;
+    font-size: 13px !important;
+    outline: none !important;
+    transition: all 0.2s ease-in-out !important;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.02) !important;
+    box-sizing: border-box !important;
+}
+
+.qc_audio_template_settings select:focus,
+.qc_audio_template_settings input[type="text"]:focus {
+    border-color: var(--primary-color) !important;
+    background-color: #ffffff !important;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15) !important;
+}
+
+.qc_audio_template_settings select {
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    appearance: none !important;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'></polyline></svg>") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 12px center !important;
+    background-size: 14px !important;
+    padding-right: 36px !important;
+}
+
+/* Custom Toggle Switch for 'Open Link in New Tab' option */
+.qc_audio_template_settings input[type="checkbox"] {
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    appearance: none !important;
+    width: 42px !important;
+    min-width: 42px !important;
+    height: 22px !important;
+    background: #cbd5e1 !important;
+    border-radius: 20px !important;
+    position: relative !important;
+    cursor: pointer !important;
+    outline: none !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    vertical-align: middle !important;
+    display: inline-block !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05) !important;
+    margin: 0 !important;
+}
+
+.qc_audio_template_settings input[type="checkbox"]::before {
+    display: none !important;
+    content: none !important;
+}
+
+.qc_audio_template_settings input[type="checkbox"]::after {
+    content: '' !important;
+    position: absolute !important;
+    top: 2px !important;
+    left: 2px !important;
+    width: 16px !important;
+    height: 16px !important;
+    background: #ffffff !important;
+    border-radius: 50% !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1) !important;
+    display: block !important;
+}
+
+.qc_audio_template_settings input[type="checkbox"]:checked {
+    background: linear-gradient(135deg, #6366f1, #4f46e5) !important;
+    border-color: #4f46e5 !important;
+}
+
+.qc_audio_template_settings input[type="checkbox"]:checked::after {
+    transform: translateX(20px) !important;
+}
+
+/* Template Preview layout styling */
+.qc_audio_template_preview {
+    flex: 0 0 300px !important;
+    text-align: center !important;
+}
+
+.qc_audio_template_preview img {
+    width: 300px !important;
+    border-radius: 12px !important;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05) !important;
+    border: 1px solid #e2e8f0 !important;
+    transition: all 0.3s ease !important;
+}
+
+.qc_audio_template_preview img:hover {
+    transform: scale(1.02) !important;
+    box-shadow: 0 20px 30px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* === Side Shortcode Meta Box === */
+input#qc_audio_shortcode {
+    width: 100% !important;
+    padding: 10px 14px !important;
+    border-radius: 8px !important;
+    border: 1px solid var(--border-color) !important;
+    background-color: var(--bg-light) !important;
+    color: var(--text-main) !important;
+    font-size: 13px !important;
+    font-family: monospace !important;
+    outline: none !important;
+    text-align: center !important;
+    transition: all 0.2s ease !important;
+    margin-bottom: 16px !important;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.02) !important;
+}
+
+input#qc_audio_shortcode:focus {
+    border-color: var(--primary-color) !important;
+    background-color: #ffffff !important;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15) !important;
+}
+
+/* Sleek Copy Shortcode Button & Tooltip */
+.qc_tooltip {
+    display: block !important;
+    text-align: center !important;
+    position: relative !important;
+}
+
+.qc_tooltip > div {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    cursor: pointer !important;
+    padding: 8px 16px !important;
+    border-radius: 6px !important;
+    border: 1px solid var(--border-color) !important;
+    background: #ffffff !important;
+    color: #475569 !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03) !important;
+    transition: all 0.2s ease !important;
+}
+
+.qc_tooltip > div:hover {
+    background: var(--bg-light) !important;
+    border-color: var(--border-hover) !important;
+    color: var(--primary-color) !important;
+}
+
+.qc_tooltip .qc_tooltiptext {
+    visibility: hidden !important;
+    width: 130px !important;
+    background-color: #1e293b !important;
+    color: #ffffff !important;
+    text-align: center !important;
+    border-radius: 6px !important;
+    padding: 6px !important;
+    position: absolute !important;
+    z-index: 99 !important;
+    bottom: 140% !important;
+    left: 50% !important;
+    margin-left: -65px !important;
+    opacity: 0 !important;
+    transition: opacity 0.25s ease !important;
+    font-size: 11px !important;
+    font-weight: 500 !important;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1) !important;
+}
+
+.qc_tooltip .qc_tooltiptext::after {
+    content: "" !important;
+    position: absolute !important;
+    top: 100% !important;
+    left: 50% !important;
+    margin-left: -5px !important;
+    border-width: 5px !important;
+    border-style: solid !important;
+    border-color: #1e293b transparent transparent transparent !important;
+}
+
+.qc_tooltip:hover .qc_tooltiptext {
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+.qcld_voice_download_statuses {
+    color: #059669;
+    padding: 12px 4px;
+    font-weight: 600;
+    display: block;
+    font-size: 13px;
+}
+
+/* === Responsive Breakpoints === */
+@media screen and (max-width: 782px) {
+    .qc_voice_audio_template_wrapper {
+        flex-direction: column !important;
+    }
+    
+    .qc_audio_template_preview {
+        width: 100% !important;
+        text-align: center !important;
+    }
+    
+    .qc_audio_template_preview img {
+        max-width: 100% !important;
+    }
+    
+    .qc_audio_template_settings th {
+        width: auto !important;
+        display: block !important;
+        padding: 8px 0 !important;
+    }
+    
+    .qc_audio_template_settings td {
+        display: block !important;
+        padding: 4px 0 12px 0 !important;
+    }
+    
+    .qc_audio_template_settings input[type="text"],
+    .qc_audio_template_settings select {
+        max-width: 100% !important;
+    }
+}
+
+/* === Table Column Shortcode Styling === */
+.qc_table_shortcode_wrapper {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 8px !important;
+    padding: 2px 2px 2px 8px !important;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.02) !important;
+    max-width: 280px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    transition: all 0.25s ease !important;
+}
+
+.qc_table_shortcode_wrapper:hover {
+    border-color: #94a3b8 !important;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02) !important;
+}
+
+.qc_table_shortcode_wrapper:focus-within {
+    border-color: var(--primary-color) !important;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12) !important;
+}
+
+input.qc_audio_shortcode_elem {
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    padding: 4px 0 !important;
+    font-family: monospace !important;
+    font-size: 12px !important;
+    color: var(--text-main) !important;
+    outline: none !important;
+    flex: 1 !important;
+    width: 100% !important;
+    cursor: pointer !important;
+}
+
+button.qc_table_copy_btn {
+    background: #f1f5f9 !important;
+    border: 1px solid #e2e8f0 !important;
+    color: #475569 !important;
+    border-radius: 6px !important;
+    width: 28px !important;
+    height: 28px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    position: relative !important;
+    transition: all 0.2s ease !important;
+    padding: 0 !important;
+}
+
+button.qc_table_copy_btn:hover {
+    background: #e2e8f0 !important;
+    color: var(--primary-color) !important;
+    border-color: #cbd5e1 !important;
+}
+
+button.qc_table_copy_btn .dashicons {
+    font-size: 15px !important;
+    width: 15px !important;
+    height: 15px !important;
+    line-height: 15px !important;
+}
+
+/* Beautiful micro tooltip inside table copy button */
+.qc_table_copy_tooltip {
+    visibility: hidden !important;
+    background-color: #1e293b !important;
+    color: #ffffff !important;
+    text-align: center !important;
+    border-radius: 4px !important;
+    padding: 4px 8px !important;
+    position: absolute !important;
+    z-index: 99 !important;
+    bottom: 125% !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    opacity: 0 !important;
+    transition: opacity 0.2s ease !important;
+    font-size: 10px !important;
+    font-weight: 500 !important;
+    white-space: nowrap !important;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1) !important;
+}
+
+.qc_table_copy_tooltip::after {
+    content: "" !important;
+    position: absolute !important;
+    top: 100% !important;
+    left: 50% !important;
+    margin-left: -4px !important;
+    border-width: 4px !important;
+    border-style: solid !important;
+    border-color: #1e293b transparent transparent transparent !important;
+}
+
+button.qc_table_copy_btn:hover .qc_table_copy_tooltip {
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+/* Copied Success state style */
+button.qc_table_copy_btn.copied {
+    background: #ecfdf5 !important;
+    border-color: #a7f3d0 !important;
+    color: #059669 !important;
+}
+
+/* === Speaking Test Options Premium Styles === */
+.post-type-voicemssg_test_qcwp .vmwpmdp-metabox-content {
+    padding: 8px 4px !important;
+}
+
+.post-type-voicemssg_test_qcwp .vmwpmdp-metabox-content .description {
+    font-size: 13px !important;
+    color: var(--text-muted) !important;
+    margin-bottom: 20px !important;
+}
+
+.post-type-voicemssg_test_qcwp .vmwpmdp-level-row {
+    border: 1px solid #e2e8f0 !important;
+    padding: 20px !important;
+    margin-bottom: 16px !important;
+    background: var(--bg-light) !important;
+    border-radius: 10px !important;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.01), 0 2px 4px rgba(0,0,0,0.01) !important;
+    transition: all 0.25s ease-in-out !important;
+}
+
+.post-type-voicemssg_test_qcwp .vmwpmdp-level-row:hover {
+    background: #ffffff !important;
+    border-color: #cbd5e1 !important;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.02) !important;
+}
+
+.post-type-voicemssg_test_qcwp .vmwpmdp-level-row label {
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    color: var(--text-main) !important;
+    margin-bottom: 6px !important;
+    display: inline-block !important;
+}
+
+.post-type-voicemssg_test_qcwp .vmwpmdp-level-row input[type="text"],
+.post-type-voicemssg_test_qcwp .vmwpmdp-level-row textarea {
+    width: 100% !important;
+    background: #ffffff !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 8px !important;
+    padding: 10px 14px !important;
+    font-size: 13px !important;
+    color: var(--text-main) !important;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.02) !important;
+    transition: all 0.2s ease !important;
+}
+
+.post-type-voicemssg_test_qcwp .vmwpmdp-level-row input[type="text"]:focus,
+.post-type-voicemssg_test_qcwp .vmwpmdp-level-row textarea:focus {
+    border-color: var(--primary-color) !important;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15) !important;
+    outline: none !important;
+}
+
+/* Custom Remove Button */
+.post-type-voicemssg_test_qcwp .vmwpmdp-remove-level {
+    color: #ef4444 !important;
+    border: 1px solid #fca5a5 !important;
+    background: #ffffff !important;
+    border-radius: 6px !important;
+    font-weight: 600 !important;
+    font-size: 12px !important;
+    transition: all 0.2s ease !important;
+    cursor: pointer !important;
+    padding: 8px 16px !important;
+    height: auto !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-shadow: 0 1px 2px rgba(239, 68, 68, 0.05) !important;
+}
+
+.post-type-voicemssg_test_qcwp .vmwpmdp-remove-level:hover {
+    background: #fee2e2 !important;
+    border-color: #ef4444 !important;
+    color: #b91c1c !important;
+    box-shadow: 0 2px 4px rgba(239, 68, 68, 0.1) !important;
+}
+
+/* Custom Add Button */
+.post-type-voicemssg_test_qcwp button#vmwpmdp-add-level {
+    background: linear-gradient(135deg, #6366f1, #4f46e5) !important;
+    border: none !important;
+    color: #ffffff !important;
+    font-weight: 600 !important;
+    padding: 10px 20px !important;
+    border-radius: 8px !important;
+    box-shadow: 0 4px 10px rgba(79, 70, 229, 0.25) !important;
+    transition: all 0.2s ease-in-out !important;
+    cursor: pointer !important;
+    font-size: 13px !important;
+    height: auto !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin-top: 8px !important;
+}
+
+.post-type-voicemssg_test_qcwp button#vmwpmdp-add-level:hover {
+    background: linear-gradient(135deg, #4f46e5, #4338ca) !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 6px 15px rgba(79, 70, 229, 0.35) !important;
+}
+
+.post-type-voicemssg_test_qcwp button#vmwpmdp-add-level:active {
+    transform: translateY(0) !important;
+}
+
+/* Shortcode Info Box */
+.post-type-voicemssg_test_qcwp .vmwpmdp-metabox-content hr {
+    border: none !important;
+    border-top: 1px solid #e2e8f0 !important;
+    margin: 24px 0 !important;
+}
+
+.post-type-voicemssg_test_qcwp .vmwpmdp-metabox-content code {
+    display: inline-block !important;
+    background: #f1f5f9 !important;
+    color: #0f172a !important;
+    padding: 10px 16px !important;
+    border-radius: 8px !important;
+    border: 1px solid #cbd5e1 !important;
+    font-family: monospace !important;
+    font-size: 13px !important;
+    margin: 10px 0 !important;
+    user-select: all !important;
+}
+
+/* === Speaking Test Results Premium Layouts === */
+.qc_voice_results_wrap h1 {
+    font-size: 22px !important;
+    font-weight: 700 !important;
+    color: #0f172a !important;
+    margin-bottom: 8px !important;
+}
+
+.qc_voice_results_desc {
+    font-size: 13px !important;
+    color: var(--text-muted) !important;
+    margin-bottom: 24px !important;
+}
+
+/* Listings Filter Bar Card */
+.vmwpmdp-filter-bar {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 12px !important;
+    padding: 24px !important;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02) !important;
+    margin-bottom: 24px !important;
+}
+
+.vmwpmdp-filter-form {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 20px !important;
+    align-items: flex-end !important;
+}
+
+.vmwpmdp-filter-group {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+}
+
+.vmwpmdp-filter-label {
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    color: var(--text-main) !important;
+}
+
+.vmwpmdp-filter-input,
+.vmwpmdp-filter-select,
+.vmwpmdp-filter-date,
+.vmwpmdp-filter-num {
+    background: #ffffff !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 8px !important;
+    padding: 8px 12px !important;
+    font-size: 13px !important;
+    color: var(--text-main) !important;
+    height: 38px !important;
+    box-sizing: border-box !important;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.02) !important;
+    transition: all 0.2s ease !important;
+}
+
+.vmwpmdp-filter-input {
+    width: 200px !important;
+}
+
+.vmwpmdp-filter-select {
+    width: 180px !important;
+}
+
+.vmwpmdp-filter-date {
+    width: 150px !important;
+}
+
+.vmwpmdp-score-range-inputs {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+}
+
+.vmwpmdp-filter-num {
+    width: 70px !important;
+    text-align: center !important;
+}
+
+.vmwpmdp-range-sep {
+    color: var(--text-muted) !important;
+    font-weight: 600 !important;
+}
+
+.vmwpmdp-filter-input:focus,
+.vmwpmdp-filter-select:focus,
+.vmwpmdp-filter-date:focus,
+.vmwpmdp-filter-num:focus {
+    border-color: var(--primary-color) !important;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15) !important;
+    outline: none !important;
+}
+
+/* Filter Actions Buttons */
+.vmwpmdp-filter-actions {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+}
+
+.vmwpmdp-btn-apply {
+    background: linear-gradient(135deg, #6366f1, #4f46e5) !important;
+    border: none !important;
+    color: #ffffff !important;
+    font-weight: 600 !important;
+    padding: 0 20px !important;
+    border-radius: 8px !important;
+    height: 38px !important;
+    line-height: 38px !important;
+    box-shadow: 0 4px 10px rgba(79, 70, 229, 0.2) !important;
+    transition: all 0.2s ease-in-out !important;
+    cursor: pointer !important;
+}
+
+.vmwpmdp-btn-apply:hover {
+    background: linear-gradient(135deg, #4f46e5, #4338ca) !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 6px 15px rgba(79, 70, 229, 0.3) !important;
+}
+
+.vmwpmdp-btn-reset {
+    background: #ffffff !important;
+    border: 1px solid var(--border-color) !important;
+    color: var(--text-main) !important;
+    font-weight: 600 !important;
+    padding: 0 20px !important;
+    border-radius: 8px !important;
+    height: 38px !important;
+    line-height: 36px !important;
+    box-sizing: border-box !important;
+    transition: all 0.2s ease !important;
+    text-decoration: none !important;
+    display: inline-block !important;
+}
+
+.vmwpmdp-btn-reset:hover {
+    background: var(--bg-light) !important;
+    border-color: var(--border-hover) !important;
+    color: #000000 !important;
+}
+
+/* Detail View Action Strip */
+.vmwpmdp-detail-actions {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    margin-bottom: 24px !important;
+    gap: 16px !important;
+    flex-wrap: wrap !important;
+}
+
+.vmwpmdp-back-btn {
+    background: #ffffff !important;
+    border: 1px solid var(--border-color) !important;
+    color: var(--text-main) !important;
+    font-weight: 600 !important;
+    border-radius: 8px !important;
+    padding: 0 16px !important;
+    height: 36px !important;
+    line-height: 34px !important;
+    box-sizing: border-box !important;
+    transition: all 0.2s ease !important;
+    text-decoration: none !important;
+}
+
+.vmwpmdp-back-btn:hover {
+    background: var(--bg-light) !important;
+    border-color: var(--border-hover) !important;
+    color: #000000 !important;
+}
+
+#vmwpmdp-total-score-display {
+    background: #ecfdf5 !important;
+    border: 1px solid #a7f3d0 !important;
+    color: #047857 !important;
+    padding: 10px 20px !important;
+    border-radius: 8px !important;
+    font-weight: 700 !important;
+    font-size: 14px !important;
+    box-shadow: 0 2px 4px rgba(4, 120, 87, 0.04) !important;
+}
+
+/* Detail Two-Column Header Cards */
+.vmwpmdp-detail-header {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 24px !important;
+    margin-bottom: 30px !important;
+}
+
+@media (max-width: 768px) {
+    .vmwpmdp-detail-header {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+.vmwpmdp-detail-student-card,
+.vmwpmdp-detail-test-card {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 12px !important;
+    padding: 24px !important;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02) !important;
+}
+
+.vmwpmdp-detail-student-card h3,
+.vmwpmdp-detail-test-card h3 {
+    margin-top: 0 !important;
+    margin-bottom: 16px !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    color: #0f172a !important;
+    border-bottom: 1px solid #f1f5f9 !important;
+    padding-bottom: 10px !important;
+}
+
+.vmwpmdp-student-meta-block,
+.vmwpmdp-context-meta-block {
+    font-size: 13px !important;
+    line-height: 1.6 !important;
+    color: var(--text-main) !important;
+}
+
+.vmwpmdp-student-meta-block strong,
+.vmwpmdp-context-meta-block strong {
+    color: #334155 !important;
+}
+
+.qc-badge-blue {
+    background: #e0e7ff !important;
+    color: #4338ca !important;
+    padding: 3px 10px !important;
+    border-radius: 6px !important;
+    font-weight: 600 !important;
+    font-size: 12px !important;
+    display: inline-block !important;
+}
+
+/* Exam Sessions Repeater List */
+.vmwpmdp-record-item {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 12px !important;
+    padding: 24px !important;
+    margin-bottom: 30px !important;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02) !important;
+    transition: all 0.25s ease-in-out !important;
+}
+
+.vmwpmdp-record-item:hover {
+    border-color: #cbd5e1 !important;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.04) !important;
+}
+
+.vmwpmdp-record-item-header {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    border-bottom: 1px solid #f1f5f9 !important;
+    padding-bottom: 14px !important;
+    margin-bottom: 20px !important;
+}
+
+.vmwpmdp-record-item-header h4 {
+    margin: 0 !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    color: var(--primary-color) !important;
+}
+
+.vmwpmdp-record-date {
+    font-size: 12px !important;
+    color: var(--text-muted) !important;
+    font-weight: 500 !important;
+}
+
+/* Two Column Submission Grid */
+.vmwpmdp-record-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 24px !important;
+}
+
+@media (max-width: 768px) {
+    .vmwpmdp-record-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+.vmwpmdp-section-heading {
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    color: #475569 !important;
+    margin-bottom: 8px !important;
+}
+
+.vmwpmdp-target-box {
+    background: #eef2ff !important;
+    border-left: 3px solid var(--primary-color) !important;
+    padding: 12px 16px !important;
+    border-radius: 0 8px 8px 0 !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    color: #1e1b4b !important;
+    margin-top: 0 !important;
+    margin-bottom: 16px !important;
+}
+
+.vmwpmdp-audio-player {
+    width: 100% !important;
+    border-radius: 8px !important;
+    margin-bottom: 8px !important;
+}
+
+.vmwpmdp-no-audio {
+    color: var(--text-muted) !important;
+    font-style: italic !important;
+    margin: 0 !important;
+}
+
+.vmwpmdp-transcription-box {
+    background: #fafafa !important;
+    border: 1px dashed var(--border-color) !important;
+    padding: 12px 16px !important;
+    border-radius: 8px !important;
+    font-size: 13px !important;
+    font-style: italic !important;
+    color: #334155 !important;
+    margin-top: 0 !important;
+    margin-bottom: 16px !important;
+}
+
+.vmwpmdp-evaluation-status-block {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    font-size: 13px !important;
+}
+
+/* Evaluation Badges */
+.vmwpmdp-eval-badge {
+    padding: 4px 10px !important;
+    border-radius: 6px !important;
+    font-weight: 700 !important;
+    font-size: 11px !important;
+    letter-spacing: 0.5px !important;
+}
+
+.vmwpmdp-eval-badge.eval-pass {
+    background: #d1fae5 !important;
+    color: #065f46 !important;
+}
+
+.vmwpmdp-eval-badge.eval-fail {
+    background: #fee2e2 !important;
+    color: #991b1b !important;
+}
+
+/* Bottom Scoring Strip Row */
+.vmwpmdp-score-row {
+    margin-top: 24px !important;
+    padding: 16px 20px !important;
+    background: var(--bg-light) !important;
+    border-radius: 8px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 16px !important;
+    flex-wrap: wrap !important;
+}
+
+.vmwpmdp-score-label {
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    color: #334155 !important;
+}
+
+.vmwpmdp-score-input-wrap {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+}
+
+.vmwpmdp-score-input {
+    width: 80px !important;
+    text-align: center !important;
+    height: 34px !important;
+    border-radius: 6px !important;
+    border: 1px solid var(--border-color) !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    box-sizing: border-box !important;
+}
+
+.vmwpmdp-score-input:focus {
+    border-color: var(--primary-color) !important;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15) !important;
+    outline: none !important;
+}
+
+.vmwpmdp-score-max {
+    font-size: 13px !important;
+    color: var(--text-muted) !important;
+    font-weight: 600 !important;
+}
+
+.vmwpmdp-save-single-score {
+    background: linear-gradient(135deg, #6366f1, #4f46e5) !important;
+    border: none !important;
+    color: #ffffff !important;
+    font-weight: 600 !important;
+    padding: 0 16px !important;
+    height: 34px !important;
+    line-height: 34px !important;
+    border-radius: 6px !important;
+    box-shadow: 0 2px 4px rgba(79, 70, 229, 0.1) !important;
+    transition: all 0.2s ease !important;
+    cursor: pointer !important;
+}
+
+.vmwpmdp-save-single-score:hover {
+    background: linear-gradient(135deg, #4f46e5, #4338ca) !important;
+    box-shadow: 0 4px 10px rgba(79, 70, 229, 0.2) !important;
+}
+
+.vmwpmdp-save-msg {
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    color: #059669 !important;
+}
+
+
+

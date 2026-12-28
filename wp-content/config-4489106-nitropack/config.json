@@ -1,0 +1,53 @@
+{
+    "www.intactdia.com": {
+        "siteId": "QWbKXRgRYVcgbhAPvtGpxKwIbTfUPlfk",
+        "siteSecret": "QS6YYjkWnJxOizpWcQamMBwsQh0tnob4GO8DU71Co2VSHpxHH6kmnNiaJx2qmOcE",
+        "blogId": 1,
+        "compression": true,
+        "webhookToken": "d24a4e82e484167aad44d325f72ef4d1",
+        "home_url": "https:\/\/www.intactdia.com",
+        "admin_url": "https:\/\/www.intactdia.com\/wp-admin\/",
+        "hosting": "unknown",
+        "alwaysBuffer": true,
+        "isEzoicActive": false,
+        "isApoActive": false,
+        "isNginxHelperActive": false,
+        "isLateIntegrationInitRequired": false,
+        "isDlmActive": false,
+        "isWoocommerceCacheHandlerActive": false,
+        "isWoocommerceActive": false,
+        "isAeliaCurrencySwitcherActive": false,
+        "isGeoTargetingWPActive": false,
+        "dlm_downloading_url": null,
+        "dlm_download_endpoint": null,
+        "pluginVersion": "1.18.7",
+        "options_cache": {
+            "cache_handler_cache_handler": false,
+            "woocommerce_default_customer_address": false,
+            "ajaxShortcodes": {
+                "enabled": false,
+                "shortcodes": [
+                    "wp_caption",
+                    "caption",
+                    "gallery",
+                    "video",
+                    "embed",
+                    "wdt_sp_featured_image",
+                    "wdt_sp_featured_item",
+                    "wdt_sp_contact_details",
+                    "wdt_sp_contact_form",
+                    "wdt_sp_navigation",
+                    "wdt_sp_media_images_list",
+                    "foogallery-enqueue",
+                    "elementor-element"
+                ]
+            },
+            "wc_aelia_currency_switcher": {
+                "ipgeolocation_enabled": null
+            }
+        },
+        "additional_domains": [],
+        "minimumLogLevel": null
+    },
+    "config_path": "6863fde4c6dcb3b99685cdd35b904a16"
+}

@@ -1,0 +1,24 @@
+*** AaKum WordPress Theme Changelog ***
+
+Version 1.0.4
+
+    * RTL Demo updated
+    * Latest WordPress Version
+    * Latest Elementor Version
+    * Importer error fixed
+
+Version 1.0.3
+
+    * Premium plugins installation issue fixed
+
+Version 1.0.2
+
+    * Additional Demo content added
+
+Version 1.0.1
+
+    * Demo content added
+
+Version 1.0.0
+
+    * First release!

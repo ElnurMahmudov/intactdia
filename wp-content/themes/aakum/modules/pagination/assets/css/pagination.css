@@ -1,0 +1,186 @@
+
+
+/*--------------------------------------------------------------
+    Pagination
+--------------------------------------------------------------*/
+
+    .pagination { float: none; display: inline-block; margin-top: clamp(2.5rem, 1.9231rem + 2.5641vw, 5rem) /*40 - 80px*/; 
+        text-align: center; width: 100%; }
+    .pagination .column { float: right; width: 100%; }
+    .pagination .column, .pagination ul { margin: 0; }
+
+    .pagination ul, .entry-body > .page-link { padding-left: 0; display: flex; justify-content: center; text-align: center; }
+    .pagination ul li, .woocommerce nav.woocommerce-pagination ul li { display: inline-block; float: none; padding-bottom: 0; display: contents; }
+
+    .page-link {  clear: both; float: left; width: 100%; }
+
+    .page-link a, .pagination ul li a,
+    .woocommerce nav.woocommerce-pagination ul li a,
+    .page-link > span,
+    .pagination ul li span,
+    .woocommerce nav.woocommerce-pagination ul li span {
+        background: none; overflow: hidden; border: 1px solid; display: inline-block;
+        font-size: 20px; font-weight: 400; letter-spacing: .5px;
+        line-height: 48px; width: 50px; height: 50px; margin: 5px; padding: 0;
+        position: relative; text-align: center; text-transform: uppercase;
+        -webkit-border-radius: var(--wdtRadius_Full); border-radius: var(--wdtRadius_Full); }
+
+    .page-link a:not(:focus), .pagination ul li a:not(:focus), .woocommerce nav.woocommerce-pagination ul li a:not(:focus) { text-decoration: none; }
+
+    .woocommerce nav.woocommerce-pagination ul, .woocommerce nav.woocommerce-pagination ul li { border-width: 0; }
+    .woocommerce nav.woocommerce-pagination ul li span, .woocommerce nav.woocommerce-pagination ul li a { background: none; margin: 0; }
+
+    @media all and (-ms-high-contrast:none) {
+
+        .pagination ul li a.next { margin-right: 0; }
+        .pagination ul li a.next, .pagination ul li a.prev { top: -24px; } /* IE10 */
+        *::-ms-backdrop, .pagination ul li a.next, .pagination ul li a.prev { top: -24px; } /* IE11 */
+
+    }
+
+    .pagination ul li a.next i, .pagination ul li a.prev i { font-size: calc(var(--wdtFontSize_Base) - 2px); height: 30px; line-height: 30px; margin: 0; position: absolute; left: 50%; top: 50%; text-align: center; text-decoration: inherit; width: 30px; -webkit-transform: translate(-50%, -50%); transform: translate(-50%, -50%); }
+
+    .pagination div[class*="-posts"]:empty { display: none; }
+    .pagination div[class*="-posts"] { display: inline-block; float: none; position: relative; text-align: center; width: auto; z-index: 9; }
+    .pagination div[class*="-posts"] a { display: inline-block; float: none; margin: 2px; min-width: 150px; -webkit-border-radius: var(--wdtRadius_3X); border-radius: var(--wdtRadius_3X); }
+
+    .pagination:empty { display: none; }
+    .archive .pagination.blog-pagination:empty { display: inline-block; }
+
+    .pagination .newer-posts a { margin-bottom: -1px; padding: var(--wdtPadding_Btn); }
+    .pagination .older-posts a { margin-bottom: -1px; padding: var(--wdtPadding_Btn); }
+    .pagination .older-posts i, .pagination .newer-posts i { height: 20px; line-height: 20px; text-align: center; width: auto; }
+    .pagination .older-posts i { margin-left: 5px; }
+    .pagination .newer-posts i { margin-right: 5px; }
+    .pagination .older-posts i:before, .pagination .newer-posts i:before { margin: 0; width: auto; }
+    .pagination div[class*="-posts"]:only-child a { margin: 0; }
+
+    .pagination a.loadmore-btn { display: inline-block; /*height: 35px; line-height: 35px; padding: 0 20px;*/ position: relative; width: auto; margin-top: 10px; }
+    .pagination a.loadmore-btn:not(.more-items) { cursor: not-allowed; }
+    /* .pagination a.loadmore-btn:before { border: 1px solid; bottom: -5px; content: ''; display: block; left: -5px; margin: auto; position: absolute; right: -5px; top: -5px; } */
+
+    .tpl-blog-holder.loading + .pagination a.loadmore-btn:after { animation: animateCircle 2s linear infinite; border: 3px solid transparent; border-radius: 50%; border-right: 3px solid #fff; border-top: 3px solid #fff; bottom: 0; content: ''; display: block; height: 25px; left: 0; margin: auto; opacity: .5; position: absolute; right: 0; top: 0; width: 25px; }
+
+    @keyframes animateCircle {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+
+    @keyframes animate {
+        0% { transform: rotate(45deg); }
+        100% { transform: rotate(405deg); }
+    }
+
+    .pagination .newer-posts a:not(:focus), .pagination .older-posts a:not(:focus), .pagination ul li a:not(:focus), .pagination a.loadmore-btn:not(:focus) { text-decoration: none; }
+    .pagination .newer-posts a:focus, .pagination .older-posts a:focus, .pagination ul li a:focus, .pagination a.loadmore-btn:focus { text-decoration: underline !important; }
+
+
+/*--------------------------------------------------------------
+    Default Colors
+--------------------------------------------------------------*/
+
+    .page-link a, .pagination ul li a,
+    .woocommerce nav.woocommerce-pagination ul li a,
+    .page-link > span, .pagination ul li span,
+    .woocommerce nav.woocommerce-pagination ul li span { color: var(--wdtHeadAltColor); }
+
+    .pagination .newer-posts a, .pagination .older-posts a, .pagination a.loadmore-btn,
+    .page-link > a:hover, .page-link > a:focus, .page-link > span,
+    .pagination ul li a:hover, .pagination ul li a:focus, .pagination ul li span:not(.dots),
+    .woocommerce nav.woocommerce-pagination ul li a:focus, 
+    .woocommerce nav.woocommerce-pagination ul li a:hover, 
+    .woocommerce nav.woocommerce-pagination ul li span.current { color: var(--wdtHeadAltColor); }
+
+    .pagination .newer-posts, .pagination .older-posts { background: var(--wdtBodyBGColor); }
+
+    .page-link a, .pagination ul li a,
+    .page-link > span, .pagination ul li span,
+    .pagination a.loadmore-btn:before,
+    .woocommerce nav.woocommerce-pagination ul li a,
+    .woocommerce nav.woocommerce-pagination ul li span { border-color: rgba(var(--wdtBorderColorRgb),1); }
+
+    .tpl-blog-holder.loading + .pagination a.loadmore-btn:after { border-top-color: var(--wdtBodyBGColor); border-right-color: var(--wdtBodyBGColor); }
+
+
+
+/*--------------------------------------------------------------
+    Accents
+--------------------------------------------------------------*/
+
+    /* Primary Color */
+    .tpl-blog-holder.loading + .pagination a.loadmore-btn { color: var(--wdtPrimaryColor); }
+
+    .pagination .newer-posts a, .pagination .older-posts a, .pagination a.loadmore-btn,
+    .page-link > a:hover, .page-link > a:focus, .page-link > span,
+    .pagination ul li a:hover, .pagination ul li a:focus, .pagination ul li span:not(.dots),
+    .woocommerce nav.woocommerce-pagination ul li a:focus, 
+    .woocommerce nav.woocommerce-pagination ul li a:hover, 
+    .woocommerce nav.woocommerce-pagination ul li span.current { background-color: transparent; }
+
+    .page-link > a:hover, .page-link > a:focus, .page-link > span,
+    .pagination ul li a:hover, .pagination ul li a:focus, .pagination ul li span:not(.dots),
+    .woocommerce nav.woocommerce-pagination ul li a:focus, 
+    .woocommerce nav.woocommerce-pagination ul li a:hover, 
+    .woocommerce nav.woocommerce-pagination ul li span.current { border-color: var(--wdtBorderColor); }
+
+    .pagination .newer-posts a:hover, .pagination .older-posts a:hover, .pagination a.loadmore-btn:hover, .pagination a.loadmore-btn:not(.more-items) { background: var(--wdtSecondaryColor); }
+
+    .tpl-blog-holder.loading + .pagination a.loadmore-btn:hover { color: var(--wdtSecondaryColor); }
+
+
+    /*==== Akkum - All & Blog Pagination Style ====*/
+    ul.page-numbers > li > a.next > i, ul.page-numbers > li > a.prev > i { display: none; }
+
+    ul.page-numbers > li > a.next, ul.page-numbers > li > a.prev { display: inline-flex; align-items: center; justify-content: center; }
+
+    ul.page-numbers > li > a.next:after, ul.page-numbers > li > a.prev:after { 
+        content: ""; position: relative; display: inline-block; width: 34%; height: 34%; background-color: currentColor; 
+        -webkit-mask-repeat: no-repeat; -webkit-mask-position: center; -webkit-mask-size: cover; mask-repeat: no-repeat; mask-position: center; mask-size: cover; }
+
+    ul.page-numbers > li > a.next:after { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' x='0px' y='0px' viewBox='0 0 100 100' style='enable-background:new 0 0 100 100;' xml:space='preserve'%3E%3Cpath d='M1,49.9c0,1.5,0.6,3,1.7,4.1s2.5,1.7,4.1,1.7h72.6L49.8,85.3c-0.5,0.5-1,1.2-1.3,1.9 c-0.3,0.7-0.4,1.5-0.4,2.2s0.1,1.5,0.4,2.2c0.3,0.7,0.7,1.3,1.3,1.9c0.5,0.5,1.2,1,1.9,1.3s1.5,0.4,2.2,0.4s1.5-0.1,2.2-0.4 s1.3-0.7,1.9-1.3L97.3,54c0.3-0.3,0.5-0.6,0.7-0.9c0.1-0.1,0.2-0.3,0.2-0.4c0.1-0.2,0.2-0.4,0.3-0.6c0.1-0.2,0.1-0.4,0.2-0.6 c0.1-0.2,0.1-0.3,0.2-0.5c0.1-0.7,0.1-1.5,0-2.3c0-0.2-0.1-0.3-0.2-0.5c0-0.2-0.1-0.4-0.2-0.6c-0.1-0.2-0.2-0.4-0.3-0.6 c-0.1-0.1-0.1-0.3-0.2-0.4c-0.2-0.3-0.5-0.6-0.7-0.9L57.9,6.5c-1.1-1-2.5-1.6-4-1.6s-2.9,0.6-4,1.7s-1.7,2.5-1.7,4s0.6,3,1.6,4.1 l29.6,29.6H6.7c-1.5,0-3,0.6-4.1,1.7C1.6,46.9,1,48.4,1,49.9z'/%3E%3C/svg%3E%0A"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' x='0px' y='0px' viewBox='0 0 100 100' style='enable-background:new 0 0 100 100;' xml:space='preserve'%3E%3Cpath d='M1,49.9c0,1.5,0.6,3,1.7,4.1s2.5,1.7,4.1,1.7h72.6L49.8,85.3c-0.5,0.5-1,1.2-1.3,1.9 c-0.3,0.7-0.4,1.5-0.4,2.2s0.1,1.5,0.4,2.2c0.3,0.7,0.7,1.3,1.3,1.9c0.5,0.5,1.2,1,1.9,1.3s1.5,0.4,2.2,0.4s1.5-0.1,2.2-0.4 s1.3-0.7,1.9-1.3L97.3,54c0.3-0.3,0.5-0.6,0.7-0.9c0.1-0.1,0.2-0.3,0.2-0.4c0.1-0.2,0.2-0.4,0.3-0.6c0.1-0.2,0.1-0.4,0.2-0.6 c0.1-0.2,0.1-0.3,0.2-0.5c0.1-0.7,0.1-1.5,0-2.3c0-0.2-0.1-0.3-0.2-0.5c0-0.2-0.1-0.4-0.2-0.6c-0.1-0.2-0.2-0.4-0.3-0.6 c-0.1-0.1-0.1-0.3-0.2-0.4c-0.2-0.3-0.5-0.6-0.7-0.9L57.9,6.5c-1.1-1-2.5-1.6-4-1.6s-2.9,0.6-4,1.7s-1.7,2.5-1.7,4s0.6,3,1.6,4.1 l29.6,29.6H6.7c-1.5,0-3,0.6-4.1,1.7C1.6,46.9,1,48.4,1,49.9z'/%3E%3C/svg%3E%0A"); }
+    ul.page-numbers > li > a.prev:after { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' x='0px' y='0px' viewBox='0 0 100 100' style='enable-background:new 0 0 100 100;' xml:space='preserve'%3E%3Cpath d='M97.3,45.9c-1.1-1.1-2.5-1.7-4.1-1.7H20.7l29.6-29.6c1-1.1,1.6-2.5,1.6-4.1c0-1.5-0.6-2.9-1.7-4 c-1.1-1.1-2.5-1.7-4-1.7c-1.5,0-3,0.6-4,1.6L2.7,45.8c-0.3,0.3-0.5,0.6-0.7,0.9c-0.1,0.1-0.2,0.3-0.2,0.4c-0.1,0.2-0.2,0.4-0.3,0.6 c-0.1,0.2-0.1,0.4-0.2,0.6c-0.1,0.2-0.1,0.3-0.2,0.5c-0.1,0.7-0.1,1.5,0,2.3c0,0.2,0.1,0.4,0.2,0.5c0,0.2,0.1,0.4,0.2,0.6 c0.1,0.2,0.2,0.4,0.3,0.6c0.1,0.1,0.1,0.3,0.2,0.4c0.2,0.3,0.5,0.6,0.7,0.9l39.4,39.4c0.5,0.5,1.2,1,1.9,1.3 c0.7,0.3,1.5,0.4,2.2,0.4s1.5-0.1,2.2-0.4c0.7-0.3,1.3-0.7,1.9-1.3c0.5-0.5,1-1.2,1.3-1.9c0.3-0.7,0.4-1.5,0.4-2.2s-0.1-1.5-0.4-2.2 c-0.3-0.7-0.7-1.3-1.3-1.9L20.7,55.7h72.6c1.5,0,3-0.6,4.1-1.7c1.1-1.1,1.7-2.5,1.7-4.1C99,48.4,98.4,46.9,97.3,45.9z'/%3E%3C/svg%3E%0A"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' x='0px' y='0px' viewBox='0 0 100 100' style='enable-background:new 0 0 100 100;' xml:space='preserve'%3E%3Cpath d='M97.3,45.9c-1.1-1.1-2.5-1.7-4.1-1.7H20.7l29.6-29.6c1-1.1,1.6-2.5,1.6-4.1c0-1.5-0.6-2.9-1.7-4 c-1.1-1.1-2.5-1.7-4-1.7c-1.5,0-3,0.6-4,1.6L2.7,45.8c-0.3,0.3-0.5,0.6-0.7,0.9c-0.1,0.1-0.2,0.3-0.2,0.4c-0.1,0.2-0.2,0.4-0.3,0.6 c-0.1,0.2-0.1,0.4-0.2,0.6c-0.1,0.2-0.1,0.3-0.2,0.5c-0.1,0.7-0.1,1.5,0,2.3c0,0.2,0.1,0.4,0.2,0.5c0,0.2,0.1,0.4,0.2,0.6 c0.1,0.2,0.2,0.4,0.3,0.6c0.1,0.1,0.1,0.3,0.2,0.4c0.2,0.3,0.5,0.6,0.7,0.9l39.4,39.4c0.5,0.5,1.2,1,1.9,1.3 c0.7,0.3,1.5,0.4,2.2,0.4s1.5-0.1,2.2-0.4c0.7-0.3,1.3-0.7,1.9-1.3c0.5-0.5,1-1.2,1.3-1.9c0.3-0.7,0.4-1.5,0.4-2.2s-0.1-1.5-0.4-2.2 c-0.3-0.7-0.7-1.3-1.3-1.9L20.7,55.7h72.6c1.5,0,3-0.6,4.1-1.7c1.1-1.1,1.7-2.5,1.7-4.1C99,48.4,98.4,46.9,97.3,45.9z'/%3E%3C/svg%3E%0A"); }
+
+    .pagination .newer-posts a, .pagination .older-posts a, .pagination a.loadmore-btn, .page-link > a, .page-link > a, .page-link > span, 
+    .pagination ul li a, .pagination ul li a, .pagination ul li span:not(.dots), .woocommerce nav.woocommerce-pagination ul li a, 
+    .woocommerce nav.woocommerce-pagination ul li a, .woocommerce nav.woocommerce-pagination ul li span { 
+        position: relative; }
+
+    .pagination .newer-posts a:before, .pagination .older-posts a:before, .pagination a.loadmore-btn:before, .page-link > a:before, 
+    .page-link > a:before, .page-link > span:before, .pagination ul li a:before, .pagination ul li a:before, .pagination ul li span:before, 
+    .woocommerce nav.woocommerce-pagination ul li a:before, .woocommerce nav.woocommerce-pagination ul li a:before, 
+    .woocommerce nav.woocommerce-pagination ul li span:before { 
+        content: ""; position: absolute; left: 0; right: 0; top: 0; bottom: 0; margin: auto; width: 100%; height: 100%; 
+        background-image: linear-gradient(180deg, var(--wdtPrimaryColor) 0%, var(--wdtSecondaryColor) 100%); 
+        background-size: 100% 200%,100% 100%; background-position: 100% -100%,100% 100%; background-repeat: no-repeat; 
+        z-index: -1; transition: var(--wdt-Ad-Transition); -webkit-transform: rotate(10deg); transform: rotate(10deg); }
+
+    .pagination .newer-posts a:before, .pagination .older-posts a:before, .pagination a.loadmore-btn:before, .page-link > a:hover:before, 
+    .page-link > a:focus:before, .page-link > span:before, .pagination ul li a:hover:before, .pagination ul li a:focus:before, 
+    .pagination ul li span:not(.dots):before, .woocommerce nav.woocommerce-pagination ul li a:focus:before, 
+    .woocommerce nav.woocommerce-pagination ul li a:hover:before, .woocommerce nav.woocommerce-pagination ul li span.current:before { 
+        background-position: 100% 25%,100% 100%; -webkit-transform: rotate(0deg); transform: rotate(0deg); }
+
+
+/*--------------------------------------------------------------
+    Responsive
+--------------------------------------------------------------*/
+
+    /*----*****---- << Tablet (Portrait) >> ----*****----*/
+
+    /* Note: Design for a width of 768px */
+    @media only screen and (min-width:768px) and (max-width:1024px) {
+
+
+    }
+
+/*----*****---- << Mobile (Landscape) >> ----*****----*/
+
+/* Common Styles for the devices below 767px width */
+@media only screen and (max-width: 767px) {
+
+    .pagination ul li a, .pagination ul li span, .page-link a, .page-link > span, .woocommerce nav.woocommerce-pagination ul li a, .woocommerce nav.woocommerce-pagination ul li span { font-size: calc(var(--wdtFontSize_Base) - 3px); font-weight: 600; height: 32px; line-height: 30px; width: 32px; }
+
+    .pagination ul li a.next i, .pagination ul li a.prev i,
+    .woocommerce .product-loop-sorting nav.woocommerce-pagination ul li i { font-size: calc(var(--wdtFontSize_Base) - 3px); }
+
+}

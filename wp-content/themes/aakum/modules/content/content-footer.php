@@ -1,0 +1,1 @@
+<?php echo apply_filters( 'aakum_footer_get_template_part', aakum_get_template_part( 'footer', 'templates/footer', '', array() ) ); ?>

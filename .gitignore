@@ -1,0 +1,22 @@
+# WordPress sensitive & generated files
+wp-config.php
+wp-content/debug.log
+error_log
+*.log
+
+# Cache, upgrades & backups
+wp-content/cache/
+wp-content/upgrade/
+wp-content/upgrade-temp-backup/
+wp-content/object-cache.php.bak
+.htaccess.bk
+.htaccess.nitrobackup
+.hcflag
+.litespeed_flag
+
+# Media uploads (418 MB)
+wp-content/uploads/
+
+# OS / Editor
+.DS_Store
+Thumbs.db

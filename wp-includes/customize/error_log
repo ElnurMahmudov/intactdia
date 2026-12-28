@@ -1,0 +1,16 @@
+[27-Dec-2025 21:38:35 UTC] PHP Fatal error:  Uncaught Error: Class "WP_Customize_Image_Control" not found in /home/intasire/public_html/wp-includes/customize/class-wp-customize-cropped-image-control.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/intasire/public_html/wp-includes/customize/class-wp-customize-cropped-image-control.php on line 17
+[28-Dec-2025 06:01:27 UTC] PHP Fatal error:  Uncaught Error: Class "WP_Customize_Image_Control" not found in /home/intasire/public_html/wp-includes/customize/class-wp-customize-cropped-image-control.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/intasire/public_html/wp-includes/customize/class-wp-customize-cropped-image-control.php on line 17
+[28-Dec-2025 14:56:24 UTC] PHP Fatal error:  Uncaught Error: Class "WP_Customize_Image_Control" not found in /home/intasire/public_html/wp-includes/customize/class-wp-customize-cropped-image-control.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/intasire/public_html/wp-includes/customize/class-wp-customize-cropped-image-control.php on line 17
+[05-Jan-2026 13:56:21 UTC] PHP Fatal error:  Uncaught Error: Class "WP_Customize_Image_Control" not found in /home/intasire/public_html/wp-includes/customize/class-wp-customize-cropped-image-control.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/intasire/public_html/wp-includes/customize/class-wp-customize-cropped-image-control.php on line 17

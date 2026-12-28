@@ -1,0 +1,20 @@
+[14-Jul-2025 03:50:18 UTC] PHP Fatal error:  Uncaught Error: Class "WP_Block_Supports" not found in /home/intasire/public_html/wp-includes/block-supports/align.php:59
+Stack trace:
+#0 {main}
+  thrown in /home/intasire/public_html/wp-includes/block-supports/align.php on line 59
+[14-Jul-2025 03:55:12 UTC] PHP Fatal error:  Uncaught Error: Class "WP_Block_Supports" not found in /home/intasire/public_html/wp-includes/block-supports/colors.php:138
+Stack trace:
+#0 {main}
+  thrown in /home/intasire/public_html/wp-includes/block-supports/colors.php on line 138
+[14-Jul-2025 04:04:52 UTC] PHP Fatal error:  Uncaught Error: Class "WP_Block_Supports" not found in /home/intasire/public_html/wp-includes/block-supports/spacing.php:83
+Stack trace:
+#0 {main}
+  thrown in /home/intasire/public_html/wp-includes/block-supports/spacing.php on line 83
+[14-Jul-2025 04:11:50 UTC] PHP Fatal error:  Uncaught Error: Class "WP_Block_Supports" not found in /home/intasire/public_html/wp-includes/block-supports/border.php:170
+Stack trace:
+#0 {main}
+  thrown in /home/intasire/public_html/wp-includes/block-supports/border.php on line 170
+[14-Jul-2025 04:12:38 UTC] PHP Fatal error:  Uncaught Error: Class "WP_Block_Supports" not found in /home/intasire/public_html/wp-includes/block-supports/typography.php:684
+Stack trace:
+#0 {main}
+  thrown in /home/intasire/public_html/wp-includes/block-supports/typography.php on line 684

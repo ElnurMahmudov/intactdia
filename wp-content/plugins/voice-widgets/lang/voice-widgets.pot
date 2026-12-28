@@ -1,0 +1,2047 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Voice Widgets 6.8.2\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/voice-widgets\n"
+"POT-Creation-Date: 2026-09-10 09:06+0000\n"
+"PO-Revision-Date: 2026-09-10 09:06+0000\n"
+"Last-Translator: AI Language Packs <support@quantumcloud.net>\n"
+"Language-Team: English <support@quantumcloud.net>\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: AI Language Packs WordPress Plugin v1.0.2\n"
+"X-Domain: voice-widgets\n"
+
+#: class-dna88-free-plugin-upgrade-notice.php:103
+msgid "Settings"
+msgstr ""
+
+#: class-dna88-free-plugin-upgrade-notice.php:107
+#: qc-support-promo-page/class-qc-support-promo-page.php:25
+msgid "Support"
+msgstr ""
+
+#: inc/form_sff_learning_mode_test/form_sff_learning_mode_test-student-results-shortcode.php:10
+msgid "Please log in to view your test results."
+msgstr ""
+
+#: inc/form_sff_learning_mode_test/form_sff_learning_mode_test-student-results-shortcode.php:57
+#: inc/WPVoice_TestResults.php:492
+msgid "Unknown Test"
+msgstr ""
+
+#: inc/form_sff_learning_mode_test/form_sff_learning_mode_test-student-results-shortcode.php:74
+msgid "Your Speaking Test Results"
+msgstr ""
+
+#: inc/form_sff_learning_mode_test/form_sff_learning_mode_test-student-results-shortcode.php:77
+msgid "You haven't taken any tests yet."
+msgstr ""
+
+#: inc/form_sff_learning_mode_test/form_sff_learning_mode_test-student-results-shortcode.php:82
+#: inc/WPVoice_TestResults.php:384 voice-widgets.php:656
+msgid "Date"
+msgstr ""
+
+#: inc/form_sff_learning_mode_test/form_sff_learning_mode_test-student-results-shortcode.php:83
+#: inc/WPVoice_TestResults.php:120 inc/WPVoice_TestResults.php:386
+msgid "Test Name"
+msgstr ""
+
+#: inc/form_sff_learning_mode_test/form_sff_learning_mode_test-student-results-shortcode.php:84
+msgid "Score"
+msgstr ""
+
+#: inc/form_sff_learning_mode_test/form_sff_learning_mode_test-student-results-shortcode.php:85
+msgid "Action"
+msgstr ""
+
+#: inc/form_sff_learning_mode_test/form_sff_learning_mode_test-student-results-shortcode.php:98
+msgid "View Details"
+msgstr ""
+
+#: inc/form_sff_learning_mode_test/form_sff_learning_mode_test-student-results-shortcode.php:100
+msgid "No details"
+msgstr ""
+
+#: inc/form_sff_learning_mode_test/form_sff_learning_mode_test-student-results-shortcode.php:143
+msgid "Session not found."
+msgstr ""
+
+#: inc/form_sff_learning_mode_test/form_sff_learning_mode_test-student-results-shortcode.php:152
+msgid "Back to List"
+msgstr ""
+
+#: inc/form_sff_learning_mode_test/form_sff_learning_mode_test-student-results-shortcode.php:153
+msgid "Detail Results"
+msgstr ""
+
+#: inc/form_sff_learning_mode_test/form_sff_learning_mode_test-student-results-shortcode.php:184
+#: inc/WPVoice_TestResults.php:293
+msgid "Target Sentence:"
+msgstr ""
+
+#: inc/form_sff_learning_mode_test/form_sff_learning_mode_test-student-results-shortcode.php:186
+msgid "Your Transcription:"
+msgstr ""
+
+#: inc/form_sff_learning_mode_test/form_sff_learning_mode_test-student-results-shortcode.php:193
+msgid "Score:"
+msgstr ""
+
+#: inc/form_sff_learning_mode_test/form_sff_learning_mode_test-voicemessage-create.php:94
+#: qc-support-promo-page/class-qc-support-promo-page.php:152
+msgid "Name"
+msgstr ""
+
+#: inc/form_sff_learning_mode_test/form_sff_learning_mode_test-voicemessage-create.php:98
+#: inc/WPVoice_TestResults.php:550
+#: qc-support-promo-page/class-qc-support-promo-page.php:153
+msgid "Email"
+msgstr ""
+
+#: inc/form_sff_learning_mode_test/form_sff_learning_mode_test-voicemessage-shortcode.php:17
+msgid "Please provide a valid test ID."
+msgstr ""
+
+#: inc/form_sff_learning_mode_test/form_sff_learning_mode_test-voicemessage-shortcode.php:22
+msgid "No levels defined for this test."
+msgstr ""
+
+#: inc/form_sff_learning_mode_test/form_sff_learning_mode_test-voicemessage-shortcode.php:52
+msgid "Your Name"
+msgstr ""
+
+#: inc/form_sff_learning_mode_test/form_sff_learning_mode_test-voicemessage-shortcode.php:53
+msgid "Enter your name"
+msgstr ""
+
+#: inc/form_sff_learning_mode_test/form_sff_learning_mode_test-voicemessage-shortcode.php:56
+msgid "Your Email"
+msgstr ""
+
+#: inc/form_sff_learning_mode_test/form_sff_learning_mode_test-voicemessage-shortcode.php:57
+msgid "Enter your email"
+msgstr ""
+
+#: inc/form_sff_learning_mode_test/form_sff_learning_mode_test-voicemessage-shortcode.php:66
+msgid "Not Recorded"
+msgstr ""
+
+#: inc/form_sff_learning_mode_test/form_sff_learning_mode_test-voicemessage-shortcode.php:73
+#: inc/form_sff_learning_mode_test/form_sff_learning_mode_test.php:43
+msgid "Start Speaking"
+msgstr ""
+
+#: inc/form_sff_learning_mode_test/form_sff_learning_mode_test-voicemessage-shortcode.php:75
+#: inc/form_sff_learning_mode_test/form_sff_learning_mode_test.php:44
+msgid "Recording..."
+msgstr ""
+
+#: inc/form_sff_learning_mode_test/form_sff_learning_mode_test-voicemessage-shortcode.php:80
+msgid "Try Again"
+msgstr ""
+
+#: inc/form_sff_learning_mode_test/form_sff_learning_mode_test-voicemessage-shortcode.php:90
+msgid "Submit Full Test"
+msgstr ""
+
+#: inc/form_sff_learning_mode_test/form_sff_learning_mode_test.php:42
+msgid "Stop Speaking"
+msgstr ""
+
+#: inc/form_sff_learning_mode_test/form_sff_learning_mode_test.php:45
+msgid "Processing..."
+msgstr ""
+
+#: inc/WPVoice_TestResults.php:76
+msgid "Selected exams deleted."
+msgstr ""
+
+#: inc/WPVoice_TestResults.php:84 inc/WPVoice_TestResults.php:85
+msgid "Speaking Test Result"
+msgstr ""
+
+#: inc/WPVoice_TestResults.php:104
+msgid "Speaking Test Results"
+msgstr ""
+
+#: inc/WPVoice_TestResults.php:105
+msgid "You can show speaking test each student result front view by shortcode: [qcld_stt_learning_mode_results]"
+msgstr ""
+
+#: inc/WPVoice_TestResults.php:115
+msgid "Search"
+msgstr ""
+
+#: inc/WPVoice_TestResults.php:116
+msgid "Username, Email..."
+msgstr ""
+
+#: inc/WPVoice_TestResults.php:122
+msgid "All Tests"
+msgstr ""
+
+#: inc/WPVoice_TestResults.php:143
+msgid "From Date"
+msgstr ""
+
+#: inc/WPVoice_TestResults.php:148
+msgid "To Date"
+msgstr ""
+
+#: inc/WPVoice_TestResults.php:153
+msgid "Score Range"
+msgstr ""
+
+#: inc/WPVoice_TestResults.php:162
+msgid "Apply Filters"
+msgstr ""
+
+#: inc/WPVoice_TestResults.php:163
+msgid "Reset"
+msgstr ""
+
+#: inc/WPVoice_TestResults.php:184
+msgid "Invalid record ID."
+msgstr ""
+
+#: inc/WPVoice_TestResults.php:239
+msgid "Speaking Test Exam Details"
+msgstr ""
+
+#: inc/WPVoice_TestResults.php:241
+msgid "Back to Results"
+msgstr ""
+
+#: inc/WPVoice_TestResults.php:243
+msgid "Total Manual Score: %d / %d"
+msgstr ""
+
+#: inc/WPVoice_TestResults.php:250
+msgid "Student Information"
+msgstr ""
+
+#: inc/WPVoice_TestResults.php:256
+msgid "Exam Context"
+msgstr ""
+
+#: inc/WPVoice_TestResults.php:258
+msgid "Test Name:"
+msgstr ""
+
+#: inc/WPVoice_TestResults.php:260
+msgid "Session ID:"
+msgstr ""
+
+#: inc/WPVoice_TestResults.php:296
+msgid "Audio Recording:"
+msgstr ""
+
+#: inc/WPVoice_TestResults.php:300
+msgid "No recording found."
+msgstr ""
+
+#: inc/WPVoice_TestResults.php:304
+msgid "AI Transcription:"
+msgstr ""
+
+#: inc/WPVoice_TestResults.php:308
+msgid "AI Evaluation:"
+msgstr ""
+
+#: inc/WPVoice_TestResults.php:315
+msgid "Manual Score:"
+msgstr ""
+
+#: inc/WPVoice_TestResults.php:320
+msgid "Save Score"
+msgstr ""
+
+#: inc/WPVoice_TestResults.php:353
+msgid "Total Manual Score:"
+msgstr ""
+
+#: inc/WPVoice_TestResults.php:385
+msgid "Student Detail"
+msgstr ""
+
+#: inc/WPVoice_TestResults.php:387
+msgid "Total Score"
+msgstr ""
+
+#: inc/WPVoice_TestResults.php:388
+msgid "Exam Progress"
+msgstr ""
+
+#: inc/WPVoice_TestResults.php:389
+msgid "Actions"
+msgstr ""
+
+#: inc/WPVoice_TestResults.php:401
+msgid "Delete"
+msgstr ""
+
+#: inc/WPVoice_TestResults.php:549
+msgid "User"
+msgstr ""
+
+#: inc/WPVoice_TestResults.php:553 inc/WPVoice_TestResults.php:555
+#: inc/WPVoice_TestResults.php:563
+msgid "Guest"
+msgstr ""
+
+#: inc/WPVoice_TestResults.php:581
+msgid "%d sentence(s) recorded"
+msgstr ""
+
+#: inc/WPVoice_TestResults.php:588
+msgid "View Full Exam"
+msgstr ""
+
+#: inc/WPVoice_VoiceTestForm.php:32 inc/WPVoice_VoiceTestForm.php:43
+msgid "Speaking Tests"
+msgstr ""
+
+#: inc/WPVoice_VoiceTestForm.php:33
+msgid "Speaking Test"
+msgstr ""
+
+#: inc/WPVoice_VoiceTestForm.php:34
+msgid "Add New Test"
+msgstr ""
+
+#: inc/WPVoice_VoiceTestForm.php:35
+msgid "Add New Speaking Test"
+msgstr ""
+
+#: inc/WPVoice_VoiceTestForm.php:36
+msgid "Edit Speaking Test"
+msgstr ""
+
+#: inc/WPVoice_VoiceTestForm.php:37
+msgid "New Speaking Test"
+msgstr ""
+
+#: inc/WPVoice_VoiceTestForm.php:38
+msgid "View Speaking Test"
+msgstr ""
+
+#: inc/WPVoice_VoiceTestForm.php:39
+msgid "Search Speaking Tests"
+msgstr ""
+
+#: inc/WPVoice_VoiceTestForm.php:40
+msgid "No speaking tests found"
+msgstr ""
+
+#: inc/WPVoice_VoiceTestForm.php:41
+msgid "No speaking tests found in Trash"
+msgstr ""
+
+#: inc/WPVoice_VoiceTestForm.php:42
+msgid "Parent Speaking Test:"
+msgstr ""
+
+#: inc/WPVoice_VoiceTestForm.php:49
+msgid "Voice Speaking Tests"
+msgstr ""
+
+#: inc/WPVoice_VoiceTestForm.php:72
+msgid "Speaking Test Options"
+msgstr ""
+
+#: inc/WPVoice_VoiceTestForm.php:101
+msgid "Add multiple sentences for this speaking test. Each sentence will be shown as a level on the frontend."
+msgstr ""
+
+#: inc/WPVoice_VoiceTestForm.php:107
+msgid "Level Label (e.g. Phase 1):"
+msgstr ""
+
+#: inc/WPVoice_VoiceTestForm.php:111 inc/WPVoice_VoiceTestForm.php:140
+msgid "Level Sentence:"
+msgstr ""
+
+#: inc/WPVoice_VoiceTestForm.php:115 inc/WPVoice_VoiceTestForm.php:144
+msgid "Remove Level"
+msgstr ""
+
+#: inc/WPVoice_VoiceTestForm.php:122
+msgid "Add New Level"
+msgstr ""
+
+#: inc/WPVoice_VoiceTestForm.php:127
+msgid "Shortcode:"
+msgstr ""
+
+#: inc/WPVoice_VoiceTestForm.php:129
+msgid "Use this shortcode to show all active levels on any page."
+msgstr ""
+
+#: inc/WPVoice_VoiceTestForm.php:136
+msgid "Level Label (e.g. Phase {n}):"
+msgstr ""
+
+#: inc/WPVoice_VoiceTestForm.php:188 voice-widgets.php:469
+#: voice-widgets.php:654
+msgid "Shortcode"
+msgstr ""
+
+#: inc/WPVoice_VoiceTestForm.php:199 voice-widgets.php:602
+#: voice-widgets.php:665
+msgid "Copy to clipboard"
+msgstr ""
+
+#: inc/WPVoice_VoiceTestForm.php:201 voice-widgets.php:667
+msgid "Copy"
+msgstr ""
+
+#: qc-free-ai-chatbot/class-qc-free-ai-page.php:25
+#: qc-free-ai-chatbot/class-qc-free-ai-page.php:26
+msgid "Try our Free AI ChatBot - WPBot"
+msgstr ""
+
+#: qc-free-ai-chatbot/class-qc-free-ai-page.php:93
+msgid "Get the Best ChatBot for WordPress – WPBot"
+msgstr ""
+
+#: qc-free-ai-chatbot/class-qc-free-ai-page.php:94
+msgid "Do more than just chat with your ChatBot!"
+msgstr ""
+
+#: qc-free-ai-chatbot/class-qc-free-ai-page.php:104
+msgid "Do more than just chat with your ChatBot"
+msgstr ""
+
+#: qc-free-ai-chatbot/class-qc-free-ai-page.php:104
+msgid "More Leads, Conversions"
+msgstr ""
+
+#: qc-free-ai-chatbot/class-qc-free-ai-page.php:104
+msgid "Satisfied customers while"
+msgstr ""
+
+#: qc-free-ai-chatbot/class-qc-free-ai-page.php:104
+msgid "saving time"
+msgstr ""
+
+#: qc-free-ai-chatbot/class-qc-free-ai-page.php:104
+msgid "increasing your"
+msgstr ""
+
+#: qc-free-ai-chatbot/class-qc-free-ai-page.php:104
+msgid "business opportunities"
+msgstr ""
+
+#: qc-free-ai-chatbot/class-qc-free-ai-page.php:104
+msgid "WPBot is the best ChatBot for WordPress to improve user engagement,"
+msgstr ""
+
+#: qc-free-ai-chatbot/class-qc-free-ai-page.php:104
+msgid "Generate Leads,"
+msgstr ""
+
+#: qc-free-ai-chatbot/class-qc-free-ai-page.php:104
+msgid "provide"
+msgstr ""
+
+#: qc-free-ai-chatbot/class-qc-free-ai-page.php:104
+msgid "Automated Live"
+msgstr ""
+
+#: qc-free-ai-chatbot/class-qc-free-ai-page.php:104
+msgid "customer"
+msgstr ""
+
+#: qc-free-ai-chatbot/class-qc-free-ai-page.php:104
+msgid "support"
+msgstr ""
+
+#: qc-free-ai-chatbot/class-qc-free-ai-page.php:104
+msgid "across your website"
+msgstr ""
+
+#: qc-free-ai-chatbot/class-qc-free-ai-page.php:104
+msgid "social platforms."
+msgstr ""
+
+#: qc-free-ai-chatbot/class-qc-free-ai-page.php:104
+msgid "The"
+msgstr ""
+
+#: qc-free-ai-chatbot/class-qc-free-ai-page.php:104
+msgid "AI Insight"
+msgstr ""
+
+#: qc-free-ai-chatbot/class-qc-free-ai-page.php:104
+msgid "feature analyzes chat histories"
+msgstr ""
+
+#: qc-free-ai-chatbot/class-qc-free-ai-page.php:104
+msgid "reveals what your users want."
+msgstr ""
+
+#: qc-free-ai-chatbot/class-qc-free-ai-page.php:104
+msgid "Deliver AI-powered ChatBot services from your websites with LLMs like"
+msgstr ""
+
+#: qc-free-ai-chatbot/class-qc-free-ai-page.php:104
+msgid "OpenAI"
+msgstr ""
+
+#: qc-free-ai-chatbot/class-qc-free-ai-page.php:104
+msgid "(ChatGPT), Gemini etc. along with many built-in, powerful features like"
+msgstr ""
+
+#: qc-free-ai-chatbot/class-qc-free-ai-page.php:104
+msgid "Live"
+msgstr ""
+
+#: qc-free-ai-chatbot/class-qc-free-ai-page.php:104
+msgid "Chat, Chat"
+msgstr ""
+
+#: qc-free-ai-chatbot/class-qc-free-ai-page.php:104
+msgid "Histories"
+msgstr ""
+
+#: qc-free-ai-chatbot/class-qc-free-ai-page.php:104
+msgid "Conversational forms"
+msgstr ""
+
+#: qc-free-ai-chatbot/class-qc-free-ai-page.php:104
+msgid "Webhooks"
+msgstr ""
+
+#: qc-free-ai-chatbot/class-qc-free-ai-page.php:104
+msgid "more!"
+msgstr ""
+
+#: qc-free-ai-chatbot/class-qc-free-ai-page.php:115
+msgid "Need More Assistance?"
+msgstr ""
+
+#: qc-free-ai-chatbot/class-qc-free-ai-page.php:116
+msgid "Our support team is ready to help you with any issues or custom requests."
+msgstr ""
+
+#: qc-free-ai-chatbot/class-qc-free-ai-page.php:118
+msgid "Knowledge Base"
+msgstr ""
+
+#: qc-free-ai-chatbot/class-qc-free-ai-page.php:119
+msgid "Get Direct Support"
+msgstr ""
+
+#: qc-free-ai-chatbot/class-qc-free-ai-page.php:122
+msgid "Handcrafted for productivity."
+msgstr ""
+
+#: qc-free-ai-chatbot/qc-ai-free-plugin.php:92
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:116
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:463
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:841
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:1252
+msgid "By %s"
+msgstr ""
+
+#: qc-free-ai-chatbot/qc-ai-free-plugin.php:116
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:140
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:487
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:865
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:1276
+msgctxt "plugin"
+msgid "Install %s now"
+msgstr ""
+
+#: qc-free-ai-chatbot/qc-ai-free-plugin.php:118
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:142
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:489
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:867
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:1278
+msgid "Install Now"
+msgstr ""
+
+#: qc-free-ai-chatbot/qc-ai-free-plugin.php:123
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:147
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:494
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:872
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:1283
+msgctxt "plugin"
+msgid "Cannot Install"
+msgstr ""
+
+#: qc-free-ai-chatbot/qc-ai-free-plugin.php:138
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:162
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:509
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:887
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:1298
+msgctxt "plugin"
+msgid "Update %s now"
+msgstr ""
+
+#: qc-free-ai-chatbot/qc-ai-free-plugin.php:140
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:164
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:511
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:889
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:1300
+msgid "Update Now"
+msgstr ""
+
+#: qc-free-ai-chatbot/qc-ai-free-plugin.php:145
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:169
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:516
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:894
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:1305
+msgctxt "plugin"
+msgid "Cannot Update"
+msgstr ""
+
+#: qc-free-ai-chatbot/qc-ai-free-plugin.php:156
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:180
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:527
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:905
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:1316
+msgctxt "plugin"
+msgid "Active"
+msgstr ""
+
+#: qc-free-ai-chatbot/qc-ai-free-plugin.php:159
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:183
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:530
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:908
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:1319
+msgid "Activate"
+msgstr ""
+
+#: qc-free-ai-chatbot/qc-ai-free-plugin.php:161
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:185
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:532
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:910
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:1321
+msgctxt "plugin"
+msgid "Activate %s"
+msgstr ""
+
+#: qc-free-ai-chatbot/qc-ai-free-plugin.php:172
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:196
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:543
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:921
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:1332
+msgid "Network Activate"
+msgstr ""
+
+#: qc-free-ai-chatbot/qc-ai-free-plugin.php:174
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:198
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:545
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:923
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:1334
+msgctxt "plugin"
+msgid "Network Activate %s"
+msgstr ""
+
+#: qc-free-ai-chatbot/qc-ai-free-plugin.php:187
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:211
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:558
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:936
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:1347
+msgctxt "plugin"
+msgid "Installed"
+msgstr ""
+
+#: qc-free-ai-chatbot/qc-ai-free-plugin.php:196
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:224
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:571
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:949
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:1360
+msgid "More Details"
+msgstr ""
+
+#: qc-free-ai-chatbot/qc-ai-free-plugin.php:220
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:248
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:595
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:973
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:1384
+msgid "This plugin doesn&#8217;t work with your versions of WordPress and PHP."
+msgstr ""
+
+#: qc-free-ai-chatbot/qc-ai-free-plugin.php:224
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:252
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:599
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:977
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:1388
+msgid "<a href=\"%1$s\">Please update WordPress</a>, and then <a href=\"%2$s\">learn more about updating PHP</a>."
+msgstr ""
+
+#: qc-free-ai-chatbot/qc-ai-free-plugin.php:232
+#: qc-free-ai-chatbot/qc-ai-free-plugin.php:248
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:260
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:276
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:607
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:623
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:985
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:1001
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:1396
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:1412
+msgid "<a href=\"%s\">Please update WordPress</a>."
+msgstr ""
+
+#: qc-free-ai-chatbot/qc-ai-free-plugin.php:238
+#: qc-free-ai-chatbot/qc-ai-free-plugin.php:257
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:266
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:285
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:613
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:632
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:991
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:1010
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:1402
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:1421
+msgid "<a href=\"%s\">Learn more about updating PHP</a>."
+msgstr ""
+
+#: qc-free-ai-chatbot/qc-ai-free-plugin.php:244
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:272
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:619
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:997
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:1408
+msgid "This plugin doesn&#8217;t work with your version of WordPress."
+msgstr ""
+
+#: qc-free-ai-chatbot/qc-ai-free-plugin.php:253
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:281
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:628
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:1006
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:1417
+msgid "This plugin doesn&#8217;t work with your version of PHP."
+msgstr ""
+
+#: qc-free-ai-chatbot/qc-ai-free-plugin.php:290
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:318
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:665
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:1043
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:1454
+msgid "Live Preview"
+msgstr ""
+
+#: qc-free-ai-chatbot/qc-ai-free-plugin.php:294
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:321
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:668
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:1046
+#: qc-support-promo-page/qc-clr-recommendbot-support-plugin.php:1457
+msgid "Update To Pro"
+msgstr ""
+
+#: qc-support-promo-page/class-qc-support-promo-page.php:24
+msgid "More WordPress Goodies for You!"
+msgstr ""
+
+#: qc-support-promo-page/class-qc-support-promo-page.php:83
+msgid "Check Out Some of Our Other Works that Might Make Your Website Better"
+msgstr ""
+
+#: qc-support-promo-page/class-qc-support-promo-page.php:84
+msgid "All our Pro Version users get Premium, Guaranteed Quick, One on One Priority Support."
+msgstr ""
+
+#: qc-support-promo-page/class-qc-support-promo-page.php:86
+msgid "Get Priority Support "
+msgstr ""
+
+#: qc-support-promo-page/class-qc-support-promo-page.php:87
+msgid "Online KnowledgeBase"
+msgstr ""
+
+#: qc-support-promo-page/class-qc-support-promo-page.php:94
+msgid "Get Support for Free Version"
+msgstr ""
+
+#: qc-support-promo-page/class-qc-support-promo-page.php:126
+msgid ""
+"Problem in processing your form submission request! Apologies for the inconveniences.<br> \n"
+"Please email to <span style=\"color:#22A0C9;font-weight:bold !important;font-size:14px \"> quantumcloud@gmail.com </span> with any feedback. We will get back to you right away!"
+msgstr ""
+
+#: qc-support-promo-page/class-qc-support-promo-page.php:137
+msgid "Please fill up all the requried form fields."
+msgstr ""
+
+#: qc-support-promo-page/class-qc-support-promo-page.php:141
+msgid "Invalid email address."
+msgstr ""
+
+#: qc-support-promo-page/class-qc-support-promo-page.php:150
+msgid "Support Request Details:"
+msgstr ""
+
+#: qc-support-promo-page/class-qc-support-promo-page.php:154
+msgid "Subject"
+msgstr ""
+
+#: qc-support-promo-page/class-qc-support-promo-page.php:155
+msgid "Message"
+msgstr ""
+
+#: qc-support-promo-page/class-qc-support-promo-page.php:157
+msgid "Sent Via the Plugin"
+msgstr ""
+
+#: qc-support-promo-page/class-qc-support-promo-page.php:159
+msgid "Mail sent from:"
+msgstr ""
+
+#: qc-support-promo-page/class-qc-support-promo-page.php:159
+msgid "URL:"
+msgstr ""
+
+#: qc-support-promo-page/class-qc-support-promo-page.php:160
+msgid "Mail Generated on:"
+msgstr ""
+
+#: qc-support-promo-page/class-qc-support-promo-page.php:180
+msgid "From Plugin Support Page:"
+msgstr ""
+
+#: qc-support-promo-page/class-qc-support-promo-page.php:187
+msgid "Your email was sent successfully. Thanks!"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:10 qcld-openai-voice-transcriber.php:11
+msgid "Voice Transcription"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:58
+msgid "OpenAI Voice Transcriber"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:65
+msgid "Upload or Record"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:66
+msgid "Transcription service requires "
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:66
+msgid "OpenAI integration."
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:66
+msgid " Add your API key in the setting and fund your OpenAI account."
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:67
+msgid "In the Free version, only MP3 file type is supported for transcription. WAV, M4A, AAC, OGG, MP4 etc. are available with the Pro versions."
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:74 templates/admin/audio_options.php:16
+msgid "OR"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:76
+msgid "Start Recording"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:82
+msgid "Select Language:"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:94
+msgid "Review Recording:"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:97
+msgid "Reset & Re-record"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:103 qcld-openai-voice-transcriber.php:184
+#: qcld_speech_to_text.php:182
+msgid "Transcribe"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:110 qcld-openai-voice-transcriber.php:117
+msgid "YouTube Transcribe"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:110 qcld-openai-voice-transcriber.php:111
+#: qcld-openai-voice-transcriber.php:147 qcld-openai-voice-transcriber.php:161
+#: templates/voice_speech_to_text.php:367
+#: templates/voice_speech_to_text.php:392
+msgid "Pro Feature"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:111 qcld-openai-voice-transcriber.php:128
+msgid "Vimeo Transcribe"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:120
+msgid "YouTube Video ID"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:121
+msgid "Write YouTube Video ID"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:122
+msgid "EX: https://www.youtube.com/watch?v="
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:123 qcld-openai-voice-transcriber.php:134
+msgid "Get Transcript"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:131
+msgid "Vimeo Video ID"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:132
+msgid "Write Vimeo Video ID"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:133
+msgid "https://vimeo.com/"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:142
+msgid "Rewrite"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:144
+msgid "Rewrite Prompt"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:144
+msgid "( You can change prompt )"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:145
+msgid "Convert this raw transcript into a structured WordPress post without any HTML heading or other tags."
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:147
+msgid "AI Rewrite"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:152 qcld-openai-voice-transcriber.php:191
+#: qcld_speech_to_text.php:188
+msgid "Final Post Result"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:154 qcld_speech_to_text.php:190
+msgid "AI-generated post will appear here..."
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:158 qcld_speech_to_text.php:194
+#: qcld_speech_to_text.php:202
+msgid "Copy Text"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:161
+msgid "Create WordPress Post"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:173
+msgid "Audio to Text Transcription"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:173
+msgid " The Audio Transcription feature requires OpenAI Api integration. Please Enable OpenAI and add the API key"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:176
+msgid "MP3 to Text Transcribe"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:180
+msgid "Paste this shortcode anywhere on a page where you want the MP3 To Text Transcribe button to show"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:187
+msgid "You can change the text \"Transcribe\" button text from here"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:194
+msgid "You can change the text \"Final Post Result\" button text from here"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:198
+msgid "Max File Size"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:200
+msgid " ( MB ) "
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:201
+msgid "You can change the Max File Size"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:226 templates/settings.php:176
+#: templates/voice_speech_to_text.php:504
+#: templates/voice_to_text_speech.php:217
+msgid "Voice Widgets Pro Features"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:230 templates/settings.php:179
+#: templates/voice_speech_to_text.php:508
+msgid "Voice Widgets Pro"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:239 templates/settings.php:187
+#: templates/voice_speech_to_text.php:517
+#: templates/voice_to_text_speech.php:229
+msgid "Integrations with other plugins"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:244 templates/settings.php:192
+#: templates/voice_speech_to_text.php:522
+#: templates/voice_to_text_speech.php:234
+msgid "Contact Form 7 (CF7) & WPForms"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:245 templates/settings.php:193
+#: templates/voice_speech_to_text.php:523
+#: templates/voice_to_text_speech.php:235
+msgid "Gravity Forms & Formidable Forms"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:246 templates/settings.php:194
+#: templates/voice_speech_to_text.php:524
+#: templates/voice_to_text_speech.php:236
+msgid "Fluent Forms & Asgaros Forum"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:247 templates/settings.php:195
+#: templates/voice_speech_to_text.php:525
+#: templates/voice_to_text_speech.php:237
+msgid "BBPress & BuddyBoss Forums"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:248 templates/settings.php:196
+#: templates/voice_speech_to_text.php:526
+#: templates/voice_to_text_speech.php:238
+msgid "WooCommerce Product Reviews"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:249 templates/settings.php:197
+#: templates/voice_speech_to_text.php:527
+#: templates/voice_to_text_speech.php:239
+msgid "CF7 form submissions saved in DB"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:250 templates/settings.php:198
+#: templates/voice_speech_to_text.php:528
+#: templates/voice_to_text_speech.php:240
+msgid "Recorded voice link sent by email"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:258 templates/settings.php:206
+#: templates/voice_speech_to_text.php:536
+#: templates/voice_to_text_speech.php:248
+msgid "Stand Alone Voice Message Forms"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:263 templates/settings.php:211
+#: templates/voice_speech_to_text.php:541
+#: templates/voice_to_text_speech.php:253
+msgid "Floating Icon & Standalone Forms"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:264 templates/settings.php:212
+#: templates/voice_speech_to_text.php:542
+#: templates/voice_to_text_speech.php:254
+msgid "5+ Premium Design Templates"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:265 templates/settings.php:213
+#: templates/voice_speech_to_text.php:543
+#: templates/voice_to_text_speech.php:255
+msgid "Additional text Form after voice"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:266 templates/settings.php:214
+#: templates/voice_speech_to_text.php:544
+#: templates/voice_to_text_speech.php:256
+msgid "Call to Action (CTA) Button Link"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:267 templates/settings.php:215
+#: templates/voice_speech_to_text.php:545
+#: templates/voice_to_text_speech.php:257
+msgid "Upload external Audio files"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:268 templates/settings.php:216
+#: templates/voice_speech_to_text.php:546
+#: templates/voice_to_text_speech.php:258
+msgid "Customize Colors & Unlimited length"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:276 templates/settings.php:224
+#: templates/voice_speech_to_text.php:554
+#: templates/voice_to_text_speech.php:266 voice-widgets.php:185
+#: voice-widgets.php:186
+msgid "Text to Speech"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:281 templates/settings.php:229
+#: templates/voice_speech_to_text.php:559
+#: templates/voice_to_text_speech.php:271
+msgid "Read website contents to users"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:282 templates/settings.php:230
+#: templates/voice_speech_to_text.php:560
+#: templates/voice_to_text_speech.php:272
+msgid "One-click Enable for pages/posts"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:283 templates/settings.php:231
+#: templates/voice_speech_to_text.php:561
+#: templates/voice_to_text_speech.php:273
+msgid "20+ Voices & Multiple Languages"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:284 templates/settings.php:232
+#: templates/voice_speech_to_text.php:562
+#: templates/voice_to_text_speech.php:274
+msgid "Floating \"Listen to this\" button"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:285 templates/settings.php:233
+#: templates/voice_speech_to_text.php:563
+#: templates/voice_to_text_speech.php:275
+msgid "Compatible with Elementor & CPTs"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:293 templates/settings.php:241
+#: templates/voice_speech_to_text.php:571
+#: templates/voice_to_text_speech.php:283
+msgid "Transcribe Audios & Voice Transcriptions"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:298 templates/settings.php:246
+#: templates/voice_speech_to_text.php:576
+#: templates/voice_to_text_speech.php:288
+msgid "AI Powered by OpenAI Whisper"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:299 templates/settings.php:247
+#: templates/voice_speech_to_text.php:577
+#: templates/voice_to_text_speech.php:289
+msgid "YouTube & Vimeo Transcriptions"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:300 templates/settings.php:248
+#: templates/voice_speech_to_text.php:578
+#: templates/voice_to_text_speech.php:290
+msgid "Direct Microphone Transcription"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:301 templates/settings.php:249
+#: templates/voice_speech_to_text.php:579
+#: templates/voice_to_text_speech.php:291
+msgid "Rewrite & Convert to Blog posts"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:302 templates/settings.php:250
+#: templates/voice_speech_to_text.php:580
+#: templates/voice_to_text_speech.php:292
+msgid "Upload MP3, WAV, M4A, OGG files"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:310 templates/settings.php:258
+#: templates/voice_speech_to_text.php:588
+#: templates/voice_to_text_speech.php:300
+msgid "Speech to Text"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:315 templates/settings.php:263
+#: templates/voice_speech_to_text.php:593
+#: templates/voice_to_text_speech.php:305
+msgid "Convert spoken words to text"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:316 templates/settings.php:264
+#: templates/voice_speech_to_text.php:594
+#: templates/voice_to_text_speech.php:306
+msgid "Dictation for any Form Field"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:317 templates/settings.php:265
+#: templates/voice_speech_to_text.php:595
+#: templates/voice_to_text_speech.php:307
+msgid "Google Cloud Speech integration"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:318 templates/settings.php:266
+#: templates/voice_speech_to_text.php:596
+#: templates/voice_to_text_speech.php:308
+msgid "Works with WooCommerce Reviews"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:319 templates/settings.php:267
+#: templates/voice_speech_to_text.php:597
+#: templates/voice_to_text_speech.php:309
+msgid "Supports all Major languages"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:327 templates/settings.php:275
+#: templates/voice_speech_to_text.php:605
+#: templates/voice_to_text_speech.php:317
+msgid "Language Learning Mode"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:332 templates/settings.php:280
+#: templates/voice_speech_to_text.php:610
+#: templates/voice_to_text_speech.php:322
+msgid "Speaking Tests & AI Grading"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:333 templates/settings.php:281
+#: templates/voice_speech_to_text.php:611
+#: templates/voice_to_text_speech.php:323
+msgid "Dual Waveform Visualizer"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:334 templates/settings.php:282
+#: templates/voice_speech_to_text.php:612
+#: templates/voice_to_text_speech.php:324
+msgid "AI-Powered Contextual Roleplay"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:335 templates/settings.php:283
+#: templates/voice_speech_to_text.php:613
+#: templates/voice_to_text_speech.php:325
+msgid "Automated Spaced Repetition (SRS)"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:336 templates/settings.php:284
+#: templates/voice_speech_to_text.php:614
+#: templates/voice_to_text_speech.php:326
+msgid "CSV Bulk Upload for Word-lists"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:337 templates/settings.php:285
+#: templates/voice_speech_to_text.php:615
+#: templates/voice_to_text_speech.php:327
+msgid "AI Word-List Generator (OpenAI)"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:345 templates/settings.php:294
+#: templates/voice_speech_to_text.php:623
+#: templates/voice_to_text_speech.php:335
+msgid "View Full Feature List"
+msgstr ""
+
+#: qcld-openai-voice-transcriber.php:350 templates/settings.php:299
+#: templates/voice_speech_to_text.php:628
+#: templates/voice_to_text_speech.php:340
+msgid "Upgrade to Pro Now"
+msgstr ""
+
+#: qcld_speech_to_text.php:166
+msgid "Upload Audio file"
+msgstr ""
+
+#: qcld_speech_to_text.php:199
+msgid "AI Rewritten Post"
+msgstr ""
+
+#: qcld_speech_to_text.php:209
+msgid "Transcribing Audio..."
+msgstr ""
+
+#: templates/admin/audio_options.php:16
+msgid "Record Audio"
+msgstr ""
+
+#: templates/admin/audio_options.php:16
+msgid "Upload Audio"
+msgstr ""
+
+#: templates/admin/audio_template.php:27
+msgid "Select A Template:"
+msgstr ""
+
+#: templates/admin/audio_template.php:39
+msgid "Call to Action Text:"
+msgstr ""
+
+#: templates/admin/audio_template.php:47
+msgid "Call to Action Button Label:"
+msgstr ""
+
+#: templates/admin/audio_template.php:55
+msgid "Call to Action Button URL:"
+msgstr ""
+
+#: templates/admin/audio_template.php:63
+msgid "Link Open in New Tab:"
+msgstr ""
+
+#: templates/help.php:5 templates/settings.php:6
+msgid "Welcome to the Voice Widget for Contact Form 7"
+msgstr ""
+
+#: templates/help.php:6
+msgid "Getting Started"
+msgstr ""
+
+#: templates/help.php:13 templates/settings.php:107
+msgid "How can I enter voice message field to my contact forms?"
+msgstr ""
+
+#: templates/help.php:15 templates/settings.php:109
+msgid "Navigate to Contact form 7->Add/Edit a form in wp-admin and Press the Voice Message button to insert shortcode in the form."
+msgstr ""
+
+#: templates/help.php:22 templates/settings.php:117
+msgid "How can I set voice field with Contact from 7 email  setting?"
+msgstr ""
+
+#: templates/help.php:24 templates/settings.php:119
+msgid "Navigate to Contact form 7->Add/Edit. Select the Mail tab and add [qcwpvoicemessage] this shortcode with your mail body."
+msgstr ""
+
+#: templates/help.php:31 templates/settings.php:127
+msgid "Where Can I Listen to my Voice Message?"
+msgstr ""
+
+#: templates/help.php:33 templates/settings.php:129
+msgid "If a user records a voice message, you will receive a link in the email sent by Contact Form 7.  In the Pro Version, the voice messages can be accessed from a sub menu of voice widgets"
+msgstr ""
+
+#: templates/help.php:39 templates/settings.php:136
+msgid "I received a email but not voice message?"
+msgstr ""
+
+#: templates/help.php:41 templates/settings.php:138
+msgid "Make sure you add this [qcwpvoicemessage] shortcode to your contact form 7 mail body. Then if a user records a voice message, you will receive a link in the email sent by Contact Form 7"
+msgstr ""
+
+#: templates/help.php:47 templates/settings.php:145
+msgid "How can I use CF7 Audio Record with Zapier Webhook"
+msgstr ""
+
+#: templates/help.php:49 templates/settings.php:148
+msgid "You can use Zapier Webhook with"
+msgstr ""
+
+#: templates/help.php:49 templates/settings.php:150
+msgid "CF7 to Webhook"
+msgstr ""
+
+#: templates/help.php:49 templates/settings.php:151
+msgid "plugin"
+msgstr ""
+
+#: templates/help.php:50 templates/settings.php:153
+msgid "Please install CF7 to Webhook plugin and following below step"
+msgstr ""
+
+#: templates/help.php:51 templates/settings.php:155
+msgid "STEP 1"
+msgstr ""
+
+#: templates/help.php:52 templates/settings.php:156
+msgid "Enable Audio Record Zapier Webhook from Voice Widgets -> Settings"
+msgstr ""
+
+#: templates/help.php:56 templates/settings.php:160
+msgid "STEP 2"
+msgstr ""
+
+#: templates/help.php:57 templates/settings.php:161
+msgid "Set Special Mail Tags Field with"
+msgstr ""
+
+#: templates/help.php:57 templates/settings.php:162
+msgid "[qcwpvoicemessage]"
+msgstr ""
+
+#: templates/settings.php:7
+msgid "Configure your voice messaging settings below."
+msgstr ""
+
+#: templates/settings.php:14
+msgid "General Settings"
+msgstr ""
+
+#: templates/settings.php:16
+msgid "Help"
+msgstr ""
+
+#: templates/settings.php:26
+msgid "Record Audio Button Text"
+msgstr ""
+
+#: templates/settings.php:29
+msgid "The text displayed on the main record button."
+msgstr ""
+
+#: templates/settings.php:34
+msgid "Speak Now Message"
+msgstr ""
+
+#: templates/settings.php:37
+msgid "Instructions shown when the user starts speaking."
+msgstr ""
+
+#: templates/settings.php:42
+msgid "Stop & Save Button Text"
+msgstr ""
+
+#: templates/settings.php:45
+msgid "Text for the button that finishes the recording."
+msgstr ""
+
+#: templates/settings.php:50
+msgid "Canvas Error Message"
+msgstr ""
+
+#: templates/settings.php:53
+msgid "Error message if the visualizer cannot be displayed."
+msgstr ""
+
+#: templates/settings.php:58
+msgid "Processing Request Message"
+msgstr ""
+
+#: templates/settings.php:61
+msgid "Shown while the audio is being processed."
+msgstr ""
+
+#: templates/settings.php:66
+msgid "Audio Output Format"
+msgstr ""
+
+#: templates/settings.php:69
+msgid "Default (.mp3)"
+msgstr ""
+
+#: templates/settings.php:70 templates/settings.php:71
+#: templates/settings.php:72
+msgid "selected"
+msgstr ""
+
+#: templates/settings.php:70
+msgid "MP3 (MPEG-1 Audio Layer III)"
+msgstr ""
+
+#: templates/settings.php:71
+msgid "Waveform Audio (.wav)"
+msgstr ""
+
+#: templates/settings.php:72
+msgid "Ogg Vorbis (.ogg)"
+msgstr ""
+
+#: templates/settings.php:78
+msgid "Max Record Duration (Min)"
+msgstr ""
+
+#: templates/settings.php:81
+msgid "Max recording duration in minutes. Default is 10."
+msgstr ""
+
+#: templates/settings.php:86
+msgid "Zapier Webhook"
+msgstr ""
+
+#: templates/settings.php:90
+msgid "Enable Zapier Webhook Integration"
+msgstr ""
+
+#: templates/voice_speech_to_text.php:109
+msgid "Voice Addon Settings Page"
+msgstr ""
+
+#: templates/voice_speech_to_text.php:127
+#: templates/voice_speech_to_text.php:398
+msgid "Enable Speech To Text "
+msgstr ""
+
+#: templates/voice_speech_to_text.php:131
+msgid "Select this option to enable Speech to Text on your voice widgets"
+msgstr ""
+
+#: templates/voice_speech_to_text.php:135
+msgid "Speech To Text Type"
+msgstr ""
+
+#: templates/voice_speech_to_text.php:140
+msgid "Browser based "
+msgstr ""
+
+#: templates/voice_speech_to_text.php:144
+msgid "Google "
+msgstr ""
+
+#: templates/voice_speech_to_text.php:148
+msgid "OpenAI "
+msgstr ""
+
+#: templates/voice_speech_to_text.php:151
+msgid "Browser based Speech to Text is not as advanced and not supported in all the browsers"
+msgstr ""
+
+#: templates/voice_speech_to_text.php:153
+msgid "Google Cloud Speech or OpenAI provide more accurate results"
+msgstr ""
+
+#: templates/voice_speech_to_text.php:156
+msgid "** OpenAI is required for Spoken Test advanced features like Advanced Audio-Visual Feedback Tools, “Shadowing” Visualizer, AI-Powered Contextual Roleplay, SRS etc."
+msgstr ""
+
+#: templates/voice_speech_to_text.php:170
+msgid "Upgrade your PHP to 8.2+ and check again here. (if version is less than 8.2)"
+msgstr ""
+
+#: templates/voice_speech_to_text.php:173
+msgid "Your PHP Version is "
+msgstr ""
+
+#: templates/voice_speech_to_text.php:184
+msgid "PHP Version 8.2+ is required for Google Cloud to work."
+msgstr ""
+
+#: templates/voice_speech_to_text.php:187
+msgid "Your PHP Version is"
+msgstr ""
+
+#: templates/voice_speech_to_text.php:192
+msgid "Download and Install the Google Client"
+msgstr ""
+
+#: templates/voice_speech_to_text.php:203
+msgid "Google Project ID"
+msgstr ""
+
+#: templates/voice_speech_to_text.php:208
+msgid "Google project ID."
+msgstr ""
+
+#: templates/voice_speech_to_text.php:209
+#: templates/voice_speech_to_text.php:224
+#: templates/voice_speech_to_text.php:241
+msgid "Please see this article"
+msgstr ""
+
+#: templates/voice_speech_to_text.php:212
+#: templates/voice_speech_to_text.php:226
+#: templates/voice_speech_to_text.php:244
+msgid "Voice Addon Google API Setup"
+msgstr ""
+
+#: templates/voice_speech_to_text.php:217
+msgid "Private Key"
+msgstr ""
+
+#: templates/voice_speech_to_text.php:223
+msgid "Private key for the google service account"
+msgstr ""
+
+#: templates/voice_speech_to_text.php:231
+msgid "Google Bucket Name"
+msgstr ""
+
+#: templates/voice_speech_to_text.php:237
+msgid "Google"
+msgstr ""
+
+#: templates/voice_speech_to_text.php:239
+msgid "cloud-storage"
+msgstr ""
+
+#: templates/voice_speech_to_text.php:240
+msgid " Bucket Name."
+msgstr ""
+
+#: templates/voice_speech_to_text.php:249
+msgid "OpenAi API Key"
+msgstr ""
+
+#: templates/voice_speech_to_text.php:256
+msgid "Register with OpenAI platform and get your API key from "
+msgstr ""
+
+#: templates/voice_speech_to_text.php:256
+msgid "here:"
+msgstr ""
+
+#: templates/voice_speech_to_text.php:257
+msgid "You have to pre-purchase credit. Set up your"
+msgstr ""
+
+#: templates/voice_speech_to_text.php:257
+msgid "Billing account"
+msgstr ""
+
+#: templates/voice_speech_to_text.php:257
+msgid "Billing account and add 5$ to your API account for testing. You can enable Auto Refill a set amount from your credit card."
+msgstr ""
+
+#: templates/voice_speech_to_text.php:265
+msgid "Language Name"
+msgstr ""
+
+#: templates/voice_speech_to_text.php:270
+#: templates/voice_speech_to_text.php:288
+msgid "See all supported Language Code here:"
+msgstr ""
+
+#: templates/voice_speech_to_text.php:272
+#: templates/voice_speech_to_text.php:290
+msgid "https://cloud.google.com/text-to-speech/docs/voices"
+msgstr ""
+
+#: templates/voice_speech_to_text.php:273
+#: templates/voice_speech_to_text.php:291
+msgid "Leave empty for default"
+msgstr ""
+
+#: templates/voice_speech_to_text.php:274
+msgid " en-US-Standard-A."
+msgstr ""
+
+#: templates/voice_speech_to_text.php:275
+#: templates/voice_speech_to_text.php:293
+msgid " This will be the default language used everywhere."
+msgstr ""
+
+#: templates/voice_speech_to_text.php:280
+msgid "Language Code"
+msgstr ""
+
+#: templates/voice_speech_to_text.php:292
+msgid " en-US. "
+msgstr ""
+
+#: templates/voice_speech_to_text.php:298
+msgid "Use Shortcode"
+msgstr ""
+
+#: templates/voice_speech_to_text.php:302
+#: templates/voice_speech_to_text.php:378
+msgid "Paste this shortcode anywhere on a page where you want the STT button to show"
+msgstr ""
+
+#: templates/voice_speech_to_text.php:314
+msgid "Enable Voice Search"
+msgstr ""
+
+#: templates/voice_speech_to_text.php:317
+msgid "Select this option to enable Speech to Text on wp Search Form"
+msgstr ""
+
+#: templates/voice_speech_to_text.php:322
+msgid "Enable Voice Auto Submit"
+msgstr ""
+
+#: templates/voice_speech_to_text.php:326
+msgid "Select this option to enable for Form Auto Submit"
+msgstr ""
+
+#: templates/voice_speech_to_text.php:331
+msgid "Remove Submit Button"
+msgstr ""
+
+#: templates/voice_speech_to_text.php:334
+msgid "Select this option to Remove Form Submit Button"
+msgstr ""
+
+#: templates/voice_speech_to_text.php:339
+msgid "Style"
+msgstr ""
+
+#: templates/voice_speech_to_text.php:344
+msgid "Style 1"
+msgstr ""
+
+#: templates/voice_speech_to_text.php:348
+msgid "Style 2"
+msgstr ""
+
+#: templates/voice_speech_to_text.php:354
+msgid "Enable language"
+msgstr ""
+
+#: templates/voice_speech_to_text.php:357
+msgid "Select this option to enable Frontend Language Settings"
+msgstr ""
+
+#: templates/voice_speech_to_text.php:368
+#: templates/voice_speech_to_text.php:393
+msgid "Upgrade to Pro"
+msgstr ""
+
+#: templates/voice_speech_to_text.php:372
+msgid "Learning Mode Shortcode"
+msgstr ""
+
+#: templates/voice_speech_to_text.php:381
+msgid "The Speech to Text Learning mode is useful to learn a new language. It allows a learner to speak words or sentences and have the Google Cloud Speech try to recognize the words. The learner can immediately play back the spoken words to try and understand what went wrong if the words cannot be recognized by the Google Cloud Speech"
+msgstr ""
+
+#: templates/voice_speech_to_text.php:402
+msgid "Select this option to enable Speech to Text on your form fields. This works for all kinds of Forms and Even WooCommerce Product Review submissions"
+msgstr ""
+
+#: templates/voice_speech_to_text.php:408
+msgid "Speech to Text Form Field IDs"
+msgstr ""
+
+#: templates/voice_speech_to_text.php:417
+#: templates/voice_speech_to_text.php:423
+msgid "Speech to Text Settings Example"
+msgstr ""
+
+#: templates/voice_speech_to_text.php:421
+msgid "Provide valid form"
+msgstr ""
+
+#: templates/voice_speech_to_text.php:424
+msgid "Field ID OR Class Name"
+msgstr ""
+
+#: templates/voice_speech_to_text.php:425
+msgid "Voice text will be added to this field."
+msgstr ""
+
+#: templates/voice_speech_to_text.php:426
+msgid "You can add multiple ID OR Class Name as coma(,) seperated value"
+msgstr ""
+
+#: templates/voice_speech_to_text.php:433
+msgid "You can enable the Speech to Text feature on any form field by following the steps below. This works for all kinds of Forms and Even WooCommerce Product Review submissions:"
+msgstr ""
+
+#: templates/voice_speech_to_text.php:435
+msgid "Steps"
+msgstr ""
+
+#: templates/voice_speech_to_text.php:437
+msgid "First create your forms as you normally would and publish it on your page"
+msgstr ""
+
+#: templates/voice_speech_to_text.php:439
+msgid "Go to the page on the front end where you have the form. You need to find the Class or ID name of the form field where you want the Speech to Text option to appear by Inspecting the page. See the section below how you can do that"
+msgstr ""
+
+#: templates/voice_speech_to_text.php:441
+msgid "Copy the Class or ID name and paste in the \"Speech to Text Form Field IDs\" field"
+msgstr ""
+
+#: templates/voice_speech_to_text.php:443
+msgid "If you want to add the STT feature to multiple forms and fields, add them all in the Speech to Text Form Field IDs field by"
+msgstr ""
+
+#: templates/voice_speech_to_text.php:445
+msgid "separating the Class or IDs with COMMA"
+msgstr ""
+
+#: templates/voice_speech_to_text.php:449
+msgid "You can find the \"Speech to Text Form Field IDs\" very easily by Inspecting element. To do that Right Click on the form field where you want to add STT and select Inspect following the screenshots below and copy the Class/ID name:"
+msgstr ""
+
+#: templates/voice_speech_to_text.php:451
+msgid "Paste the Class/ID in the \"Speech to Text Form Field IDs\" field."
+msgstr ""
+
+#: templates/voice_speech_to_text.php:455
+msgid "You can also find the form Field ID/class name using the browser's developer tools like below"
+msgstr ""
+
+#: templates/voice_speech_to_text.php:459
+msgid "Frontend View"
+msgstr ""
+
+#: templates/voice_speech_to_text.php:461
+msgid "Clear any cache plugin and check the form - the Speech to Text fields will be added automatically."
+msgstr ""
+
+#: templates/voice_speech_to_text.php:473
+msgid "Product Review"
+msgstr ""
+
+#: templates/voice_speech_to_text.php:476
+msgid " Select this option to enable Speech To Text for WooCommerce Product Review"
+msgstr ""
+
+#: templates/voice_speech_to_text.php:481
+msgid "language"
+msgstr ""
+
+#: templates/voice_speech_to_text.php:487
+msgid "You can change the text \"language\" from here"
+msgstr ""
+
+#: templates/voice_to_text_speech.php:26
+msgid "Text to Speech Settings"
+msgstr ""
+
+#: templates/voice_to_text_speech.php:37
+msgid "General TTS Settings"
+msgstr ""
+
+#: templates/voice_to_text_speech.php:41
+msgid "Enable Voice Text Speech"
+msgstr ""
+
+#: templates/voice_to_text_speech.php:43
+msgid "checked=\"checked\""
+msgstr ""
+
+#: templates/voice_to_text_speech.php:44
+msgid "Select this option to enable Text to Speech on your website"
+msgstr ""
+
+#: templates/voice_to_text_speech.php:48
+msgid "Voice Selection:"
+msgstr ""
+
+#: templates/voice_to_text_speech.php:51
+msgid "Select the preferred voice for speech synthesis."
+msgstr ""
+
+#: templates/voice_to_text_speech.php:55
+msgid "Pitch:"
+msgstr ""
+
+#: templates/voice_to_text_speech.php:64
+msgid "Rate:"
+msgstr ""
+
+#: templates/voice_to_text_speech.php:73
+msgid "Volume:"
+msgstr ""
+
+#: templates/voice_to_text_speech.php:87
+msgid "Appearance & Display"
+msgstr ""
+
+#: templates/voice_to_text_speech.php:91
+msgid "Button Text"
+msgstr ""
+
+#: templates/voice_to_text_speech.php:94
+msgid "The text shown on the TTS trigger button."
+msgstr ""
+
+#: templates/voice_to_text_speech.php:98
+msgid "Player Position"
+msgstr ""
+
+#: templates/voice_to_text_speech.php:101
+msgid "Select Position"
+msgstr ""
+
+#: templates/voice_to_text_speech.php:102
+msgid "before_title"
+msgstr ""
+
+#: templates/voice_to_text_speech.php:102
+msgid "Before Title"
+msgstr ""
+
+#: templates/voice_to_text_speech.php:103
+msgid "after_title"
+msgstr ""
+
+#: templates/voice_to_text_speech.php:103
+msgid "After Title"
+msgstr ""
+
+#: templates/voice_to_text_speech.php:104
+msgid "before_content"
+msgstr ""
+
+#: templates/voice_to_text_speech.php:104
+msgid "Before Content"
+msgstr ""
+
+#: templates/voice_to_text_speech.php:105
+msgid "after_content"
+msgstr ""
+
+#: templates/voice_to_text_speech.php:105
+msgid "After Content"
+msgstr ""
+
+#: templates/voice_to_text_speech.php:110
+msgid "Show on Pages"
+msgstr ""
+
+#: templates/voice_to_text_speech.php:114
+msgid "All Pages"
+msgstr ""
+
+#: templates/voice_to_text_speech.php:117
+msgid "Selected Pages Only"
+msgstr ""
+
+#: templates/voice_to_text_speech.php:136
+msgid "Show on Blog Posts"
+msgstr ""
+
+#: templates/voice_to_text_speech.php:139
+msgid "YES"
+msgstr ""
+
+#: templates/voice_to_text_speech.php:142
+msgid "NO"
+msgstr ""
+
+#: templates/voice_to_text_speech.php:147
+msgid "Show on Custom Post Types"
+msgstr ""
+
+#: templates/voice_to_text_speech.php:149
+msgid "Upgrade to Pro for Custom Post Type support."
+msgstr ""
+
+#: templates/voice_to_text_speech.php:158
+msgid "Shortcodes"
+msgstr ""
+
+#: templates/voice_to_text_speech.php:162
+msgid "Button Shortcode:"
+msgstr ""
+
+#: templates/voice_to_text_speech.php:165
+msgid "Show the TTS button anywhere."
+msgstr ""
+
+#: templates/voice_to_text_speech.php:169
+msgid "Text Wrap Shortcode:"
+msgstr ""
+
+#: templates/voice_to_text_speech.php:180
+msgid "Styling Options"
+msgstr ""
+
+#: templates/voice_to_text_speech.php:184
+msgid "Colors:"
+msgstr ""
+
+#: templates/voice_to_text_speech.php:188
+msgid "Background"
+msgstr ""
+
+#: templates/voice_to_text_speech.php:192
+msgid "Hover"
+msgstr ""
+
+#: templates/voice_to_text_speech.php:196
+msgid "Text"
+msgstr ""
+
+#: templates/voice_to_text_speech.php:207
+msgid "Save All Settings"
+msgstr ""
+
+#: voice-widgets-cf7.php:105
+msgid "Voice Widget Message"
+msgstr ""
+
+#: voice-widgets-cf7.php:121
+msgid "Generate a voicemessage tag to display the voicemessage recorder on the form."
+msgstr ""
+
+#: voice-widgets-cf7.php:133
+msgid "Insert Tag"
+msgstr ""
+
+#: voice-widgets-cf7.php:215 voice-widgets.php:421
+msgid "Default"
+msgstr ""
+
+#: voice-widgets.php:165 voice-widgets.php:166
+msgid "CF7 Settings"
+msgstr ""
+
+#: voice-widgets.php:174 voice-widgets.php:175
+msgid "Speech to Text & Processor Settings"
+msgstr ""
+
+#: voice-widgets.php:451
+msgid "Audio Options"
+msgstr ""
+
+#: voice-widgets.php:460
+msgid "Template Settings"
+msgstr ""
+
+#: voice-widgets.php:557
+msgid "Template does not exists!"
+msgstr ""
+
+#: voice-widgets.php:604
+msgid "Copy Shortcode"
+msgstr ""
+
+#: voice-widgets.php:619 voice-widgets.php:630 voice-widgets.php:635
+msgid "Voice Widgets"
+msgstr ""
+
+#: voice-widgets.php:620
+msgid "Voice Widget"
+msgstr ""
+
+#: voice-widgets.php:621
+msgid "Add New"
+msgstr ""
+
+#: voice-widgets.php:622
+msgid "Add New Voice Widget"
+msgstr ""
+
+#: voice-widgets.php:623
+msgid "New Voice Widget"
+msgstr ""
+
+#: voice-widgets.php:624
+msgid "Edit Voice Widget"
+msgstr ""
+
+#: voice-widgets.php:625 voice-widgets.php:626
+msgid "View Voice Widget"
+msgstr ""
+
+#: voice-widgets.php:627
+msgid "Search Voice Widget"
+msgstr ""
+
+#: voice-widgets.php:628
+msgid "No Audio found"
+msgstr ""
+
+#: voice-widgets.php:629
+msgid "No Audio found in Trash"
+msgstr ""
+
+#: voice-widgets.php:631
+msgid "Audio Archives"
+msgstr ""
+
+#: voice-widgets.php:632
+msgid "Audio Attributes"
+msgstr ""
+
+#: voice-widgets.php:633
+msgid "Insert to Voice Message for Record"
+msgstr ""
+
+#: voice-widgets.php:634
+msgid "Uploaded to this Voice Message for  Record"
+msgstr ""
+
+#: voice-widgets.php:653
+msgid "Title"
+msgstr ""
+
+#: voice-widgets.php:745
+msgid "%s  %s  %s"
+msgstr ""
