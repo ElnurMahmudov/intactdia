@@ -9,6 +9,21 @@ namespace Intactdia\Performance;
 
 defined('ABSPATH') || exit;
 
+// Fast-path cache for homepage GET requests before plugins/theme/DB boot.
+if (($_SERVER['HTTP_HOST'] ?? '') === 'intactdia.test'
+    && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET'
+    && ($_SERVER['REQUEST_URI'] ?? '') === '/'
+    && empty($_GET)
+    && (!defined('INTACTDIA_PERFORMANCE_DISABLED') || !INTACTDIA_PERFORMANCE_DISABLED)
+    && !preg_grep('/^wordpress_logged_in_/', array_keys($_COOKIE))) {
+    $fastCache = WP_CONTENT_DIR . '/cache/intactdia-page-296.html';
+    if (is_readable($fastCache) && filemtime($fastCache) >= filemtime(__FILE__) && (time() - filemtime($fastCache)) < 300) {
+        header('Content-Type: text/html; charset=UTF-8');
+        readfile($fastCache);
+        exit;
+    }
+}
+
 add_action('wp', static function () {
     if (wp_parse_url(home_url(), PHP_URL_HOST) !== 'intactdia.test'
         || ($_SERVER['HTTP_HOST'] ?? '') !== 'intactdia.test'
