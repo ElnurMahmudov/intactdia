@@ -535,17 +535,24 @@ function optimize_html(string $html): string
         ) ?? $html;
         $html = preg_replace(
             '~<h5>(\s*(?:<a\b[^>]*>)?\s*(?:Our projects|Web Projects\s*&amp;\s*Client Feedback|Case studies|Digital marketing works)\s*(?:</a>)?\s*)</h5>~i',
-            '<h3 style="font-size:var(--wdtFontSize_H5,1.25rem)">$1</h3>',
+            '<h3 class="intactdia-h5">$1</h3>',
             $html
         ) ?? $html;
         $html = preg_replace(
             '~<h5>(\s*(?:Clients|Projects|Employees|Happy Clients)\s*)</h5>~i',
-            '<h4 class="intactdia-stat-h">$1</h4>',
+            '<h4 class="intactdia-stat-h intactdia-h5">$1</h4>',
             $html
         ) ?? $html;
         $html = preg_replace(
             '~<h5([^>]*)>(\s*Contact\s*)</h5>~i',
             '<h3$1 style="font-size:var(--wdtFontSize_H5,1.25rem)">$2</h3>',
+            $html
+        ) ?? $html;
+
+        // Mirror .wdt-content-title h5 CSS rules to .intactdia-h5 so hero buttons and cards keep exact styling.
+        $html = preg_replace_callback(
+            '~<style\b[^>]*>.*?</style>~is',
+            static fn($m) => str_replace('.wdt-content-title h5', '.wdt-content-title :is(h5,.intactdia-h5)', $m[0]),
             $html
         ) ?? $html;
     }

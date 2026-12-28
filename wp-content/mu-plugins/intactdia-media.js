@@ -68,26 +68,13 @@
         });
     }
 
-    // Fix WDT accordion ARIA structure (tablist/tab without valid parent/child roles).
+    // Preserve jQuery UI accordion roles; mark wrapper divs role="none" for valid ARIA ownership.
     function fixAccordionAria() {
-        document.querySelectorAll('.wdt-accordion-toggle-holder[role="tablist"]').forEach(holder => {
-            holder.removeAttribute('role');
-        });
-        document.querySelectorAll('#wdt-accordion-and-toggle-25d0e77 .wdt-accordion-toggle-title-holder').forEach(trigger => {
-            if (trigger.getAttribute('role') === 'tab') {
-                trigger.setAttribute('role', 'button');
-            }
-            if (!trigger.hasAttribute('tabindex')) trigger.setAttribute('tabindex', '0');
-        });
-        document.querySelectorAll('#wdt-accordion-and-toggle-25d0e77 [role="tabpanel"]').forEach(panel => {
-            panel.removeAttribute('role');
+        document.querySelectorAll('#wdt-accordion-and-toggle-25d0e77 > .wdt-accordion-toggle-wrapper').forEach(wrapper => {
+            if (!wrapper.hasAttribute('role')) wrapper.setAttribute('role', 'none');
         });
     }
     fixAccordionAria();
-    const acc = document.getElementById('wdt-accordion-and-toggle-25d0e77');
-    if (acc && window.MutationObserver) {
-        new MutationObserver(fixAccordionAria).observe(acc, { attributes: true, subtree: true, attributeFilter: ['role'] });
-    }
 
     // Wire accessible button replacements for javascript:void(0) mobile menu close.
     document.addEventListener('click', event => {
