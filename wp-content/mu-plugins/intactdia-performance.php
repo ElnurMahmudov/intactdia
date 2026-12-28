@@ -49,7 +49,8 @@ function reserve_header(): void
     echo '<style id="intactdia-rail">
     .pre-loader { display: none !important; }
     .elementor-element-2613094 img { width: auto !important; height: 58px; aspect-ratio: 250 / 75; object-fit: contain; }
-    .screen-reader-text { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+    .intactdia-verified img { width: auto !important; }
+    .screen-reader-text { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0,0,0,0) !important; clip-path: inset(50%) !important; white-space: nowrap !important; border: 0 !important; display: inline-block !important; }
     .mobile-menu ul li.close-nav button.wdt-close-nav-btn { background: none !important; border: 0; width: 50px; float: right; height: 100%; line-height: inherit; padding: 0; position: relative; cursor: pointer; }
     .mobile-menu ul li.close-nav button.wdt-close-nav-btn::before,
     .mobile-menu ul li.close-nav button.wdt-close-nav-btn::after { content: ""; height: 35%; margin: auto; position: absolute; inset: 0; width: 2px; background-color: var(--wdtHeadAltColor); transition: var(--wdtBaseTransition); }
@@ -110,6 +111,7 @@ function prune_assets(): void
     }
     if (is_page(296)) {
         $scripts[] = 'isotope-pkgd';
+        $scripts[] = 'jquery-migrate';
     }
     if (is_page(3555)) {
         $styles = array_merge($styles, ['wdt-blog', 'aakum-plus-blog', 'aakum-pro-blog']);
@@ -428,28 +430,43 @@ function optimize_html(string $html): string
         $html = str_replace('http://intactdia.test/', 'https://intactdia.test/', $html);
     }
 
-    // 1. Add width & height to all local /wp-content/uploads/ <img> missing them.
-    $tags = new \WP_HTML_Tag_Processor($html);
+    // 1. Add width & height to all local /wp-content/uploads/ <img> missing them (cached for speed).
+    static $sizeCache = [];
     $home = home_url('/wp-content/uploads/');
-    while ($tags->next_tag(['tag_name' => 'IMG'])) {
-        $src = $tags->get_attribute('src');
-        if (!is_string($src) || !str_starts_with($src, $home)) {
-            continue;
-        }
-        if ($tags->get_attribute('width') !== null && $tags->get_attribute('height') !== null) {
-            continue;
-        }
-        $path = wp_parse_url($src, PHP_URL_PATH);
-        if (!is_string($path) || str_contains($path, '..') || !is_readable(ABSPATH . ltrim($path, '/'))) {
-            continue;
-        }
-        $size = @getimagesize(ABSPATH . ltrim($path, '/'));
-        if ($size && $size[0] > 0 && $size[1] > 0) {
-            $tags->set_attribute('width', (string) $size[0]);
-            $tags->set_attribute('height', (string) $size[1]);
-        }
-    }
-    $html = $tags->get_updated_html();
+    $html = preg_replace_callback(
+        '~<img\b[^>]*>~i',
+        static function ($m) use ($home, &$sizeCache) {
+            $tag = $m[0];
+            if (!str_contains($tag, $home)) {
+                return $tag;
+            }
+            $hasW = preg_match('~\bwidth=~i', $tag);
+            $hasH = preg_match('~\bheight=~i', $tag);
+            if ($hasW && $hasH) {
+                return $tag;
+            }
+            if (!preg_match('~\bsrc=(["\'])([^"\']+)\1~i', $tag, $srcM)) {
+                return $tag;
+            }
+            $src = $srcM[2];
+            if (!isset($sizeCache[$src])) {
+                $path = wp_parse_url($src, PHP_URL_PATH);
+                if (!is_string($path) || str_contains($path, '..') || !is_readable(ABSPATH . ltrim($path, '/'))) {
+                    $sizeCache[$src] = false;
+                } else {
+                    $s = @getimagesize(ABSPATH . ltrim($path, '/'));
+                    $sizeCache[$src] = ($s && $s[0] > 0 && $s[1] > 0) ? [$s[0], $s[1]] : false;
+                }
+            }
+            if (!$sizeCache[$src]) {
+                return $tag;
+            }
+            [$w, $h] = $sizeCache[$src];
+            $inject = (!$hasW ? ' width="' . $w . '"' : '') . (!$hasH ? ' height="' . $h . '"' : '');
+            return preg_replace('~<img\b~i', '<img' . $inject, $tag, 1) ?? $tag;
+        },
+        $html
+    ) ?? $html;
 
     // 2. Add accessible label to hamburger menu checkboxes in #menuToggle-37ed179.
     $html = preg_replace(
@@ -480,7 +497,7 @@ function optimize_html(string $html): string
             $html
         ) ?? $html;
         $html = preg_replace(
-            '~<h5>(\s*(?:Our projects|Web Projects\s*&amp;\s*Client Feedback|Case studies|Digital marketing works)\s*)</h5>~i',
+            '~<h5>(\s*(?:<a\b[^>]*>)?\s*(?:Our projects|Web Projects\s*&amp;\s*Client Feedback|Case studies|Digital marketing works)\s*(?:</a>)?\s*)</h5>~i',
             '<h3 style="font-size:var(--wdtFontSize_H5,1.25rem)">$1</h3>',
             $html
         ) ?? $html;
@@ -511,10 +528,11 @@ function optimize_html(string $html): string
             }
             $text = trim(preg_replace('~\s+~', ' ', html_entity_decode(strip_tags($inner), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
 
-            // Non-descriptive link text: append screen-reader-text context.
+            // Non-descriptive link text: add aria-label and screen-reader-text context.
             if (preg_match('~^(?:read more|learn more|click here)$~i', $text)) {
                 $context = describe_url($href);
-                return '<a' . $attrs . '>' . $inner . '<span class="screen-reader-text"> about ' . esc_html($context) . '</span></a>';
+                $extraAttr = preg_match('~\baria-label=~i', $attrs) ? '' : ' aria-label="' . esc_attr($text . ' about ' . $context) . '"';
+                return '<a' . $attrs . $extraAttr . '>' . $inner . '<span class="screen-reader-text"> about ' . esc_html($context) . '</span></a>';
             }
 
             // Empty link text (e.g. image-only links with alt="" and no aria-label).
