@@ -68,13 +68,18 @@
         });
     }
 
-    // Preserve jQuery UI accordion roles; mark wrapper divs role="none" for valid ARIA ownership.
-    function fixAccordionAria() {
-        document.querySelectorAll('#wdt-accordion-and-toggle-25d0e77 > .wdt-accordion-toggle-wrapper').forEach(wrapper => {
-            if (!wrapper.hasAttribute('role')) wrapper.setAttribute('role', 'none');
+    // Fix WDT accordion ARIA ownership after jQuery UI .accordion() initializes.
+    jQuery(window).on('elementor/frontend/init', () => queueMicrotask(() => {
+        const holder = document.getElementById('wdt-accordion-and-toggle-25d0e77');
+        if (!holder) return;
+        holder.removeAttribute('role');
+        holder.querySelectorAll('.wdt-accordion-toggle-title-holder[role="tab"]').forEach(el => {
+            el.setAttribute('role', 'button');
         });
-    }
-    fixAccordionAria();
+        holder.querySelectorAll('[role="tabpanel"]').forEach(el => {
+            el.removeAttribute('role');
+        });
+    }));
 
     // Wire accessible button replacements for javascript:void(0) mobile menu close.
     document.addEventListener('click', event => {

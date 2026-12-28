@@ -72,6 +72,7 @@ function reserve_header(): void
     .elementor-element-2613094 img { width: auto !important; height: 58px; aspect-ratio: 250 / 75; object-fit: contain; }
     .intactdia-verified img { width: auto !important; }
     .wdt-content-title h4.intactdia-stat-h { font-size: var(--wdtFontSize_Base); font-weight: var(--wdtFontWeight_Alt); margin: 0; color: var(--e-global-color-primary); }
+    .elementor-widget-text-editor p { color: #666666; }
     .screen-reader-text { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0,0,0,0) !important; clip-path: inset(50%) !important; white-space: nowrap !important; border: 0 !important; display: inline-block !important; }
     .mobile-menu ul li.close-nav button.wdt-close-nav-btn { background: none !important; border: 0; width: 50px; float: right; height: 100%; line-height: inherit; padding: 0; position: relative; cursor: pointer; }
     .mobile-menu ul li.close-nav button.wdt-close-nav-btn::before,
@@ -242,20 +243,28 @@ function inline_styles(string $tag, string $handle, string $href, string $media)
     if (!doing_action('wp_head')) {
         return $tag;
     }
-    if ($media !== 'all' || !in_array($handle, [
+    if ($media !== 'all') {
+        return $tag;
+    }
+    $asyncHandles = [
+        'font-awesome-5-all', 'dashicons', 'aakum-magnific-popup', 'aakum-footer',
+        'aakum-breadcrumb', 'site-breadcrumb', 'widget-google_maps', 'widget-video',
+        'widget-tabs', 'widget-toggle', 'contact-form-7', 'wpa-css', 'eael-general',
+        'eael-3555', 'swiper', 'e-swiper', 'wdt-blogcarousel', 'wdt-blog',
+        'aakum-plus-blog', 'aakum-pro-blog', 'dtplugin-nav-menu',
+        'dtplugin-nav-menu-animations', 'qc-voice-text-to-sheech-frontend-css',
+        'qcld_stt_learning_mode_test_css', 'elementor-post-13',
+    ];
+    if (in_array($handle, $asyncHandles, true)) {
+        return str_replace("media='all'", "media='print' onload=\"this.media='all'\"", str_replace('media="all"', 'media="print" onload="this.media=\'all\'"', $tag));
+    }
+    if (!in_array($handle, [
         'aakum-plus-elementor', 'aakum-plus-common', 'aakum-pro-widget', 'aakum-icons',
         'aakum-base', 'aakum-grid', 'aakum-layout', 'aakum-widget', 'aakum-header',
-        'additional-css', 'layout-1', 'aakum-theme', 'wdt-blog', 'aakum-plus-blog',
-        'aakum-pro-blog', 'dtplugin-nav-menu-animations', 'dtplugin-nav-menu',
-        'headersidenav', 'site-header', 'elementor-frontend', 'elementor-post-296',
-        'font-awesome-5-all', 'font-awesome-4-shim', 'swiper', 'e-swiper',
-        'elementor-post-13', 'widget-image-carousel', 'widget-heading', 'widget-spacer',
-        'widget-image', 'wdt-logo', 'widget-icon-list', 'widget-divider', 'wdt-elementor-addon-core',
-        'wdt-blogcarousel', 'dashicons', 'qc-voice-text-to-sheech-frontend-css',
-        'qcld_stt_learning_mode_test_css',
-        'aakum-magnific-popup', 'site-loader', 'aakum-footer', 'aakum-breadcrumb', 'site-breadcrumb',
-        'widget-google_maps', 'aakum', 'eael-general', 'eael-3555', 'widget-video', 'widget-tabs',
-        'widget-toggle', 'widget-icon-box', 'contact-form-7', 'wpa-css',
+        'additional-css', 'layout-1', 'aakum-theme', 'headersidenav', 'site-header',
+        'elementor-frontend', 'elementor-post-296', 'widget-image-carousel', 'widget-heading',
+        'widget-spacer', 'widget-image', 'wdt-logo', 'widget-icon-list', 'widget-divider',
+        'wdt-elementor-addon-core', 'site-loader', 'aakum', 'widget-icon-box',
         'elementor-post-3555', 'elementor-post-291', 'wdt-advanced-heading',
         'wdt-horizontal-scroll', 'wdt-flex-banner', 'wdt-button', 'wdt-hamburger-menu',
     ], true)) {
@@ -505,7 +514,13 @@ function optimize_html(string $html): string
         $html
     ) ?? $html;
 
-    // 2. Add accessible label to hamburger menu checkboxes in #menuToggle-37ed179.
+    // 2. Add main landmark role and accessible labels for menu trigger & checkboxes.
+    $html = str_replace('<div id="main">', '<div id="main" role="main">', $html);
+    $html = preg_replace(
+        '~(<a\b[^>]*\bmenu-trigger\b[^>]*)(?![^>]*aria-label)~i',
+        '$1 aria-label="Open navigation menu"',
+        $html
+    ) ?? $html;
     $html = preg_replace(
         '~(<div[^>]*\bid=["\']menuToggle-37ed179["\'][^>]*>\s*<input\s+type=["\']checkbox["\'])(?![^>]*aria-label)~i',
         '$1 aria-label="Toggle navigation menu"',
