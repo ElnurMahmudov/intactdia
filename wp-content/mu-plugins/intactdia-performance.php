@@ -424,6 +424,10 @@ function optimize_html(string $html): string
         return $html;
     }
 
+    if (is_ssl()) {
+        $html = str_replace('http://intactdia.test/', 'https://intactdia.test/', $html);
+    }
+
     // 1. Add width & height to all local /wp-content/uploads/ <img> missing them.
     $tags = new \WP_HTML_Tag_Processor($html);
     $home = home_url('/wp-content/uploads/');
