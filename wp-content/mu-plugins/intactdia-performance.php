@@ -30,14 +30,31 @@ add_action('wp', static function () {
     add_filter('style_loader_tag', __NAMESPACE__ . '\\inline_styles', 10, 4);
     add_action('wp_enqueue_scripts', __NAMESPACE__ . '\\media_loader', 100);
     add_action('wp_head', __NAMESPACE__ . '\\reserve_header', 99);
+    add_action('wp_head', __NAMESPACE__ . '\\preload_lcp', 2);
     add_action('wp_enqueue_scripts', __NAMESPACE__ . '\\header_styles', 90);
+    add_action('template_redirect', __NAMESPACE__ . '\\start_html_buffer', 99);
 });
+
+function preload_lcp(): void
+{
+    if (is_page(296)) {
+        echo '<link rel="preload" as="image" href="' . esc_url(home_url('/wp-content/uploads/2023/12/zee-cross-bg.webp')) . '" fetchpriority="high">' . "\n";
+    }
+}
 
 function reserve_header(): void
 {
     // Aakum normally sets this after measuring the header on DOM ready.
     // The desktop rail is 58px of content plus 20px padding on each side.
     echo '<style id="intactdia-rail">
+    .pre-loader { display: none !important; }
+    .elementor-element-2613094 img { width: auto !important; height: 58px; aspect-ratio: 250 / 75; object-fit: contain; }
+    .screen-reader-text { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+    .mobile-menu ul li.close-nav button.wdt-close-nav-btn { background: none !important; border: 0; width: 50px; float: right; height: 100%; line-height: inherit; padding: 0; position: relative; cursor: pointer; }
+    .mobile-menu ul li.close-nav button.wdt-close-nav-btn::before,
+    .mobile-menu ul li.close-nav button.wdt-close-nav-btn::after { content: ""; height: 35%; margin: auto; position: absolute; inset: 0; width: 2px; background-color: var(--wdtHeadAltColor); transition: var(--wdtBaseTransition); }
+    .mobile-menu ul li.close-nav button.wdt-close-nav-btn::before { transform: rotate(45deg); }
+    .mobile-menu ul li.close-nav button.wdt-close-nav-btn::after { transform: rotate(-45deg); }
     @media (min-width:1281px) {
         body.page-template-tpl-header-side-nav #header-wrapper { height: 0; }
         body.page-template-tpl-header-side-nav #header section.elementor-section.sticky-header {
@@ -80,15 +97,37 @@ function prune_assets(): void
         'aakum-comments', 'aakum-pro-auth', 'aakum-pro-post-navigation',
         'aakum-pro-advance-field', 'aakum-quick-search', 'aakum-pagination',
         'jquery-bxslider', 'jquery-select2', 'site-sidebar', 'aakum-secondary',
-        'foogallery-core', 'wdt-blog-archive-minimal',
+        'foogallery-core', 'wdt-blog-archive-minimal', 'font-awesome-4-shim',
+        'site-loader',
     ];
     $scripts = [
         'aakum-pro-auth', 'post-infinite', 'post-loadmore', 'jquery-select2',
         'jquery-bxslider', 'jquery-fitvids', 'jquery-debouncedresize', 'theia-sticky-sidebar',
+        'site-loader', 'jquery.magnific-image-box-popup', 'jquery.magnific-popup',
     ];
+    if (wp_script_is('swiper', 'enqueued')) {
+        $scripts[] = 'jquery-swiper';
+    }
+    if (is_page(296)) {
+        $scripts[] = 'isotope-pkgd';
+    }
     if (is_page(3555)) {
         $styles = array_merge($styles, ['wdt-blog', 'aakum-plus-blog', 'aakum-pro-blog']);
         $scripts = array_merge($scripts, ['isotope-pkgd', 'matchheight']);
+    }
+    // Defer reCAPTCHA + CF7 reCAPTCHA until user interacts with a form.
+    if (wp_script_is('google-recaptcha', 'enqueued') && wp_script_is('wpcf7-recaptcha', 'enqueued')) {
+        $api = wp_scripts()->registered['google-recaptcha']->src ?? '';
+        $cf7 = wp_scripts()->registered['wpcf7-recaptcha']->src ?? '';
+        if ($api && $cf7 && wp_script_is('elementor-frontend', 'enqueued')) {
+            wp_add_inline_script(
+                'elementor-frontend',
+                'window.intactdiaRecaptcha=' . wp_json_encode(['apiSrc' => $api, 'cf7Src' => $cf7]) . ';',
+                'before'
+            );
+            $scripts[] = 'google-recaptcha';
+            $scripts[] = 'wpcf7-recaptcha';
+        }
     }
 
     if (local_fonts()) {
@@ -204,7 +243,14 @@ function inline_styles(string $tag, string $handle, string $href, string $media)
         return $tag;
     }
     $css = file_get_contents(ABSPATH . ltrim($path, '/'));
-    if (!$css || preg_match('~</style|@import|@charset~i', $css)) {
+    if ($css === false) {
+        return $tag;
+    }
+    $css = trim(preg_replace('~@charset\s+["\'][^"\']+["\'];?\s*~i', '', $css) ?? '');
+    if ($css === '') {
+        return '';
+    }
+    if (preg_match('~</style|@import~i', $css)) {
         return $tag;
     }
     if ($handle === 'dashicons' && is_readable(ABSPATH . WPINC . '/fonts/dashicons.woff2')) {
@@ -330,4 +376,157 @@ function responsive_scroll(): void
     if ($script && wp_add_inline_script('ScrollTrigger', $script)) {
         wp_dequeue_script($handle);
     }
+}
+
+function start_html_buffer(): void
+{
+    ob_start(__NAMESPACE__ . '\\optimize_html');
+}
+
+function describe_url(string $href): string
+{
+    if ($href === '/' || rtrim($href, '/') === rtrim(home_url(), '/')) {
+        return 'Intactdia Home';
+    }
+    $parts = wp_parse_url($href);
+    $host = strtolower($parts['host'] ?? '');
+    $path = trim($parts['path'] ?? '', '/');
+    $homeHost = strtolower((string) wp_parse_url(home_url(), PHP_URL_HOST));
+
+    if ($host && $host !== $homeHost && $host !== 'www.intactdia.com') {
+        $brand = preg_replace('~^(?:www\.|markets\.|blog\.)~', '', $host);
+        $brand = ucwords(str_replace(['.com', '.org', '.net', '.de', '.io', '.co', '.news'], '', $brand));
+        if ($path !== '') {
+            $slug = basename($path);
+            $slug = preg_replace('~\.(?:html?|php|pdf|webp)$~i', '', $slug);
+            $slug = ucwords(str_replace(['-', '_'], ' ', $slug));
+            if (strlen($slug) > 3 && strlen($slug) < 60 && !preg_match('~^[0-9]+$~', $slug)) {
+                return $brand . ': ' . $slug;
+            }
+        }
+        return 'Intactdia on ' . $brand;
+    }
+
+    if ($path !== '') {
+        $slug = basename($path);
+        $slug = preg_replace('~\.(?:html?|php|pdf|webp)$~i', '', $slug);
+        $slug = ucwords(str_replace(['-', '_'], ' ', $slug));
+        if ($slug !== '') {
+            return $slug;
+        }
+    }
+    return 'Intactdia';
+}
+
+function optimize_html(string $html): string
+{
+    if ($html === '' || stripos($html, '<html') === false) {
+        return $html;
+    }
+
+    // 1. Add width & height to all local /wp-content/uploads/ <img> missing them.
+    $tags = new \WP_HTML_Tag_Processor($html);
+    $home = home_url('/wp-content/uploads/');
+    while ($tags->next_tag(['tag_name' => 'IMG'])) {
+        $src = $tags->get_attribute('src');
+        if (!is_string($src) || !str_starts_with($src, $home)) {
+            continue;
+        }
+        if ($tags->get_attribute('width') !== null && $tags->get_attribute('height') !== null) {
+            continue;
+        }
+        $path = wp_parse_url($src, PHP_URL_PATH);
+        if (!is_string($path) || str_contains($path, '..') || !is_readable(ABSPATH . ltrim($path, '/'))) {
+            continue;
+        }
+        $size = @getimagesize(ABSPATH . ltrim($path, '/'));
+        if ($size && $size[0] > 0 && $size[1] > 0) {
+            $tags->set_attribute('width', (string) $size[0]);
+            $tags->set_attribute('height', (string) $size[1]);
+        }
+    }
+    $html = $tags->get_updated_html();
+
+    // 2. Add accessible label to hamburger menu checkboxes in #menuToggle-37ed179.
+    $html = preg_replace(
+        '~(<div[^>]*\bid=["\']menuToggle-37ed179["\'][^>]*>\s*<input\s+type=["\']checkbox["\'])(?![^>]*aria-label)~i',
+        '$1 aria-label="Toggle navigation menu"',
+        $html
+    ) ?? $html;
+
+    // 3. Replace javascript:void(0) mobile menu close links with accessible buttons.
+    $html = preg_replace(
+        '~(<li\b[^>]*\bclose-nav\b[^>]*>\s*)<a\b[^>]*href=["\']javascript:void\(0\);?["\'][^>]*>\s*</a>~i',
+        '$1<button type="button" class="wdt-close-nav-btn" aria-label="Close navigation menu"></button>',
+        $html
+    ) ?? $html;
+
+    // 4. Fix testimonial star-rating <li> inside <ul role="img">.
+    $html = preg_replace_callback(
+        '~<ul\b[^>]*\btestimonial-star-rating\b[^>]*>.*?</ul>~is',
+        static fn($m) => preg_replace('~<li\b(?![^>]*\brole=)~i', '<li role="presentation"', $m[0]) ?? $m[0],
+        $html
+    ) ?? $html;
+
+    // 5. Fix heading hierarchy on homepage without altering visual design.
+    if (is_page(296)) {
+        $html = preg_replace(
+            '~<h6([^>]*)>(\s*Featured\s*&amp;\s*partnered\s+with:\s*)</h6>~i',
+            '<h3$1 style="font-size:var(--wdtFontSize_H6,1rem)">$2</h3>',
+            $html
+        ) ?? $html;
+        $html = preg_replace(
+            '~<h5>(\s*(?:Our projects|Web Projects\s*&amp;\s*Client Feedback|Case studies|Digital marketing works)\s*)</h5>~i',
+            '<h3 style="font-size:var(--wdtFontSize_H5,1.25rem)">$1</h3>',
+            $html
+        ) ?? $html;
+        $html = preg_replace(
+            '~<h5>(\s*(?:Clients|Projects|Employees|Happy Clients)\s*)</h5>~i',
+            '<h4 style="font-size:var(--wdtFontSize_H5,1.25rem)">$1</h4>',
+            $html
+        ) ?? $html;
+        $html = preg_replace(
+            '~<h5([^>]*)>(\s*Contact\s*)</h5>~i',
+            '<h3$1 style="font-size:var(--wdtFontSize_H5,1.25rem)">$2</h3>',
+            $html
+        ) ?? $html;
+    }
+
+    // 6. Fix links missing accessible names (47) and non-descriptive link text (20).
+    $html = preg_replace_callback(
+        '~<a\b([^>]*)>(.*?)</a>~is',
+        static function ($m) {
+            $attrs = $m[1];
+            $inner = $m[2];
+            if (!preg_match('~\bhref=(["\'])([^"\']+)\1~i', $attrs, $hrefMatch)) {
+                return $m[0];
+            }
+            $href = $hrefMatch[2];
+            if (str_starts_with($href, '#') || str_starts_with($href, 'mailto:') || str_starts_with($href, 'tel:')) {
+                return $m[0];
+            }
+            $text = trim(preg_replace('~\s+~', ' ', html_entity_decode(strip_tags($inner), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
+
+            // Non-descriptive link text: append screen-reader-text context.
+            if (preg_match('~^(?:read more|learn more|click here)$~i', $text)) {
+                $context = describe_url($href);
+                return '<a' . $attrs . '>' . $inner . '<span class="screen-reader-text"> about ' . esc_html($context) . '</span></a>';
+            }
+
+            // Empty link text (e.g. image-only links with alt="" and no aria-label).
+            if ($text === '' && !preg_match('~\baria-label=~i', $attrs)) {
+                // Check if inner <img> already has non-empty alt.
+                if (preg_match('~<img\b[^>]*\balt=(["\'])([^"\']+)\1~i', $inner, $altMatch) && trim($altMatch[2]) !== '') {
+                    return $m[0];
+                }
+                $label = describe_url($href);
+                return '<a' . $attrs . ' aria-label="' . esc_attr($label) . '">' . $inner . '</a>';
+            }
+
+            return $m[0];
+        },
+        $html
+    ) ?? $html;
+
+    return $html;
 }

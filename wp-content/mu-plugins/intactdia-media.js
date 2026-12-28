@@ -62,4 +62,60 @@
             }
         });
     }
+
+    // Fix WDT accordion ARIA structure (tablist without direct role="tab" children).
+    function fixAccordionAria() {
+        document.querySelectorAll('.wdt-accordion-toggle-holder[role="tablist"]').forEach(holder => {
+            holder.removeAttribute('role');
+        });
+        document.querySelectorAll('#wdt-accordion-and-toggle-25d0e77 .wdt-accordion-toggle-title-holder').forEach(trigger => {
+            if (!trigger.hasAttribute('tabindex')) trigger.setAttribute('tabindex', '0');
+        });
+    }
+    fixAccordionAria();
+    const acc = document.getElementById('wdt-accordion-and-toggle-25d0e77');
+    if (acc && window.MutationObserver) {
+        new MutationObserver(fixAccordionAria).observe(acc, { attributes: true, attributeFilter: ['role'] });
+    }
+
+    // Wire accessible button replacements for javascript:void(0) mobile menu close.
+    document.addEventListener('click', event => {
+        const btn = event.target.closest('button.wdt-close-nav-btn');
+        if (!btn) return;
+        const menu = btn.closest('.mobile-menu');
+        if (menu) menu.classList.remove('nav-is-visible');
+        const overlay = document.querySelector('.mobile-nav-container .overlay, .wdt-hamburger-menu-overlay');
+        if (overlay) overlay.click();
+        document.querySelectorAll('#menuToggle-37ed179 input[type="checkbox"]').forEach(cb => {
+            if (cb.checked) {
+                cb.checked = false;
+                cb.dispatchEvent(new Event('change', { bubbles: true }));
+            }
+        });
+    });
+
+    // Defer Google reCAPTCHA + CF7 reCAPTCHA until user interacts with a form.
+    const recaptchaCfg = window.intactdiaRecaptcha;
+    if (recaptchaCfg && recaptchaCfg.apiSrc && recaptchaCfg.cf7Src) {
+        let loaded = false;
+        const loadRecaptcha = () => {
+            if (loaded) return;
+            loaded = true;
+            const s1 = document.createElement('script');
+            s1.src = recaptchaCfg.apiSrc;
+            s1.async = true;
+            s1.onload = () => {
+                const s2 = document.createElement('script');
+                s2.src = recaptchaCfg.cf7Src;
+                s2.async = true;
+                document.head.appendChild(s2);
+            };
+            document.head.appendChild(s1);
+        };
+        ['focusin', 'pointerdown', 'touchstart'].forEach(evt => {
+            document.addEventListener(evt, e => {
+                if (e.target.closest('.wpcf7')) loadRecaptcha();
+            }, { passive: true, capture: true });
+        });
+    }
 })();
