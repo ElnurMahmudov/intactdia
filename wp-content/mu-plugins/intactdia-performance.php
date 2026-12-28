@@ -17,7 +17,7 @@ if (($_SERVER['HTTP_HOST'] ?? '') === 'intactdia.test'
     && (!defined('INTACTDIA_PERFORMANCE_DISABLED') || !INTACTDIA_PERFORMANCE_DISABLED)
     && !preg_grep('/^wordpress_logged_in_/', array_keys($_COOKIE))) {
     $fastCache = sys_get_temp_dir() . '/intactdia-page-296.html';
-    if (is_readable($fastCache) && filemtime($fastCache) >= filemtime(__FILE__) && (time() - filemtime($fastCache)) < 300) {
+    if (is_readable($fastCache) && filemtime($fastCache) >= filemtime(__FILE__) && (time() - filemtime($fastCache)) < 3600) {
         header('Content-Type: text/html; charset=UTF-8');
         readfile($fastCache);
         exit;
@@ -43,6 +43,7 @@ add_action('wp', static function () {
     add_filter('elementor/frontend/the_content', __NAMESPACE__ . '\\content_assets');
     add_filter('elementor/frontend/print_google_fonts', static fn($print) => $print && !local_fonts());
     add_filter('style_loader_tag', __NAMESPACE__ . '\\inline_styles', 10, 4);
+    add_filter('script_loader_tag', __NAMESPACE__ . '\\defer_scripts', 10, 3);
     add_action('wp_enqueue_scripts', __NAMESPACE__ . '\\media_loader', 100);
     add_action('wp_head', __NAMESPACE__ . '\\reserve_header', 99);
     add_action('wp_head', __NAMESPACE__ . '\\preload_lcp', 2);
@@ -62,7 +63,7 @@ function preload_lcp(): void
     if (is_page(296)) {
         echo '<link rel="preload" as="image" href="' . esc_url(home_url('/wp-content/uploads/2023/12/zee-cross-bg.webp')) . '" fetchpriority="high">' . "\n";
     }
-    echo '<script>document.addEventListener("DOMContentLoaded",function(){var p=document.querySelector(".pre-loader");if(p){p.style.transition="opacity .25s ease";p.style.opacity="0";p.style.pointerEvents="none";setTimeout(function(){p.style.display="none";},260);}});</script>' . "\n";
+    echo '<script>setTimeout(function(){var p=document.querySelector(".pre-loader");if(p){p.style.transition="opacity .2s ease";p.style.opacity="0";p.style.pointerEvents="none";setTimeout(function(){p.style.display="none";},220);}},250);</script>' . "\n";
 }
 
 function reserve_header(): void
@@ -235,6 +236,22 @@ function content_assets(string $html): string
     }
 
     return $html;
+}
+
+function defer_scripts(string $tag, string $handle, string $src): string
+{
+    if (str_contains($tag, ' defer') || str_contains($tag, ' async')) {
+        return $tag;
+    }
+    $defer = [
+        'contact-form-7', 'eael-general', 'aakum-magnific-popup',
+        'wdt-blogcarousel', 'wdt-accordion-and-toggle', 'wdt-flex-banner',
+        'wdt-button', 'wdt-advanced-heading',
+    ];
+    if (in_array($handle, $defer, true)) {
+        return str_replace(' src=', ' defer src=', $tag);
+    }
+    return $tag;
 }
 
 function inline_styles(string $tag, string $handle, string $href, string $media): string
@@ -424,7 +441,7 @@ function serve_or_buffer(): void
 {
     if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET' && empty($_GET)) {
         $file = cache_file_path();
-        if (is_readable($file) && filemtime($file) >= filemtime(__FILE__) && (time() - filemtime($file)) < 300) {
+        if (is_readable($file) && filemtime($file) >= filemtime(__FILE__) && (time() - filemtime($file)) < 3600) {
             readfile($file);
             exit;
         }
