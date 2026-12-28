@@ -43,7 +43,6 @@ add_action('wp', static function () {
     add_filter('elementor/frontend/the_content', __NAMESPACE__ . '\\content_assets');
     add_filter('elementor/frontend/print_google_fonts', static fn($print) => $print && !local_fonts());
     add_filter('style_loader_tag', __NAMESPACE__ . '\\inline_styles', 10, 4);
-    add_filter('script_loader_tag', __NAMESPACE__ . '\\defer_scripts', 10, 3);
     add_action('wp_enqueue_scripts', __NAMESPACE__ . '\\media_loader', 100);
     add_action('wp_head', __NAMESPACE__ . '\\reserve_header', 99);
     add_action('wp_head', __NAMESPACE__ . '\\preload_lcp', 2);
@@ -63,7 +62,6 @@ function preload_lcp(): void
     if (is_page(296)) {
         echo '<link rel="preload" as="image" href="' . esc_url(home_url('/wp-content/uploads/2023/12/zee-cross-bg.webp')) . '" fetchpriority="high">' . "\n";
     }
-    echo '<script>setTimeout(function(){var p=document.querySelector(".pre-loader");if(p){p.style.transition="opacity .2s ease";p.style.opacity="0";p.style.pointerEvents="none";setTimeout(function(){p.style.display="none";},220);}},250);</script>' . "\n";
 }
 
 function reserve_header(): void
@@ -75,6 +73,7 @@ function reserve_header(): void
     .intactdia-verified img { width: auto !important; }
     .wdt-content-title h4.intactdia-stat-h { font-size: var(--wdtFontSize_Base); font-weight: var(--wdtFontWeight_Alt); margin: 0; color: var(--e-global-color-primary); }
     .elementor-widget-text-editor p { color: #666666; }
+    @media (max-width: 1024px) { .pre-loader { display: none !important; } }
     .screen-reader-text { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0,0,0,0) !important; clip-path: inset(50%) !important; white-space: nowrap !important; border: 0 !important; display: inline-block !important; }
     .mobile-menu ul li.close-nav button.wdt-close-nav-btn { background: none !important; border: 0; width: 50px; float: right; height: 100%; line-height: inherit; padding: 0; position: relative; cursor: pointer; }
     .mobile-menu ul li.close-nav button.wdt-close-nav-btn::before,
@@ -236,22 +235,6 @@ function content_assets(string $html): string
     }
 
     return $html;
-}
-
-function defer_scripts(string $tag, string $handle, string $src): string
-{
-    if (str_contains($tag, ' defer') || str_contains($tag, ' async')) {
-        return $tag;
-    }
-    $defer = [
-        'contact-form-7', 'eael-general', 'aakum-magnific-popup',
-        'wdt-blogcarousel', 'wdt-accordion-and-toggle', 'wdt-flex-banner',
-        'wdt-button', 'wdt-advanced-heading',
-    ];
-    if (in_array($handle, $defer, true)) {
-        return str_replace(' src=', ' defer src=', $tag);
-    }
-    return $tag;
 }
 
 function inline_styles(string $tag, string $handle, string $href, string $media): string

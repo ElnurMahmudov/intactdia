@@ -68,18 +68,20 @@
         });
     }
 
-    // Fix WDT accordion ARIA ownership deterministically after widget initialization.
+    // Fix WDT accordion ARIA ownership after wdtAccordionToggleWidgetHandler calls .accordion().
     jQuery(window).on('elementor/frontend/init', () => {
         elementorFrontend.hooks.addAction('frontend/element_ready/wdt-accordion-and-toggle.default', scope => {
-            const holder = scope.find('#wdt-accordion-and-toggle-25d0e77')[0];
-            if (!holder) return;
-            holder.removeAttribute('role');
-            holder.querySelectorAll('.wdt-accordion-toggle-title-holder[role="tab"]').forEach(el => {
-                el.setAttribute('role', 'button');
-            });
-            holder.querySelectorAll('[role="tabpanel"]').forEach(el => {
-                el.removeAttribute('role');
-            });
+            setTimeout(() => {
+                const holder = scope.find('#wdt-accordion-and-toggle-25d0e77')[0];
+                if (!holder) return;
+                holder.removeAttribute('role');
+                holder.querySelectorAll('.wdt-accordion-toggle-title-holder[role="tab"]').forEach(el => {
+                    el.setAttribute('role', 'button');
+                });
+                holder.querySelectorAll('[role="tabpanel"]').forEach(el => {
+                    el.removeAttribute('role');
+                });
+            }, 0);
         });
     });
 
