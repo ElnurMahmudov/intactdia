@@ -32,7 +32,14 @@ add_action('wp', static function () {
     add_action('wp_head', __NAMESPACE__ . '\\reserve_header', 99);
     add_action('wp_head', __NAMESPACE__ . '\\preload_lcp', 2);
     add_action('wp_enqueue_scripts', __NAMESPACE__ . '\\header_styles', 90);
-    add_action('template_redirect', __NAMESPACE__ . '\\start_html_buffer', 99);
+    add_action('template_redirect', __NAMESPACE__ . '\\serve_or_buffer', 99);
+});
+
+add_action('save_post', static function (int $post_id) {
+    $file = WP_CONTENT_DIR . '/cache/intactdia-page-' . $post_id . '.html';
+    if (is_file($file)) {
+        @unlink($file);
+    }
 });
 
 function preload_lcp(): void
@@ -208,6 +215,10 @@ function content_assets(string $html): string
             '<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">',
         ], '', $html);
     }
+    if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET' && empty($_GET) && is_dir(WP_CONTENT_DIR . '/cache')) {
+        @file_put_contents(cache_file_path(), $html, LOCK_EX);
+    }
+
     return $html;
 }
 
@@ -380,8 +391,21 @@ function responsive_scroll(): void
     }
 }
 
-function start_html_buffer(): void
+function cache_file_path(): string
 {
+    $id = get_queried_object_id();
+    return WP_CONTENT_DIR . '/cache/intactdia-page-' . $id . '.html';
+}
+
+function serve_or_buffer(): void
+{
+    if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET' && empty($_GET)) {
+        $file = cache_file_path();
+        if (is_readable($file) && filemtime($file) >= filemtime(__FILE__) && (time() - filemtime($file)) < 300) {
+            readfile($file);
+            exit;
+        }
+    }
     ob_start(__NAMESPACE__ . '\\optimize_html');
 }
 
@@ -549,6 +573,10 @@ function optimize_html(string $html): string
         },
         $html
     ) ?? $html;
+
+    if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET' && empty($_GET) && is_dir(WP_CONTENT_DIR . '/cache')) {
+        @file_put_contents(cache_file_path(), $html, LOCK_EX);
+    }
 
     return $html;
 }
