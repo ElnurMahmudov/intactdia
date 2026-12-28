@@ -666,9 +666,7 @@ add_action('wp_head', function () {
         var sel = confirmed.concat(guessed).join(',');
         var attrRe = /^data-(darkreader|nighteye|midnight|stefanvd)/i;
 
-        function clean() {
-            document.querySelectorAll(sel).forEach(function (el) { el.remove(); });
-
+        function cleanRoot() {
             var root = document.documentElement;
             Array.prototype.slice.call(root.attributes).forEach(function (a) {
                 if (attrRe.test(a.name)) root.removeAttribute(a.name);
@@ -681,14 +679,36 @@ add_action('wp_head', function () {
             });
         }
 
-        new MutationObserver(clean).observe(document.documentElement, {
+        // Sliders and scroll effects update styles every frame. Inspect only
+        // changed elements and newly inserted subtrees after the initial scan.
+        function cleanElement(el) {
+            if (el.matches(sel)) el.remove();
+        }
+
+        new MutationObserver(function (changes) {
+            changes.forEach(function (change) {
+                if (change.type === 'attributes') {
+                    if (change.attributeName !== 'style') cleanElement(change.target);
+                    return;
+                }
+                change.addedNodes.forEach(function (node) {
+                    if (node.nodeType !== 1 || !node.isConnected) return;
+                    cleanElement(node);
+                    if (node.childElementCount) {
+                        node.querySelectorAll(sel).forEach(cleanElement);
+                    }
+                });
+            });
+            cleanRoot();
+        }).observe(document.documentElement, {
             childList: true,
             subtree: true,
             attributes: true,
-            attributeFilter: ['style', 'class']
+            attributeFilter: ['style', 'class', 'id', 'name']
         });
 
-        clean();
+        document.querySelectorAll(sel).forEach(cleanElement);
+        cleanRoot();
     })();
     </script>
     <?php

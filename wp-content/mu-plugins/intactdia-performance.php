@@ -9,15 +9,30 @@ namespace Intactdia\Performance;
 
 defined('ABSPATH') || exit;
 
-// Fast-path cache for homepage GET requests before plugins/theme/DB boot.
+function cache_current(string $file): bool
+{
+    if (!is_readable($file)) {
+        return false;
+    }
+    $modified = filemtime($file);
+    return $modified > time() - 3600 && $modified >= max(
+        filemtime(__FILE__),
+        (int) @filemtime(__DIR__ . '/intactdia-media.js'),
+        (int) @filemtime(__DIR__ . '/intactdia-scroll.js'),
+        (int) @filemtime(WP_CONTENT_DIR . '/themes/aakum/functions.php')
+    );
+}
+
+// Serve cached public pages before the remaining plugins and theme boot.
+$publicPages = ['/' => 296, '/services/web-development/' => 3555];
 if (($_SERVER['HTTP_HOST'] ?? '') === 'intactdia.test'
     && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET'
-    && ($_SERVER['REQUEST_URI'] ?? '') === '/'
+    && isset($publicPages[$_SERVER['REQUEST_URI'] ?? ''])
     && empty($_GET)
     && (!defined('INTACTDIA_PERFORMANCE_DISABLED') || !INTACTDIA_PERFORMANCE_DISABLED)
     && !preg_grep('/^wordpress_logged_in_/', array_keys($_COOKIE))) {
-    $fastCache = sys_get_temp_dir() . '/intactdia-page-296.html';
-    if (is_readable($fastCache) && filemtime($fastCache) >= filemtime(__FILE__) && (time() - filemtime($fastCache)) < 3600) {
+    $fastCache = sys_get_temp_dir() . '/intactdia-page-' . $publicPages[$_SERVER['REQUEST_URI']] . '.html';
+    if (cache_current($fastCache)) {
         header('Content-Type: text/html; charset=UTF-8');
         readfile($fastCache);
         exit;
@@ -34,6 +49,8 @@ add_action('wp', static function () {
         return;
     }
 
+    // Neither page contains emoji. Avoid WordPress's canvas detection worker.
+    remove_action('wp_head', 'print_emoji_detection_script', 7);
     add_action('wp_enqueue_scripts', __NAMESPACE__ . '\\prune_assets', 999);
     add_action('wp_print_footer_scripts', __NAMESPACE__ . '\\prune_assets', 1);
     add_action('wp_print_footer_scripts', __NAMESPACE__ . '\\responsive_scroll', 2);
@@ -44,6 +61,12 @@ add_action('wp', static function () {
     add_filter('elementor/frontend/print_google_fonts', static fn($print) => $print && !local_fonts());
     add_filter('style_loader_tag', __NAMESPACE__ . '\\inline_styles', 10, 4);
     add_action('wp_enqueue_scripts', __NAMESPACE__ . '\\media_loader', 100);
+    add_action('wp_footer', static function () {
+        // Resolve the styles of nested templates before jQuery measures the DOM.
+        prune_assets();
+        print_late_styles();
+        wp_print_scripts('jquery');
+    }, 0);
     add_action('wp_head', __NAMESPACE__ . '\\reserve_header', 99);
     add_action('wp_head', __NAMESPACE__ . '\\preload_lcp', 2);
     add_action('wp_enqueue_scripts', __NAMESPACE__ . '\\header_styles', 90);
@@ -59,21 +82,133 @@ add_action('save_post', static function (int $post_id) {
 
 function preload_lcp(): void
 {
-    if (is_page(296)) {
-        echo '<link rel="preload" as="image" href="' . esc_url(home_url('/wp-content/uploads/2023/12/zee-cross-bg.webp')) . '" fetchpriority="high">' . "\n";
+    echo '<link rel="preload" as="image" href="' . esc_url(home_url('/wp-content/uploads/2023/12/zee-cross-bg.webp')) . '" fetchpriority="high">' . "\n";
+    if (local_fonts()) {
+        $fonts = wp_get_upload_dir()['baseurl'] . '/elementor/google-fonts/fonts/';
+        foreach (['syne-8vih7w4qzmvxm2bl9a.woff2', 'outfit-qgyvz_mvcbenp4njtetq.woff2', 'montserrat-jtusjig1_i6t8kchkm459wlhyw.woff2'] as $font) {
+            echo '<link rel="preload" as="font" type="font/woff2" crossorigin href="' . esc_url($fonts . $font) . '">' . "\n";
+        }
     }
 }
 
 function reserve_header(): void
 {
-    // Aakum normally sets this after measuring the header on DOM ready.
+    print_deferred_styles();
+    // Aakum reserves the desktop rail after measuring the header on DOM ready.
+    print_rail_styles();
+}
+
+function print_deferred_styles(): void
+{
+    // Keep below-fold background images out of the initial request queue.
+    // CSS applies only if the browser can restore the images on approach.
+    echo <<<'HTML'
+    <script>
+    if (window.IntersectionObserver) {
+        document.documentElement.classList.add('intactdia-lazy');
+        document.addEventListener('DOMContentLoaded', () => {
+            const observer = new IntersectionObserver(entries => {
+                for (const entry of entries) {
+                    if (!entry.isIntersecting) continue;
+                    entry.target.classList.add('intactdia-visible');
+                    observer.unobserve(entry.target);
+                }
+            }, {rootMargin: '900px'});
+            document.querySelectorAll(`.elementor-element-28b0ea9, .elementor-element-1282954,
+                .elementor-element-771ff91, .elementor-element-2a6be81, .elementor-element-8deff1b,
+                .elementor-element-d982e10, [style*="--optionBackground"], .elementor-widget-wdt-image-box,
+                .elementor-widget-html, .elementor-widget-wdt-icon-box, .wdt-horizontal-scroll > .elementor`)
+                .forEach(element => observer.observe(element));
+        });
+    }
+    </script>
+    <style>
+    @media screen {
+        .intactdia-lazy :is(.elementor-element-28b0ea9, .elementor-element-1282954,
+            .elementor-element-771ff91, .elementor-element-2a6be81):not(.intactdia-visible) > .elementor-widget-wrap,
+        .intactdia-lazy :is(.elementor-element-8deff1b, .elementor-element-d982e10,
+            [style*="--optionBackground"]):not(.intactdia-visible) {
+            background-image: none !important;
+        }
+    }
+
+    /* Preserve the mobile tab styles when applying button semantics. */
+    .elementor-tabs .elementor-tab-mobile-title[role="button"] {
+        border-radius: 0;
+        background-color: transparent;
+        text-transform: none;
+        margin-top: 0;
+        transition: none;
+    }
+    @media (max-width: 767px) {
+        .elementor-tabs .elementor-tab-mobile-title[role="button"] { display: block; }
+    }
+    .elementor-toggle-title, .design-tags .intactdia-tag {
+        touch-action: manipulation;
+        transition: var(--wdtBaseTransition);
+        cursor: pointer;
+    }
+    .intactdia-lazy .elementor-element-8deff1b:not(.intactdia-visible) .elementor-widget-text-editor p { color: #eee; }
+    @media screen and (max-width: 767px) {
+        /* Stacked panels are long on phones. Reserve their approximate
+           content height until the observer releases them before scrolling in. */
+        .intactdia-lazy .wdt-horizontal-scroll > .elementor:not(.elementor-304,.elementor-9561,.elementor-481,.intactdia-visible) {
+            content-visibility: auto;
+            contain-intrinsic-height: auto var(--intactdia-panel-height, 1450px);
+        }
+        .elementor-346 { --intactdia-panel-height: 3100px; }
+        .elementor-449 { --intactdia-panel-height: 2970px; }
+        .elementor-11930 { --intactdia-panel-height: 730px; }
+        .elementor-380, .elementor-392, .elementor-8411 { --intactdia-panel-height: 1100px; }
+        .elementor-9563, .elementor-13860, .elementor-10319 { --intactdia-panel-height: 1680px; }
+        .elementor-9676, .elementor-9723 { --intactdia-panel-height: 2560px; }
+    }
+    @media screen and (min-width: 481px) and (max-width: 767px) {
+        .elementor-449 { --intactdia-panel-height: 700px; }
+        .elementor-11930 { --intactdia-panel-height: 500px; }
+        .elementor-9563, .elementor-13860, .elementor-10319 { --intactdia-panel-height: 1300px; }
+    }
+    @media screen and (max-width: 767px) {
+        /* Reserve space only for distant widgets with predictable dimensions.
+           The observer removes containment before they enter the viewport. */
+        .intactdia-lazy .elementor-widget-wdt-image-box[data-settings*="slides_to_show_opts"]:not(.intactdia-visible) {
+            content-visibility: auto;
+            contain-intrinsic-height: auto 28vw;
+        }
+        .intactdia-lazy .elementor-widget-html:has(.intactdia-custom-swiper):not(.intactdia-visible) {
+            content-visibility: auto;
+            contain-intrinsic-height: auto 380px;
+        }
+        .intactdia-lazy .elementor-widget-wdt-icon-box[data-settings*="slides_to_show_opts"]:not(.intactdia-visible) {
+            content-visibility: auto;
+            contain-intrinsic-height: auto 390px;
+        }
+    }
+    </style>
+    HTML;
+}
+
+function print_rail_styles(): void
+{
     // The desktop rail is 58px of content plus 20px padding on each side.
     echo '<style id="intactdia-rail">
-    .elementor-element-2613094 img { width: auto !important; height: 58px; aspect-ratio: 250 / 75; object-fit: contain; }
     .intactdia-verified img { width: auto !important; }
     .wdt-content-title h4.intactdia-stat-h { font-size: var(--wdtFontSize_Base); font-weight: var(--wdtFontWeight_Alt); margin: 0; color: var(--e-global-color-primary); }
+    /* Preserve the theme heading spacing when the repeater CSS is inlined. */
+    .slider-gradient-circle-button .wdt-content-item .wdt-content-title h3.intactdia-h5 {
+        margin: 1.5rem 0 0.75rem;
+    }
     .elementor-widget-text-editor p { color: #666666; }
     @media (max-width: 1024px) { .pre-loader { display: none !important; } }
+    @keyframes intactdia-reveal {
+        to { opacity: 0; visibility: hidden; }
+    }
+    @media (min-width: 1025px) {
+        body:has(.elementor-element-9468af6) .pre-loader.loader2 {
+            animation: intactdia-reveal 180ms ease-out forwards;
+            pointer-events: none;
+        }
+    }
     .screen-reader-text { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0,0,0,0) !important; clip-path: inset(50%) !important; white-space: nowrap !important; border: 0 !important; display: inline-block !important; }
     .mobile-menu ul li.close-nav button.wdt-close-nav-btn { background: none !important; border: 0; width: 50px; float: right; height: 100%; line-height: inherit; padding: 0; position: relative; cursor: pointer; }
     .mobile-menu ul li.close-nav button.wdt-close-nav-btn::before,
@@ -81,9 +216,16 @@ function reserve_header(): void
     .mobile-menu ul li.close-nav button.wdt-close-nav-btn::before { transform: rotate(45deg); }
     .mobile-menu ul li.close-nav button.wdt-close-nav-btn::after { transform: rotate(-45deg); }
     @media (min-width:1281px) {
+        #header img.wp-image-1512 { object-fit: contain; }
+        /* The rotated widget anchors the logo at its far edge. Leave room
+           for the 166px Elementor image minus the 20px rail padding. */
+        .sticky-header-active .elementor-element-2613094 {
+            min-width: 146px;
+        }
         body.page-template-tpl-header-side-nav #header-wrapper { height: 0; }
         body.page-template-tpl-header-side-nav #header section.elementor-section.sticky-header {
-            margin-top: calc(-1 * var(--header-height, 0px));
+            margin-top: 0;
+            transform: translateY(-100%);
         }
         body.page-template-tpl-header-side-nav > .wrapper > .inner-wrapper {
             padding-left: var(--header-height, 98px);
@@ -101,6 +243,7 @@ function header_styles(): void
     if (is_page(296)) {
         $widgets[] = 'wdt-flex-banner';
     }
+    $widgets[] = 'wdt-image-box';
     foreach ($widgets as $name) {
         $widget = $plugin->widgets_manager->get_widget_types($name);
         if ($widget) {
@@ -108,7 +251,7 @@ function header_styles(): void
         }
     }
     foreach (['wdt-logo', 'wdt-hamburger-menu', 'widget-image', 'widget-icon-list',
-        'widget-spacer', 'widget-heading', 'widget-image-carousel'] as $handle) {
+        'widget-spacer', 'widget-heading', 'widget-image-carousel', 'e-swiper', 'wdt-repeater-content'] as $handle) {
         if (wp_style_is($handle, 'registered')) {
             wp_enqueue_style($handle);
         }
@@ -117,6 +260,11 @@ function header_styles(): void
 
 function prune_assets(): void
 {
+    // Keep jQuery and its attached inline code together, ahead of footer consumers.
+    foreach (['jquery', 'jquery-core', 'jquery-migrate', 'font-awesome-4-shim'] as $handle) {
+        wp_script_add_data($handle, 'group', 1);
+    }
+
     // Neither page renders an archive, comment form, search, login or select.
     $styles = [
         'aakum-comments', 'aakum-pro-auth', 'aakum-pro-post-navigation',
@@ -214,6 +362,19 @@ function content_assets(string $html): string
             '',
             $html
         );
+        // Native lazy loading can fetch the maps before ScrollTrigger has
+        // positioned the panels. Observe the final iframe positions instead.
+        $html = preg_replace_callback('~<iframe\b[^>]*>\s*</iframe>~i', static function ($match) {
+            $frame = new \WP_HTML_Tag_Processor($match[0]);
+            $frame->next_tag('iframe');
+            $url = $frame->get_attribute('src');
+            if (!is_string($url) || !str_starts_with($url, 'https://maps.google.com/maps?')) {
+                return $match[0];
+            }
+            $frame->set_attribute('data-intactdia-src', $url);
+            $frame->remove_attribute('src');
+            return $frame->get_updated_html() . '<noscript>' . $match[0] . '</noscript>';
+        }, $html) ?? $html;
     }
     if (local_fonts()) {
         $html = str_replace(
@@ -230,10 +391,6 @@ function content_assets(string $html): string
             '<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">',
         ], '', $html);
     }
-    if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET' && empty($_GET)) {
-        @file_put_contents(cache_file_path(), $html, LOCK_EX);
-    }
-
     return $html;
 }
 
@@ -241,29 +398,35 @@ function inline_styles(string $tag, string $handle, string $href, string $media)
 {
     // Nginx compresses HTML, but sends these blocking CSS files uncompressed.
     // Keep the cascade order and resolve relative URLs against each file.
-    if (!doing_action('wp_head')) {
-        return $tag;
-    }
     if ($media !== 'all') {
         return $tag;
     }
     $asyncHandles = [
-        'font-awesome-5-all', 'dashicons', 'aakum-magnific-popup', 'aakum-footer',
+        'font-awesome-5-all', 'dashicons', 'aakum-magnific-popup',
         'aakum-breadcrumb', 'site-breadcrumb', 'widget-google_maps', 'widget-video',
         'widget-tabs', 'widget-toggle', 'contact-form-7', 'wpa-css', 'eael-general',
-        'eael-3555', 'swiper', 'e-swiper', 'wdt-blogcarousel', 'wdt-blog',
+        'eael-3555', 'wdt-blogcarousel', 'wdt-blog',
         'aakum-plus-blog', 'aakum-pro-blog', 'dtplugin-nav-menu',
         'dtplugin-nav-menu-animations', 'qc-voice-text-to-sheech-frontend-css',
-        'qcld_stt_learning_mode_test_css', 'elementor-post-13',
+        'qcld_stt_learning_mode_test_css',
     ];
     if (in_array($handle, $asyncHandles, true)) {
         return str_replace("media='all'", "media='print' onload=\"this.media='all'\"", str_replace('media="all"', 'media="print" onload="this.media=\'all\'"', $tag));
     }
     if (!in_array($handle, [
+        'jquery.magnific-image-box-popup', 'jquery.magnific-popup', 'jquery-swiper',
+        'wdt-elementor-icons', 'wdt-icon-box', 'wdt-elementor-widgets', 'wdt-e-animations',
+        'e-apple-webkit', 'eael-9563', 'eael-346',
         'aakum-plus-elementor', 'aakum-plus-common', 'aakum-pro-widget', 'aakum-icons',
         'aakum-base', 'aakum-grid', 'aakum-layout', 'aakum-widget', 'aakum-header',
         'additional-css', 'layout-1', 'aakum-theme', 'headersidenav', 'site-header',
         'elementor-frontend', 'elementor-post-296', 'widget-image-carousel', 'widget-heading',
+        'elementor-post-13', 'swiper', 'e-swiper', 'aakum-footer',
+        'elementor-post-18', 'elementor-post-19', 'wdt-heading', 'wdt-repeater-content',
+        'wdt-image-box', 'wdt-column', 'wdt-popup-box', 'wdt-animation', 'wdt-counter',
+        'wdt-accordion-and-toggle', 'wdt-blog-archive-simple', 'wdt-carousel',
+        'widget-image-gallery', 'widget-social-icons', 'wdt-elementor-sections',
+        'e-animation-fadeIn', 'e-animation-fadeInLeft', 'e-animation-fadeInUp', 'e-animation-grow',
         'widget-spacer', 'widget-image', 'wdt-logo', 'widget-icon-list', 'widget-divider',
         'wdt-elementor-addon-core', 'site-loader', 'aakum', 'widget-icon-box',
         'elementor-post-3555', 'elementor-post-291', 'wdt-advanced-heading',
@@ -271,10 +434,15 @@ function inline_styles(string $tag, string $handle, string $href, string $media)
     ], true)) {
         return $tag;
     }
+    // The theme can enqueue the same file under two handles.
+    static $inlined = [];
+    if (isset($inlined[$href])) {
+        return '';
+    }
     $path = wp_parse_url($href, PHP_URL_PATH);
     if (wp_parse_url($href, PHP_URL_HOST) !== 'intactdia.test'
         || !is_string($path)
-        || !preg_match('~^/(?:wp-content/(?:plugins|themes|uploads/elementor/css)|wp-includes/css)/[a-z0-9_./-]+\.css$~i', $path)
+        || !preg_match('~^/(?:wp-content/(?:plugins|themes|uploads/elementor/css|uploads/essential-addons-elementor)|wp-includes/css)/[a-z0-9_./-]+\.css$~i', $path)
         || str_contains($path, '..') || !is_readable(ABSPATH . ltrim($path, '/'))) {
         return $tag;
     }
@@ -309,6 +477,7 @@ function inline_styles(string $tag, string $handle, string $href, string $media)
     if ($css === null) {
         return $tag;
     }
+    $inlined[$href] = true;
     return '<style id="' . esc_attr($handle) . '-css">' . $css . '</style>' . "\n";
 }
 
@@ -401,6 +570,15 @@ function carousel_images(string $html): string
 
 function responsive_scroll(): void
 {
+    // WDT's scroll plugin measures the document in every animation frame.
+    // Start it near the first visible effect, including after a resize.
+    $parallax = wp_scripts()->registered['wdt-parallax-scroll']->src ?? '';
+    if ($parallax && wp_script_is('wdt-parallax-scroll', 'enqueued')
+        && wp_scripts()->get_data('elementor-frontend', 'intactdia_media')
+        && wp_add_inline_script('elementor-frontend', 'window.intactdiaParallaxSrc = ' . wp_json_encode($parallax) . ';', 'before')) {
+        wp_dequeue_script('wdt-parallax-scroll');
+    }
+
     $handle = 'wdt-horizontal-scroll';
     if (!wp_script_is($handle, 'enqueued') || !wp_script_is('ScrollTrigger', 'enqueued')
         || !wp_script_is('gsap', 'enqueued') || !is_readable(__DIR__ . '/intactdia-scroll.js')) {
@@ -409,8 +587,10 @@ function responsive_scroll(): void
     // WDT switches to vertically stacked panels at 1280px. Only pin horizontal
     // panels on wider screens, including after a viewport resize.
     $script = file_get_contents(__DIR__ . '/intactdia-scroll.js');
-    if ($script && wp_add_inline_script('ScrollTrigger', $script)) {
+    $src = wp_scripts()->registered['ScrollTrigger']->src ?? '';
+    if ($script && $src && wp_add_inline_script('gsap', 'window.intactdiaTriggerSrc = ' . wp_json_encode($src) . ";\n" . $script)) {
         wp_dequeue_script($handle);
+        wp_dequeue_script('ScrollTrigger');
     }
 }
 
@@ -424,7 +604,7 @@ function serve_or_buffer(): void
 {
     if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET' && empty($_GET)) {
         $file = cache_file_path();
-        if (is_readable($file) && filemtime($file) >= filemtime(__FILE__) && (time() - filemtime($file)) < 3600) {
+        if (cache_current($file)) {
             readfile($file);
             exit;
         }
@@ -477,6 +657,36 @@ function optimize_html(string $html): string
         $html = str_replace('http://intactdia.test/', 'https://intactdia.test/', $html);
     }
 
+    if (str_contains($html, 'data-intactdia-src=')) {
+        $html = str_replace('</head>', '<noscript><style>iframe[data-intactdia-src]{display:none}</style></noscript></head>', $html);
+    }
+
+    $html = str_replace('<script src="https://images.dmca.com/Badges/DMCABadgeHelper.min.js"',
+        '<script defer src="https://images.dmca.com/Badges/DMCABadgeHelper.min.js"', $html);
+
+    // Keep GTM's data layer and startup event in place while giving the
+    // first screen priority over the asynchronous container download.
+    $html = str_replace(
+        "j.async=true;j.src=\n'https://www.googletagmanager.com/gtm.js?id='",
+        "j.async=true;j.fetchPriority='low';j.src=\n'https://www.googletagmanager.com/gtm.js?id='",
+        $html
+    );
+
+    // WDT's default SplitText mode measures every word twice. Plain titles
+    // can use the same word wrappers from the first layout. Keep the CSS
+    // animation selector and leave rich text and line animations to WDT.
+    $html = preg_replace_callback(
+        '~<span class="wdt-heading-title defaultanimation-([a-f0-9]+)">([^<>]+)</span>~',
+        static function ($match) {
+            $words = preg_split('/\s+/', trim($match[2]));
+            foreach ($words as $index => &$word) {
+                $word = '<span style="position:relative;display:inline-block;--line-indexs:' . $index . '">' . $word . '</span>';
+            }
+            return '<span class="wdt-heading-title defaultanimation-words-' . $match[1] . '">' . implode(' ', $words) . '</span>';
+        },
+        $html
+    ) ?? $html;
+
     // 1. Add width & height to all local /wp-content/uploads/ <img> missing them, and lazy-load below-the-fold images.
     static $sizeCache = [];
     $home = home_url('/wp-content/uploads/');
@@ -484,12 +694,22 @@ function optimize_html(string $html): string
     $html = preg_replace_callback(
         '~<img\b[^>]*>~i',
         static function ($m) use ($home, &$sizeCache, &$imgIndex) {
-            $tag = $m[0];
+            $tag = str_replace('loading="lazy" loading="lazy"', 'loading="lazy"', $m[0]);
             $imgIndex++;
             if (!str_contains($tag, $home)) {
                 return $tag;
             }
             $inject = '';
+            $featured = str_contains($tag, 'wp-image-1512') || (is_page(296) && str_contains($tag, 'wp-image-1722'));
+            if ($featured) {
+                $tag = str_replace(' loading="lazy"', '', $tag);
+            }
+            // The homepage blog carousel shows one, two or three cards
+            // across the available width, excluding the desktop navigation.
+            if (is_page(296) && str_contains($tag, 'attachment-wdt-blog-iii-column') && str_contains($tag, 'srcset=')) {
+                $sizes = '(min-width: 1281px) calc((100vw - 98px) / 3), (min-width: 768px) 50vw, 100vw';
+                $tag = preg_replace('~\bsizes="[^"]*"~i', 'sizes="' . $sizes . '"', $tag) ?? $tag;
+            }
             $hasW = preg_match('~\bwidth=~i', $tag);
             $hasH = preg_match('~\bheight=~i', $tag);
             if ((!$hasW || !$hasH) && preg_match('~\bsrc=(["\'])([^"\']+)\1~i', $tag, $srcM)) {
@@ -508,7 +728,7 @@ function optimize_html(string $html): string
                     $inject .= (!$hasW ? ' width="' . $w . '"' : '') . (!$hasH ? ' height="' . $h . '"' : '');
                 }
             }
-            if ($imgIndex > 8 && !preg_match('~\bloading=~i', $tag) && !str_contains($tag, 'wp-image-1512')) {
+            if ($imgIndex > 8 && !$featured && !preg_match('~\bloading=~i', $tag)) {
                 $inject .= ' loading="lazy"';
             }
             if (!preg_match('~\bdecoding=~i', $tag)) {
@@ -575,6 +795,37 @@ function optimize_html(string $html): string
             static fn($m) => str_replace('.wdt-content-title h5', '.wdt-content-title :is(h5,.intactdia-h5)', $m[0]),
             $html
         ) ?? $html;
+    }
+
+    if (is_page(3555)) {
+        // Elementor styles these headings by tag. Expose the outline without
+        // changing the selectors used by the theme or SplitText.
+        $tags = new \WP_HTML_Tag_Processor($html);
+        $first = true;
+        while ($tags->next_tag()) {
+            $tag = $tags->get_tag();
+            if (in_array($tag, ['H1', 'H2', 'H3', 'H4', 'H5', 'H6'], true)) {
+                $level = $first ? 1 : min(3, max(2, (int) $tag[1]));
+                $first = false;
+                if ($level !== (int) $tag[1]) {
+                    $tags->set_attribute('aria-level', (string) $level);
+                }
+            } elseif ($tag === 'IMG' && $tags->has_class('alignright') && $tags->get_attribute('alt') === null) {
+                $tags->set_attribute('alt', 'Website security and data protection');
+            } elseif ($tag === 'DIV' && $tags->has_class('elementor-swiper-button') && !$tags->get_attribute('aria-label')) {
+                $tags->set_attribute('aria-label', $tags->has_class('elementor-swiper-button-prev') ? 'Previous slide' : 'Next slide');
+            } elseif ($tag === 'DIV' && $tags->has_class('elementor-tab-title') && $tags->get_attribute('role') === 'button') {
+                $tags->set_attribute('tabindex', '0');
+            }
+        }
+        $html = $tags->get_updated_html();
+        // The parent is already Elementor's keyboard-operated toggle button.
+        $html = preg_replace('~<a class="elementor-toggle-title" tabindex="0">([^<]*)</a>~',
+            '<span class="elementor-toggle-title">$1</span>', $html) ?? $html;
+        $html = preg_replace_callback('~<div class="design-tags">.*?</div>~s',
+            static fn($m) => preg_replace('~<a href="javascript:void\(0\)">([^<]*)</a>~', '<span class="intactdia-tag">$1</span>', $m[0]) ?? $m[0],
+            $html) ?? $html;
+        $html = str_replace('.design-tags a', '.design-tags :is(a,span.intactdia-tag)', $html);
     }
 
     // 6. Fix links missing accessible names (47) and non-descriptive link text (20).

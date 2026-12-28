@@ -15,6 +15,13 @@
         elements.forEach(element => observer.observe(element));
     }
 
+    document.querySelectorAll('.elementor-widget-google_maps iframe[data-intactdia-src]').forEach(frame => {
+        nearViewport([frame], () => {
+            frame.src = frame.dataset.intactdiaSrc;
+            delete frame.dataset.intactdiaSrc;
+        });
+    });
+
     nearViewport(document.querySelectorAll('.clutch-widget'), () => {
         const script = document.createElement('script');
         script.src = 'https://widget.clutch.co/static/js/widget.js';
@@ -54,6 +61,74 @@
         }, true);
     }));
 
+    // Elementor has already read the breakpoint from its CSS pseudo-element.
+    // Reuse it during initial widget setup to avoid repeated forced layouts.
+    jQuery(window).one('elementor/frontend/init', () => {
+        const frontend = window.elementorFrontend;
+        const mode = document.body.dataset.elementorDeviceMode;
+        if (mode && frontend?.getCurrentDeviceMode) {
+            const readMode = frontend.getCurrentDeviceMode;
+            frontend.getCurrentDeviceMode = () => mode;
+            window.addEventListener('resize', () => {
+                frontend.getCurrentDeviceMode = readMode;
+                // jQuery may have dispatched Elementor's resize listener first.
+                frontend.setDeviceModeData?.();
+            }, {once: true, capture: true});
+        }
+        if (window.intactdiaParallaxSrc) {
+            const effects = document.querySelectorAll('.elementor-element[data-settings*=\'"wdt_animation_effect":"scroll"\']');
+            nearViewport(effects, () => {
+                const script = document.createElement('script');
+                script.src = window.intactdiaParallaxSrc;
+                document.head.append(script);
+            });
+        }
+    });
+
+    // The mobile titles are disclosure controls interleaved with panels.
+    // The separate desktop tablist keeps Elementor's normal tab semantics.
+    document.querySelectorAll('.elementor-tabs-content-wrapper[role="tablist"]').forEach(wrapper => {
+        wrapper.removeAttribute('role');
+        wrapper.removeAttribute('aria-orientation');
+        // Elementor's vertical arrow navigation expects a tablist ancestor.
+        const titles = [...wrapper.querySelectorAll('.elementor-tab-mobile-title')];
+        wrapper.addEventListener('keydown', event => {
+            const index = titles.indexOf(event.target);
+            if (index === -1) return;
+            const next = {ArrowUp: index - 1, ArrowDown: index + 1, Home: 0, End: titles.length - 1}[event.key];
+            if (next === undefined) return;
+            event.preventDefault();
+            titles[(next + titles.length) % titles.length].focus();
+        });
+        const sync = title => {
+            title.removeAttribute('aria-selected');
+            if (title.tabIndex !== 0) title.tabIndex = 0;
+        };
+        const observer = new MutationObserver(changes => changes.forEach(({target}) => sync(target)));
+        titles.forEach(title => {
+            title.setAttribute('role', 'button');
+            sync(title);
+            observer.observe(title, {attributes: true, attributeFilter: ['aria-selected', 'tabindex']});
+        });
+    });
+
+    // Swiper preloads even native lazy images. Start distant project galleries
+    // shortly before they enter the viewport, keeping the hero carousel eager.
+    jQuery(window).on('elementor/frontend/init', () => queueMicrotask(() => {
+        const handlers = window.elementorFrontend?.elementsHandler;
+        if (!handlers?.runReadyTrigger || !window.IntersectionObserver) return;
+        const ready = handlers.runReadyTrigger;
+        handlers.runReadyTrigger = function (element) {
+            const gallery = element.matches?.('.elementor-widget-image-carousel.custom-arrows');
+            const mobileCarousel = element.matches?.(':is(.elementor-widget-wdt-image-box, .elementor-widget-wdt-icon-box)[data-settings*="slides_to_show_opts"]')
+                && matchMedia('(max-width: 767px)').matches;
+            if (!gallery && !mobileCarousel) {
+                return ready.call(this, element);
+            }
+            nearViewport([element], () => ready.call(this, element));
+        };
+    }));
+
     const file = document.querySelector('.custom-file-upload input[type="file"]');
     if (file) {
         const wrapper = file.closest('.custom-file-upload');
@@ -75,8 +150,15 @@
                 const holder = scope.find('#wdt-accordion-and-toggle-25d0e77')[0];
                 if (!holder) return;
                 holder.removeAttribute('role');
+                // jQuery UI writes aria-selected again on every change. Buttons
+                // expose the current state through aria-expanded instead.
+                const observer = new MutationObserver(records => {
+                    records.forEach(({ target }) => target.removeAttribute('aria-selected'));
+                });
                 holder.querySelectorAll('.wdt-accordion-toggle-title-holder[role="tab"]').forEach(el => {
                     el.setAttribute('role', 'button');
+                    el.removeAttribute('aria-selected');
+                    observer.observe(el, { attributes: true, attributeFilter: ['aria-selected'] });
                 });
                 holder.querySelectorAll('[role="tabpanel"]').forEach(el => {
                     el.removeAttribute('role');
