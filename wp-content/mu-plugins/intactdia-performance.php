@@ -16,7 +16,7 @@ if (($_SERVER['HTTP_HOST'] ?? '') === 'intactdia.test'
     && empty($_GET)
     && (!defined('INTACTDIA_PERFORMANCE_DISABLED') || !INTACTDIA_PERFORMANCE_DISABLED)
     && !preg_grep('/^wordpress_logged_in_/', array_keys($_COOKIE))) {
-    $fastCache = WP_CONTENT_DIR . '/cache/intactdia-page-296.html';
+    $fastCache = sys_get_temp_dir() . '/intactdia-page-296.html';
     if (is_readable($fastCache) && filemtime($fastCache) >= filemtime(__FILE__) && (time() - filemtime($fastCache)) < 300) {
         header('Content-Type: text/html; charset=UTF-8');
         readfile($fastCache);
@@ -51,7 +51,7 @@ add_action('wp', static function () {
 });
 
 add_action('save_post', static function (int $post_id) {
-    $file = WP_CONTENT_DIR . '/cache/intactdia-page-' . $post_id . '.html';
+    $file = sys_get_temp_dir() . '/intactdia-page-' . $post_id . '.html';
     if (is_file($file)) {
         @unlink($file);
     }
@@ -230,7 +230,7 @@ function content_assets(string $html): string
             '<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">',
         ], '', $html);
     }
-    if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET' && empty($_GET) && is_dir(WP_CONTENT_DIR . '/cache')) {
+    if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET' && empty($_GET)) {
         @file_put_contents(cache_file_path(), $html, LOCK_EX);
     }
 
@@ -409,7 +409,7 @@ function responsive_scroll(): void
 function cache_file_path(): string
 {
     $id = get_queried_object_id();
-    return WP_CONTENT_DIR . '/cache/intactdia-page-' . $id . '.html';
+    return sys_get_temp_dir() . '/intactdia-page-' . $id . '.html';
 }
 
 function serve_or_buffer(): void
@@ -589,7 +589,7 @@ function optimize_html(string $html): string
         $html
     ) ?? $html;
 
-    if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET' && empty($_GET) && is_dir(WP_CONTENT_DIR . '/cache')) {
+    if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET' && empty($_GET)) {
         @file_put_contents(cache_file_path(), $html, LOCK_EX);
     }
 
