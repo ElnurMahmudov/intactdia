@@ -68,18 +68,20 @@
         });
     }
 
-    // Fix WDT accordion ARIA ownership after jQuery UI .accordion() initializes.
-    jQuery(window).on('elementor/frontend/init', () => queueMicrotask(() => {
-        const holder = document.getElementById('wdt-accordion-and-toggle-25d0e77');
-        if (!holder) return;
-        holder.removeAttribute('role');
-        holder.querySelectorAll('.wdt-accordion-toggle-title-holder[role="tab"]').forEach(el => {
-            el.setAttribute('role', 'button');
+    // Fix WDT accordion ARIA ownership deterministically after widget initialization.
+    jQuery(window).on('elementor/frontend/init', () => {
+        elementorFrontend.hooks.addAction('frontend/element_ready/wdt-accordion-and-toggle.default', scope => {
+            const holder = scope.find('#wdt-accordion-and-toggle-25d0e77')[0];
+            if (!holder) return;
+            holder.removeAttribute('role');
+            holder.querySelectorAll('.wdt-accordion-toggle-title-holder[role="tab"]').forEach(el => {
+                el.setAttribute('role', 'button');
+            });
+            holder.querySelectorAll('[role="tabpanel"]').forEach(el => {
+                el.removeAttribute('role');
+            });
         });
-        holder.querySelectorAll('[role="tabpanel"]').forEach(el => {
-            el.removeAttribute('role');
-        });
-    }));
+    });
 
     // Wire accessible button replacements for javascript:void(0) mobile menu close.
     document.addEventListener('click', event => {

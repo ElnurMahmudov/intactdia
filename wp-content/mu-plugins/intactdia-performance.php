@@ -62,6 +62,7 @@ function preload_lcp(): void
     if (is_page(296)) {
         echo '<link rel="preload" as="image" href="' . esc_url(home_url('/wp-content/uploads/2023/12/zee-cross-bg.webp')) . '" fetchpriority="high">' . "\n";
     }
+    echo '<script>document.addEventListener("DOMContentLoaded",function(){var p=document.querySelector(".pre-loader");if(p){p.style.transition="opacity .25s ease";p.style.opacity="0";p.style.pointerEvents="none";setTimeout(function(){p.style.display="none";},260);}});</script>' . "\n";
 }
 
 function reserve_header(): void
@@ -476,40 +477,44 @@ function optimize_html(string $html): string
         $html = str_replace('http://intactdia.test/', 'https://intactdia.test/', $html);
     }
 
-    // 1. Add width & height to all local /wp-content/uploads/ <img> missing them (cached for speed).
+    // 1. Add width & height to all local /wp-content/uploads/ <img> missing them, and lazy-load below-the-fold images.
     static $sizeCache = [];
     $home = home_url('/wp-content/uploads/');
+    $imgIndex = 0;
     $html = preg_replace_callback(
         '~<img\b[^>]*>~i',
-        static function ($m) use ($home, &$sizeCache) {
+        static function ($m) use ($home, &$sizeCache, &$imgIndex) {
             $tag = $m[0];
+            $imgIndex++;
             if (!str_contains($tag, $home)) {
                 return $tag;
             }
+            $inject = '';
             $hasW = preg_match('~\bwidth=~i', $tag);
             $hasH = preg_match('~\bheight=~i', $tag);
-            if ($hasW && $hasH) {
-                return $tag;
-            }
-            if (!preg_match('~\bsrc=(["\'])([^"\']+)\1~i', $tag, $srcM)) {
-                return $tag;
-            }
-            $src = $srcM[2];
-            if (!isset($sizeCache[$src])) {
-                $path = wp_parse_url($src, PHP_URL_PATH);
-                if (!is_string($path) || str_contains($path, '..') || !is_readable(ABSPATH . ltrim($path, '/'))) {
-                    $sizeCache[$src] = false;
-                } else {
-                    $s = @getimagesize(ABSPATH . ltrim($path, '/'));
-                    $sizeCache[$src] = ($s && $s[0] > 0 && $s[1] > 0) ? [$s[0], $s[1]] : false;
+            if ((!$hasW || !$hasH) && preg_match('~\bsrc=(["\'])([^"\']+)\1~i', $tag, $srcM)) {
+                $src = $srcM[2];
+                if (!isset($sizeCache[$src])) {
+                    $path = wp_parse_url($src, PHP_URL_PATH);
+                    if (!is_string($path) || str_contains($path, '..') || !is_readable(ABSPATH . ltrim($path, '/'))) {
+                        $sizeCache[$src] = false;
+                    } else {
+                        $s = @getimagesize(ABSPATH . ltrim($path, '/'));
+                        $sizeCache[$src] = ($s && $s[0] > 0 && $s[1] > 0) ? [$s[0], $s[1]] : false;
+                    }
+                }
+                if ($sizeCache[$src]) {
+                    [$w, $h] = $sizeCache[$src];
+                    $inject .= (!$hasW ? ' width="' . $w . '"' : '') . (!$hasH ? ' height="' . $h . '"' : '');
                 }
             }
-            if (!$sizeCache[$src]) {
-                return $tag;
+            if ($imgIndex > 8 && !preg_match('~\bloading=~i', $tag) && !str_contains($tag, 'wp-image-1512')) {
+                $inject .= ' loading="lazy"';
             }
-            [$w, $h] = $sizeCache[$src];
-            $inject = (!$hasW ? ' width="' . $w . '"' : '') . (!$hasH ? ' height="' . $h . '"' : '');
-            return preg_replace('~<img\b~i', '<img' . $inject, $tag, 1) ?? $tag;
+            if (!preg_match('~\bdecoding=~i', $tag)) {
+                $inject .= ' decoding="async"';
+            }
+            return $inject !== '' ? (preg_replace('~<img\b~i', '<img' . $inject, $tag, 1) ?? $tag) : $tag;
         },
         $html
     ) ?? $html;
